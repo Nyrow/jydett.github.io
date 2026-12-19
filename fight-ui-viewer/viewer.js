@@ -5,7 +5,7 @@ const fightLayouts = [
     { id: 'vertical', name: 'Vertical', caption: 'Six spells line the right edge, with coach spells and melee beside them.' },
     { id: 'vertical-scroll', name: 'Vertical scroll', caption: 'Six spells, melee and two coach cards in a scrollable right-side rail.' },
     { id: 'vertical-scroll-timer', name: 'Vertical scroll + timer', caption: 'Vertical spell rail, orange end-turn arrow and dual turn timer.' },
-    { id: 'vertical-scroll-move', name: 'Vertical scroll + movement', caption: 'V6 combat HUD with a tappable tactical movement grid for the active Pandawa (3 MP).' },
+    { id: 'vertical-scroll-iso', name: 'Vertical scroll + movement', caption: 'V6 HUD unchanged, with an isometric movement grid. Move the Pandawa (3 MP), then pass the turn to refresh.' },
 ];
 
 const teamLayouts = [
