@@ -472,10 +472,22 @@
     border: 1px solid #bda168; border-radius: 28px; background: linear-gradient(#36372aec, #141611f5);
     box-shadow: 0 0 0 2px #17170fba, 0 6px 10px #0008; }
 .vertical-scroll .vertical-rail::-webkit-scrollbar { display: none; }
+/* Vertical scroll: reclaim screen space around the HUD. */
+.vertical-scroll { --edge: clamp(8px, 1.5cqw, 16px); }
+.vertical-scroll .board::before { background: none; }
+.vertical-scroll .timeline { top: 8px; gap: 3px; }
+.vertical-scroll .events { top: 8px; gap: 4px; }
+.vertical-scroll .game .forfeit { top: 68px; }
+.vertical-scroll .utilities { top: 68px; gap: 5px; }
+.vertical-scroll .vertical-rail { height: calc(100% - 12px); padding: 5px; gap: 4px; }
+.vertical-scroll .turn { bottom: 8px; }
+.vertical-scroll .stats { bottom: 8px; }
+.vertical-scroll .utilities { bottom: 8px; }
+
 /* Deity cards: artwork only, with the active event emphasized. */
 .vertical-scroll .events { align-items: center; gap: 7px; }
-.vertical-scroll .event { width: 54px; height: 54px; }
-.vertical-scroll .event:first-child { width: 70px; height: 70px; }
+.vertical-scroll .event { width: 36px; height: 36px; }
+.vertical-scroll .event:first-child { width: 47px; height: 47px; }
 .vertical-scroll .event:first-child img { width: 100%; }
 .vertical-scroll .event span, .vertical-scroll .event b { display: none; }
 
