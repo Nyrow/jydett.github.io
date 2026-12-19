@@ -85,6 +85,74 @@ function timeline(timerHud = false) {
         ${red.map(fighter => fighterButton(fighter, 'red')).join('')}
     </div>`;
 }
+let movementState = { col: 2, row: 3, pm: 3, path: [] };
+const movementBlocked = new Set(['4,2', '4,3', '4,4']);
+const movementEnemies = new Map([['7,1', 'Cra'], ['7,3', 'Sacrier'], ['6,5', 'Sram']]);
+
+function movementReachable() {
+    const start = movementState.col + ',' + movementState.row;
+    const queue = [{ col: movementState.col, row: movementState.row, path: [] }];
+    const visited = new Map([[start, []]]);
+    while (queue.length) {
+        const current = queue.shift();
+        for (const [dc, dr] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+            const col = current.col + dc, row = current.row + dr;
+            const key = col + ',' + row;
+            const path = [...current.path, key];
+            if (col < 0 || col > 8 || row < 0 || row > 5 || path.length > movementState.pm ||
+                movementBlocked.has(key) || movementEnemies.has(key) || visited.has(key)) continue;
+            visited.set(key, path);
+            queue.push({ col, row, path });
+        }
+    }
+    return visited;
+}
+
+function movementBoard() {
+    const reachable = movementReachable();
+    const cells = [];
+    for (let row = 0; row < 6; row++) for (let col = 0; col < 9; col++) {
+        const key = col + ',' + row;
+        const isPanda = col === movementState.col && row === movementState.row;
+        const enemy = movementEnemies.get(key);
+        const blocked = movementBlocked.has(key);
+        const path = reachable.get(key);
+        const cost = path ? path.length : 0;
+        const classes = ['move-cell', path ? 'reachable' : '', isPanda ? 'panda-cell' : '',
+            enemy ? 'enemy-cell' : '', blocked ? 'obstacle-cell' : ''].filter(Boolean).join(' ');
+        let content = '';
+        if (isPanda) content = '<span class="move-token panda-token"><i></i><b>P</b></span>';
+        else if (enemy) content = '<span class="move-token enemy-token">' + enemy.slice(0,1) + '</span>';
+        else if (blocked) content = '<span class="rock"></span>';
+        cells.push('<button class="' + classes + '" data-move="' + key + '" data-cost="' + cost + '"' +
+            (!path || isPanda ? ' disabled' : '') + ' aria-label="' +
+            (isPanda ? 'Active Pandawa' : enemy ? enemy + ', occupied' : blocked ? 'Obstacle' : path ? 'Move here, ' + cost + ' MP' : 'Out of reach') + '">' +
+            content + (path && !isPanda ? '<small>' + cost + '</small>' : '') + '</button>');
+    }
+    return '<div class="movement-layer" aria-label="Tactical movement prototype">' +
+        '<div class="movement-heading"><span><b>PANDAWA</b><small>ACTIVE FIGHTER</small></span><strong>' +
+        movementState.pm + '<small> PM</small></strong></div>' +
+        '<div class="movement-grid">' + cells.join('') + '</div>' +
+        '<div class="movement-legend"><span><i class="legend-reachable"></i>Reachable</span>' +
+        '<span><i class="legend-obstacle"></i>Obstacle</span><span><i class="legend-enemy"></i>Enemy</span></div>' +
+        '<div class="movement-hint">Tap a highlighted tile to move · 1 tile = 1 PM</div></div>';
+}
+
+function commitMovement(game, key) {
+    const path = movementReachable().get(key);
+    if (!path || !path.length) return;
+    movementState.col = Number(key.split(',')[0]);
+    movementState.row = Number(key.split(',')[1]);
+    movementState.pm = Math.max(0, movementState.pm - path.length);
+    game.querySelector('.movement-layer').outerHTML = movementBoard();
+    const mp = game.querySelector('.stats .mp');
+    if (mp) mp.innerHTML = icon('boot') + movementState.pm;
+    const statsButton = game.querySelector('.stats');
+    if (statsButton) statsButton.setAttribute('aria-label', 'Current fighter details, ' + movementState.pm + ' MP remaining');
+    const hint = game.querySelector('.movement-hint');
+    if (hint) hint.textContent = movementState.pm ? 'Moved ' + path.length + ' tiles · ' + movementState.pm + ' PM remaining' : 'No movement points remaining';
+}
+
 function eventStrip() {
     return `<div class="events" aria-label="Fight events">
         ${events.map(({ id, name }, i) => `
@@ -176,7 +244,7 @@ function facingControl() {
     </div>`;
 }
 
-function mobile(hand, verticalScroll = false, timerHud = false) {
+function mobile(hand, verticalScroll = false, timerHud = false, movementHud = false) {
     const clock = `<div class="clock"><span>Turn 1</span><strong>${icon('time')}27s</strong></div>`;
     const timerProgress = timerHud ? '<div class="turn-progress" role="img" aria-label="30 seconds remaining"><span></span></div>' : '';
     const endButton = timerHud
@@ -206,11 +274,13 @@ function mobile(hand, verticalScroll = false, timerHud = false) {
 }
 
 function fightScreen(id) {
-    const timerHud = id === 'vertical-scroll-timer';
+    const movementHud = id === 'vertical-scroll-move';
+    const timerHud = id === 'vertical-scroll-timer' || movementHud;
     const verticalScroll = id === 'vertical-scroll' || timerHud;
-    return `<div class="game ${id}${timerHud ? " vertical-scroll" : ""}">
-        <div class="board"></div>
-        ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud)}
+    movementState = { col: 2, row: 3, pm: 3, path: [] };
+    return `<div class="game ${timerHud ? 'vertical-scroll-timer' : id} ${movementHud ? 'vertical-scroll-move' : ''}">
+        <div class="board">${movementHud ? movementBoard() : ''}</div>
+        ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud, movementHud)}
     </div>`;
 }
 
@@ -328,6 +398,8 @@ function closeDetail(container) {
 }
 
 function inspectFight(event) {
+    const moveTile = event.target.closest('[data-move]');
+    if (moveTile && !moveTile.disabled) { commitMovement(event.currentTarget.querySelector('.game'), moveTile.dataset.move); return; }
     const opener = event.target.closest('[data-fighter]');
     if (opener) {
         const container = event.currentTarget;
