@@ -85,72 +85,55 @@ function timeline(timerHud = false) {
         ${red.map(fighter => fighterButton(fighter, 'red')).join('')}
     </div>`;
 }
-let movementState = { col: 2, row: 3, pm: 3, path: [] };
-const movementBlocked = new Set(['4,2', '4,3', '4,4']);
-const movementEnemies = new Map([['7,1', 'Cra'], ['7,3', 'Sacrier'], ['6,5', 'Sram']]);
+let isoMove = { col: 2, row: 2, pm: 3, turn: 1 };
+const isoBlocked = new Set(['4,1','4,2','4,3','3,4']);
+const isoEnemies = new Map([['6,1','C'],['6,3','S'],['5,5','E']]);
 
-function movementReachable() {
-    const start = movementState.col + ',' + movementState.row;
-    const queue = [{ col: movementState.col, row: movementState.row, path: [] }];
-    const visited = new Map([[start, []]]);
-    while (queue.length) {
-        const current = queue.shift();
-        for (const [dc, dr] of [[1,0],[-1,0],[0,1],[0,-1]]) {
-            const col = current.col + dc, row = current.row + dr;
-            const key = col + ',' + row;
-            const path = [...current.path, key];
-            if (col < 0 || col > 8 || row < 0 || row > 5 || path.length > movementState.pm ||
-                movementBlocked.has(key) || movementEnemies.has(key) || visited.has(key)) continue;
-            visited.set(key, path);
-            queue.push({ col, row, path });
-        }
+function isoReachable() {
+    const found = new Map();
+    for(let row=0;row<7;row++) for(let col=0;col<8;col++) {
+        const key=col+','+row, distance=Math.abs(col-isoMove.col)+Math.abs(row-isoMove.row);
+        if(distance<=isoMove.pm && !isoBlocked.has(key) && !isoEnemies.has(key)) found.set(key,distance);
     }
-    return visited;
+    return found;
 }
-
-function movementBoard() {
-    const reachable = movementReachable();
-    const cells = [];
-    for (let row = 0; row < 6; row++) for (let col = 0; col < 9; col++) {
-        const key = col + ',' + row;
-        const isPanda = col === movementState.col && row === movementState.row;
-        const enemy = movementEnemies.get(key);
-        const blocked = movementBlocked.has(key);
-        const path = reachable.get(key);
-        const cost = path ? path.length : 0;
-        const classes = ['move-cell', path ? 'reachable' : '', isPanda ? 'panda-cell' : '',
-            enemy ? 'enemy-cell' : '', blocked ? 'obstacle-cell' : ''].filter(Boolean).join(' ');
-        let content = '';
-        if (isPanda) content = '<span class="move-token panda-token"><i></i><b>P</b></span>';
-        else if (enemy) content = '<span class="move-token enemy-token">' + enemy.slice(0,1) + '</span>';
-        else if (blocked) content = '<span class="rock"></span>';
-        cells.push('<button class="' + classes + '" data-move="' + key + '" data-cost="' + cost + '"' +
-            (!path || isPanda ? ' disabled' : '') + ' aria-label="' +
-            (isPanda ? 'Active Pandawa' : enemy ? enemy + ', occupied' : blocked ? 'Obstacle' : path ? 'Move here, ' + cost + ' MP' : 'Out of reach') + '">' +
-            content + (path && !isPanda ? '<small>' + cost + '</small>' : '') + '</button>');
+function isoBoard() {
+    const reach=isoReachable(), tiles=[];
+    for(let row=0;row<7;row++) for(let col=0;col<8;col++) {
+        const key=col+','+row, active=col===isoMove.col&&row===isoMove.row;
+        const enemy=isoEnemies.get(key), blocked=isoBlocked.has(key), cost=reach.get(key);
+        const cls=['iso-tile',cost!==undefined?'can-move':'',active?'active-tile':'',enemy?'occupied':'',blocked?'blocked':''].filter(Boolean).join(' ');
+        let token=active?'<span class="iso-panda"><b></b></span>':enemy?'<span class="iso-enemy">'+enemy+'</span>':blocked?'<span class="iso-rock"></span>':'';
+        tiles.push('<button class="'+cls+'" data-iso="'+key+'" '+(cost===undefined||active?'disabled':'')+' aria-label="'+(active?'Active Pandawa':enemy?'Enemy occupied':blocked?'Obstacle':cost!==undefined?'Move here, '+cost+' PM':'Out of reach')+'">'+token+(cost!==undefined&&!active?'<small>'+cost+'</small>':'')+'</button>');
     }
-    return '<div class="movement-layer" aria-label="Tactical movement prototype">' +
-        '<div class="movement-heading"><span><b>PANDAWA</b><small>ACTIVE FIGHTER</small></span><strong>' +
-        movementState.pm + '<small> PM</small></strong></div>' +
-        '<div class="movement-grid">' + cells.join('') + '</div>' +
-        '<div class="movement-legend"><span><i class="legend-reachable"></i>Reachable</span>' +
-        '<span><i class="legend-obstacle"></i>Obstacle</span><span><i class="legend-enemy"></i>Enemy</span></div>' +
-        '<div class="movement-hint">Tap a highlighted tile to move · 1 tile = 1 PM</div></div>';
+    return '<div class="iso-scene"><div class="iso-status"><span><b>PANDAWA</b><small>ACTIVE FIGHTER</small></span><strong>'+isoMove.pm+' <small>PM</small></strong></div><div class="iso-grid">'+tiles.join('')+'</div><div class="iso-legend"><span><i></i>Move available</span><span><i></i>Occupied / blocked</span></div><div class="iso-message">Tap a highlighted tile to move</div></div>';
 }
-
-function commitMovement(game, key) {
-    const path = movementReachable().get(key);
-    if (!path || !path.length) return;
-    movementState.col = Number(key.split(',')[0]);
-    movementState.row = Number(key.split(',')[1]);
-    movementState.pm = Math.max(0, movementState.pm - path.length);
-    game.querySelector('.movement-layer').outerHTML = movementBoard();
-    const mp = game.querySelector('.stats .mp');
-    if (mp) mp.innerHTML = icon('boot') + movementState.pm;
-    const statsButton = game.querySelector('.stats');
-    if (statsButton) statsButton.setAttribute('aria-label', 'Current fighter details, ' + movementState.pm + ' MP remaining');
-    const hint = game.querySelector('.movement-hint');
-    if (hint) hint.textContent = movementState.pm ? 'Moved ' + path.length + ' tiles · ' + movementState.pm + ' PM remaining' : 'No movement points remaining';
+function isoMoveTo(game,key) {
+    const cost=isoReachable().get(key);
+    if(cost===undefined||cost===0) return;
+    const [col,row]=key.split(',').map(Number);
+    isoMove.col=col; isoMove.row=row; isoMove.pm-=cost;
+    game.querySelector('.iso-scene').outerHTML=isoBoard();
+    const mp=game.querySelector('.stats .mp');
+    if(mp) mp.innerHTML=icon('boot')+isoMove.pm;
+    game.querySelector('.iso-message').textContent=isoMove.pm?'Moved '+cost+' PM · '+isoMove.pm+' PM remaining':'No PM remaining · End turn to refresh';
+}
+function isoEndTurn(game) {
+    isoMove.turn++;
+    isoMove.col=2; isoMove.row=2; isoMove.pm=3;
+    game.querySelector('.iso-scene').outerHTML=isoBoard();
+    const mp=game.querySelector('.stats .mp');
+    if(mp) mp.innerHTML=icon('boot')+'3';
+    const hint=game.querySelector('.iso-message');
+    if(hint) hint.textContent='Turn '+isoMove.turn+' · Pandawa has 3 PM';
+    const marker=game.querySelector('.turn-marker b');
+    if(marker) marker.textContent=isoMove.turn;
+    const seconds=game.querySelector('.end-icon-only .seconds');
+    if(seconds) seconds.textContent='30s';
+    game.dataset.remaining='30';
+    const progress=game.querySelector('.turn-progress span');
+    if(progress) progress.style.width='100%';
+    game.querySelector('.turn-progress')?.classList.remove('critical');
 }
 
 function eventStrip() {
@@ -274,13 +257,13 @@ function mobile(hand, verticalScroll = false, timerHud = false, movementHud = fa
 }
 
 function fightScreen(id) {
-    const movementHud = id === 'vertical-scroll-move';
+    const movementHud = id === 'vertical-scroll-iso';
     const timerHud = id === 'vertical-scroll-timer' || movementHud;
     const verticalScroll = id === 'vertical-scroll' || timerHud;
-    movementState = { col: 2, row: 3, pm: 3, path: [] };
-    return `<div class="game ${timerHud ? 'vertical-scroll-timer' : id} ${movementHud ? 'vertical-scroll-move' : ''}">
-        <div class="board">${movementHud ? movementBoard() : ''}</div>
-        ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud, movementHud)}
+    isoMove = { col: 2, row: 2, pm: 3, turn: 1 };
+    return `<div class="game ${timerHud ? 'vertical-scroll-timer' : id} ${movementHud ? 'vertical-scroll-iso' : ''}">
+        <div class="board">${movementHud ? isoBoard() : ''}</div>
+        ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud)}
     </div>`;
 }
 
@@ -398,8 +381,10 @@ function closeDetail(container) {
 }
 
 function inspectFight(event) {
-    const moveTile = event.target.closest('[data-move]');
-    if (moveTile && !moveTile.disabled) { commitMovement(event.currentTarget.querySelector('.game'), moveTile.dataset.move); return; }
+    const game = event.currentTarget.querySelector('.game');
+    const isoTile = event.target.closest('[data-iso]');
+    if (isoTile && !isoTile.disabled) { isoMoveTo(game, isoTile.dataset.iso); return; }
+    if (event.target.closest('.end-icon-only') && game.classList.contains('vertical-scroll-iso')) { isoEndTurn(game); return; }
     const opener = event.target.closest('[data-fighter]');
     if (opener) {
         const container = event.currentTarget;
