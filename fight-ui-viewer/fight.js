@@ -161,16 +161,21 @@ function facingControl() {
     </div>`;
 }
 
-function mobile(hand, verticalScroll = false) {
+function mobile(hand, verticalScroll = false, timerHud = false) {
     const clock = `<div class="clock"><span>Turn 1</span><strong>${icon('time')}27s</strong></div>`;
+    const timerProgress = timerHud ? '<div class="turn-progress" role="img" aria-label="27 seconds remaining"><span></span></div>' : '';
+    const endButton = timerHud
+        ? '<button class="end end-icon-only" data-detail="end" aria-label="End turn"><span class="seconds">27</span><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 36V26C8 13 18 5 31 5h8V0l17 13-17 13v-6h-8c-5 0-8 3-8 7v9z" fill="currentColor"/></svg></button>'
+        : ` <button class="end" data-detail="end">End turn ${icon('end')}</button>`;
     return `
+        ${timerProgress}
         ${timeline()} ${eventStrip()} ${facingControl()}
         <button class="utility forfeit" data-detail="forfeit" aria-label="Forfeit" title="Forfeit">${icon('flag')}</button>
         <div class="utilities">
             <button class="utility" data-detail="tools" aria-label="Toolbar" title="Toolbar">${icon('tools')}</button>
             <button class="utility chat" data-detail="chat" aria-label="Chat" title="Chat">${icon('chat')}</button>
         </div>
-        ${hand ? '' : clock}
+        ${hand || timerHud ? '' : clock}
         ${hand ? stats() : ''}
         <div class="dock">
             ${verticalScroll ? stats() + verticalScrollBar() : `
@@ -179,16 +184,18 @@ function mobile(hand, verticalScroll = false) {
                 ${spellBar(hand)}
                 ${hand ? '' : coachBar()}`}
             <div class="turn">
-                ${hand ? clock : ''}
-                <button class="end" data-detail="end">End turn ${icon('end')}</button>
+                ${hand || timerHud ? '' : clock}
+                ${endButton}
             </div>
         </div>`;
 }
 
 function fightScreen(id) {
+    const timerHud = id === 'vertical-scroll-timer';
+    const verticalScroll = id === 'vertical-scroll' || timerHud;
     return `<div class="game ${id}">
         <div class="board"></div>
-        ${id === 'original' ? original() : mobile(id === 'cards', id === 'vertical-scroll')}
+        ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud)}
     </div>`;
 }
 
