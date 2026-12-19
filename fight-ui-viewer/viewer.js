@@ -4,6 +4,7 @@ const fightLayouts = [
     { id: 'cards', name: 'Card hand', caption: 'Each card shows the spell name and AP cost.' },
     { id: 'vertical', name: 'Vertical', caption: 'Six spells line the right edge, with coach spells and melee beside them.' },
     { id: 'vertical-scroll', name: 'Vertical scroll', caption: 'Six spells, melee and two coach cards in a scrollable right-side rail.' },
+    { id: 'vertical-scroll-timer', name: 'Vertical scroll + timer', caption: 'Vertical spell rail, orange end-turn arrow and dual turn timer.' },
 ];
 
 const teamLayouts = [
