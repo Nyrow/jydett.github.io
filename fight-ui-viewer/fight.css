@@ -764,3 +764,138 @@
     background: #48200a;
     border-color: #ffb34e;
 }
+
+
+/* V7: readable tactical movement prototype layered over the V6 combat HUD. */
+.vertical-scroll-move .movement-layer {
+    position: absolute;
+    z-index: 2;
+    left: 16%;
+    top: 21%;
+    width: 66%;
+    height: 62%;
+    padding: 8px 10px 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border: 1px solid #d5c18b88;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #17231eeF, #101a18eF);
+    box-shadow: 0 6px 24px #0009, inset 0 1px #ffffff18;
+    color: #f5f0d8;
+}
+.vertical-scroll-move .movement-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 27px;
+    padding: 0 3px;
+}
+.vertical-scroll-move .movement-heading span { display: flex; flex-direction: column; gap: 2px; }
+.vertical-scroll-move .movement-heading b { font-size: 11px; letter-spacing: 1px; }
+.vertical-scroll-move .movement-heading small { font-size: 8px; color: #b7c8ba; letter-spacing: .8px; }
+.vertical-scroll-move .movement-heading strong {
+    color: #72e0a1;
+    font: 800 21px/1 ui-monospace, monospace;
+}
+.vertical-scroll-move .movement-heading strong small { font: 700 10px/1 "Segoe UI", sans-serif; color: #c8d8ca; }
+.vertical-scroll-move .movement-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    gap: 3px;
+}
+.vertical-scroll-move .move-cell {
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid #a9b5a52b;
+    border-radius: 5px;
+    background: linear-gradient(145deg, #66766b55, #35483e66);
+    box-shadow: inset 0 1px #ffffff0b;
+    color: #eaf5e9;
+}
+.vertical-scroll-move .move-cell:disabled { opacity: 1; cursor: default; }
+.vertical-scroll-move .move-cell.reachable {
+    border-color: #75e7a5;
+    background: linear-gradient(145deg, #2d9e685c, #1d714e77);
+    box-shadow: inset 0 0 0 1px #7fffb02b, 0 0 7px #36dc8b24;
+    cursor: pointer;
+}
+.vertical-scroll-move .move-cell.reachable:active { background: #45c982b8; }
+.vertical-scroll-move .move-cell small {
+    position: absolute;
+    right: 3px;
+    bottom: 2px;
+    font: 800 8px/1 ui-monospace, monospace;
+    color: #eafff0;
+    text-shadow: 0 1px 2px #002b17;
+}
+.vertical-scroll-move .move-token {
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 900;
+    box-shadow: 0 2px 5px #0009;
+}
+.vertical-scroll-move .panda-token {
+    border: 2px solid #b8efff;
+    background: #1378a5 url(assets/team-portraits.png) 0% 100% / 700% 400% no-repeat;
+    box-shadow: 0 0 0 3px #36caff66, 0 0 13px #36caffaa;
+}
+.vertical-scroll-move .panda-token i { display: none; }
+.vertical-scroll-move .panda-token b { display: none; }
+.vertical-scroll-move .enemy-token {
+    border: 2px solid #ffaaaa;
+    background: linear-gradient(#d94b55, #7d2536);
+    color: white;
+}
+.vertical-scroll-move .obstacle-cell { background: #222b29; border-color: #68716a; }
+.vertical-scroll-move .rock {
+    width: 45%;
+    height: 45%;
+    transform: rotate(45deg);
+    border: 2px solid #929a8b;
+    border-radius: 3px;
+    background: #59645b;
+}
+.vertical-scroll-move .movement-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-height: 13px;
+    font-size: 8px;
+    color: #c5d0c6;
+}
+.vertical-scroll-move .movement-legend span { display: flex; align-items: center; gap: 4px; }
+.vertical-scroll-move .movement-legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.vertical-scroll-move .legend-reachable { background: #48c986; }
+.vertical-scroll-move .legend-obstacle { background: #69736b; }
+.vertical-scroll-move .legend-enemy { background: #d34b55; }
+.vertical-scroll-move .movement-hint {
+    text-align: center;
+    min-height: 11px;
+    font-size: 8px;
+    color: #f4dfaa;
+}
+.vertical-scroll-move .vertical-rail,
+.vertical-scroll-move .timeline,
+.vertical-scroll-move .events,
+.vertical-scroll-move .turn,
+.vertical-scroll-move .stats,
+.vertical-scroll-move .utilities,
+.vertical-scroll-move .forfeit { z-index: 4; }
+@container (width < 790px) {
+    .vertical-scroll-move .movement-layer { left: 13%; width: 68%; padding: 6px; }
+    .vertical-scroll-move .movement-grid { gap: 2px; }
+    .vertical-scroll-move .move-token { width: 21px; height: 21px; }
+    .vertical-scroll-move .movement-legend { gap: 7px; }
+}
