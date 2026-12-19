@@ -52,24 +52,39 @@ function original() {
         <div class="legacy dock-art" role="img" aria-label="Fighter HP, AP and MP, countdown, forfeit, end turn, melee, spells, coach spells, toolbar and chat"></div>`;
 }
 
-function timeline() {
-    const blue = [0, 1, 2, 4];
-    const red = [3, 1, 2, 0, 4];
-    const fighterButton = (index, side) => {
-        const fighter = roster[index];
-        return `<button class="fighter ${side}" data-fighter="${index}" title="Inspect ${fighter.name}"
-                aria-label="${side === 'red' ? 'Red team, ' : 'Blue team, '}${fighter.name}, ${fighter.buffs.length} active buffs">
-            ${portraitOf(fighter)}
-            ${fighter.buffs.length ? '<b class="buff-count" data-buffs title="View buffs">' + fighter.buffs.length + '</b>' : ''}
+function timeline(timerHud = false) {
+    const blue = [
+        { index: 0, breed: 12, name: 'Pandawa' },
+        { index: 1, breed: 4, name: 'Sram' },
+        { index: 2, breed: 6, name: 'Ecaflip' },
+        { index: 0, breed: 7, name: 'Eniripsa' },
+    ];
+    const red = [
+        { index: 3, breed: 9, name: 'Cra' },
+        { index: 4, breed: 11, name: 'Sacrier' },
+        { index: 1, breed: 13, name: 'Rogue' },
+        { index: 2, breed: 1, name: 'Feca' },
+        { index: 4, breed: 5, name: 'Xelor' },
+    ];
+    const fighterButton = (fighter, side) => {
+        const { index, breed, name } = fighter;
+        const spriteIndex = (breed - 1) * 2;
+        const x = (spriteIndex % 7) / 6 * 100;
+        const y = Math.floor(spriteIndex / 7) / 3 * 100;
+        const art = timerHud
+            ? `<span class="timeline-avatar" aria-hidden="true" style="background-position:${x}% ${y}%"></span>`
+            : portraitOf(roster[index]);
+        return `<button class="fighter ${side}" data-fighter="${index}" title="Inspect ${name}"
+                aria-label="${side === 'red' ? 'Red team, ' : 'Blue team, '}${name}">
+            ${art}
         </button>`;
     };
     return `<div class="timeline" aria-label="Turn order">
-        ${blue.map(index => fighterButton(index, 'blue')).join('')}
+        ${blue.map(fighter => fighterButton(fighter, 'blue')).join('')}
         <span class="turn-marker" role="img" aria-label="Turn 3 begins"><span class="turn-marker-arrow">↪</span><b>3</b></span>
-        ${red.map(index => fighterButton(index, 'red')).join('')}
+        ${red.map(fighter => fighterButton(fighter, 'red')).join('')}
     </div>`;
 }
-
 function eventStrip() {
     return `<div class="events" aria-label="Fight events">
         ${events.map(({ id, name }, i) => `
@@ -163,13 +178,13 @@ function facingControl() {
 
 function mobile(hand, verticalScroll = false, timerHud = false) {
     const clock = `<div class="clock"><span>Turn 1</span><strong>${icon('time')}27s</strong></div>`;
-    const timerProgress = timerHud ? '<div class="turn-progress" role="img" aria-label="27 seconds remaining"><span></span></div>' : '';
+    const timerProgress = timerHud ? '<div class="turn-progress" role="img" aria-label="30 seconds remaining"><span></span></div>' : '';
     const endButton = timerHud
-        ? '<button class="end end-icon-only" data-detail="end" aria-label="End turn"><span class="seconds">27</span><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 36V26C8 13 18 5 31 5h8V0l17 13-17 13v-6h-8c-5 0-8 3-8 7v9z" fill="currentColor"/></svg></button>'
+        ? '<button class="end end-icon-only" data-detail="end" aria-label="End turn"><span class="seconds">30s</span><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 39V27C7 12 18 4 33 4H43V0L63 16 43 33V26H33C24 26 19 30 19 39Z" fill="currentColor"/></svg></button>'
         : ` <button class="end" data-detail="end">End turn ${icon('end')}</button>`;
     return `
         ${timerProgress}
-        ${timeline()} ${eventStrip()} ${facingControl()}
+        ${timeline(timerHud)} ${eventStrip()} ${facingControl()}
         <button class="utility forfeit" data-detail="forfeit" aria-label="Forfeit" title="Forfeit">${icon('flag')}</button>
         <div class="utilities">
             <button class="utility" data-detail="tools" aria-label="Toolbar" title="Toolbar">${icon('tools')}</button>
@@ -202,13 +217,15 @@ function fightScreen(id) {
 // Live preview countdown shared by the top progress strip and end-turn control.
 setInterval(() => {
     document.querySelectorAll('.vertical-scroll-timer').forEach(game => {
-        let remaining = Number(game.dataset.remaining || 27);
-        remaining = remaining <= 1 ? 27 : remaining - 1;
+        let remaining = Number(game.dataset.remaining || 30);
+        remaining = remaining <= 1 ? 30 : remaining - 1;
         game.dataset.remaining = String(remaining);
         const label = game.querySelector('.end-icon-only .seconds');
         const progress = game.querySelector('.turn-progress span');
-        if (label) label.textContent = remaining;
-        if (progress) progress.style.width = (remaining / 27 * 100) + '%';
+        if (label) label.textContent = remaining + 's';
+        if (progress) progress.style.width = (remaining / 30 * 100) + '%';
+        const bar = game.querySelector('.turn-progress');
+        if (bar) bar.classList.toggle('critical', remaining <= 10);
         const strip = game.querySelector('.turn-progress');
         if (strip) strip.setAttribute('aria-label', remaining + ' seconds remaining');
     });
