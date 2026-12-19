@@ -199,6 +199,21 @@ function fightScreen(id) {
     </div>`;
 }
 
+// Live preview countdown shared by the top progress strip and end-turn control.
+setInterval(() => {
+    document.querySelectorAll('.vertical-scroll-timer').forEach(game => {
+        let remaining = Number(game.dataset.remaining || 27);
+        remaining = remaining <= 1 ? 27 : remaining - 1;
+        game.dataset.remaining = String(remaining);
+        const label = game.querySelector('.end-icon-only .seconds');
+        const progress = game.querySelector('.turn-progress span');
+        if (label) label.textContent = remaining;
+        if (progress) progress.style.width = (remaining / 27 * 100) + '%';
+        const strip = game.querySelector('.turn-progress');
+        if (strip) strip.setAttribute('aria-label', remaining + ' seconds remaining');
+    });
+}, 1000);
+
 // Preview-only popovers. The match, chat and turn clock remain frozen.
 function detailContent(key) {
     const [type, index] = key.split('-');
