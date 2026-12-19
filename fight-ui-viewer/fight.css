@@ -477,8 +477,8 @@
 .vertical-scroll .board::before { background: none; }
 .vertical-scroll .timeline { top: 8px; gap: 3px; }
 .vertical-scroll .events { top: 8px; gap: 4px; }
-.vertical-scroll .game .forfeit { top: 68px; }
-.vertical-scroll .utilities { top: 68px; gap: 5px; }
+.vertical-scroll .forfeit { top: 68px; }
+.vertical-scroll .utilities { gap: 5px; }
 .vertical-scroll .vertical-rail { height: calc(100% - 12px); padding: 5px; gap: 4px; }
 .vertical-scroll .turn { bottom: 8px; }
 .vertical-scroll .stats { bottom: 8px; }
