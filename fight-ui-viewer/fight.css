@@ -847,7 +847,7 @@
 }
 .vertical-scroll-move .panda-token {
     border: 2px solid #b8efff;
-    background: #1378a5 url(assets/team-portraits.png) 0% 100% / 700% 400% no-repeat;
+    background: #1378a5 url(assets/team-portraits.png) 16.66% 100% / 700% 400% no-repeat;
     box-shadow: 0 0 0 3px #36caff66, 0 0 13px #36caffaa;
 }
 .vertical-scroll-move .panda-token i { display: none; }
