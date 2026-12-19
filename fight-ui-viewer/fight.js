@@ -193,7 +193,7 @@ function mobile(hand, verticalScroll = false, timerHud = false) {
 function fightScreen(id) {
     const timerHud = id === 'vertical-scroll-timer';
     const verticalScroll = id === 'vertical-scroll' || timerHud;
-    return `<div class="game ${id}">
+    return `<div class="game ${id}${timerHud ? " vertical-scroll" : ""}">
         <div class="board"></div>
         ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud)}
     </div>`;
