@@ -467,11 +467,18 @@
 .vertical-scroll .dock > * { position: absolute; pointer-events: auto; }
 .vertical-scroll .vertical-rail { position: absolute; z-index: 4; top: 50%; right: var(--edge); transform: translateY(-50%);
     display: flex; flex-direction: column; align-items: center; gap: 6px; width: calc(var(--button) + 14px);
-    height: min(calc(var(--button) * 6.5 + 50px), calc(100% - 28px)); padding: 7px; overflow-y: auto; overflow-x: hidden;
+    height: calc(100% - 24px); padding: 7px; overflow-y: auto; overflow-x: hidden;
     overscroll-behavior: contain; touch-action: pan-y; scroll-snap-type: y proximity; scrollbar-width: none; -ms-overflow-style: none;
     border: 1px solid #bda168; border-radius: 28px; background: linear-gradient(#36372aec, #141611f5);
     box-shadow: 0 0 0 2px #17170fba, 0 6px 10px #0008; }
 .vertical-scroll .vertical-rail::-webkit-scrollbar { display: none; }
+/* Deity cards: artwork only, with the active event emphasized. */
+.vertical-scroll .events { align-items: center; gap: 7px; }
+.vertical-scroll .event { width: 54px; height: 54px; }
+.vertical-scroll .event:first-child { width: 70px; height: 70px; }
+.vertical-scroll .event:first-child img { width: 100%; }
+.vertical-scroll .event span, .vertical-scroll .event b { display: none; }
+
 .vertical-scroll .vertical-rail > button { flex: 0 0 var(--button); width: var(--button); height: var(--button); min-height: var(--button); scroll-snap-align: start; }
 .vertical-scroll .spell { position: relative; border: 0; background: #fdf2d4; border-radius: 50%; box-shadow: var(--shade); }
 .vertical-scroll .spell img { position: absolute; width: 106%; height: 106%; }
