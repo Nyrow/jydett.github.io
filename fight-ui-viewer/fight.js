@@ -68,7 +68,7 @@ function eventStrip() {
         ${events.map(({ id, name }, i) => `
             <button class="event" data-detail="event-${i}" aria-label="Turn ${i + 1}, ${name}">
                 <img src="assets/event-${id}.png" alt="">
-                ${i ? '<b>+' + i + '</b>' : '<span><strong>' + name + '</strong>+1 range · +25% crit</span>'}
+
             </button>`).join('')}
     </div>`;
 }
