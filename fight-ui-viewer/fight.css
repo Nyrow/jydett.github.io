@@ -453,8 +453,18 @@
 
 /* Vertical scroll: nine actions share one touch-scrollable rail. */
 .vertical-scroll { --button: clamp(40px, 10.4cqh, 50px); }
-.vertical-scroll .dock { display: contents; }
-.vertical-scroll .dock > * { position: absolute; }
+.vertical-scroll .dock {
+    position: absolute;
+    inset: 0;
+    display: block;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: auto;
+    pointer-events: none;
+}
+.vertical-scroll .dock > * { position: absolute; pointer-events: auto; }
 .vertical-scroll .vertical-rail { position: absolute; z-index: 4; top: 50%; right: var(--edge); transform: translateY(-50%);
     display: flex; flex-direction: column; align-items: center; gap: 6px; width: calc(var(--button) + 14px);
     height: min(calc(var(--button) * 6.5 + 50px), calc(100% - 28px)); padding: 7px; overflow-y: auto; overflow-x: hidden;
