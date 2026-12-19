@@ -53,13 +53,20 @@ function original() {
 }
 
 function timeline() {
+    const blue = [0, 1, 2, 4];
+    const red = [3, 1, 2, 0, 4];
+    const fighterButton = (index, side) => {
+        const fighter = roster[index];
+        return `<button class="fighter ${side}" data-fighter="${index}" title="Inspect ${fighter.name}"
+                aria-label="${side === 'red' ? 'Red team, ' : 'Blue team, '}${fighter.name}, ${fighter.buffs.length} active buffs">
+            ${portraitOf(fighter)}
+            ${fighter.buffs.length ? '<b class="buff-count" data-buffs title="View buffs">' + fighter.buffs.length + '</b>' : ''}
+        </button>`;
+    };
     return `<div class="timeline" aria-label="Turn order">
-        ${roster.slice(0, 4).map((fighter, i) => `
-            <button class="fighter" data-fighter="${i}" title="Inspect ${fighter.name}"
-                    aria-label="Inspect ${fighter.name}, ${fighter.buffs.length} active buffs">
-                ${portraitOf(fighter)}
-                ${fighter.buffs.length ? '<b class="buff-count" data-buffs title="View buffs">' + fighter.buffs.length + '</b>' : ''}
-            </button>`).join('')}
+        ${blue.map(index => fighterButton(index, 'blue')).join('')}
+        <span class="turn-marker" role="img" aria-label="Turn 3 begins"><span class="turn-marker-arrow">↪</span><b>3</b></span>
+        ${red.map(index => fighterButton(index, 'red')).join('')}
     </div>`;
 }
 
