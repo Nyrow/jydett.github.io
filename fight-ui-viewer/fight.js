@@ -107,6 +107,26 @@ function coachBar() {
     </div>`;
 }
 
+function verticalScrollBar() {
+    const coachNames = ['Engluement', 'Célérité'];
+    return `<div class="vertical-rail" aria-label="Combat actions, scroll to see all nine">
+        ${spells.map(({ id, name, ap, locked }, i) => `
+            <button class="spell${locked ? ' locked' : ''}" data-detail="spell-${i}"
+                    aria-label="${name}, ${ap} AP${locked ? ', unavailable' : ''}" title="${name}">
+                <img src="assets/icon-${id}.png" alt="">
+                <b class="cost">${ap}</b>
+                ${locked ? icon('lock') : ''}
+            </button>`).join('')}
+        <button class="melee" data-detail="melee" aria-label="Corps à corps" title="Corps à corps">
+            <img src="assets/melee.png" alt="">
+        </button>
+        ${coach.map(({ id, ap }, i) => `
+            <button class="coach-card" data-detail="coach-${i}" aria-label="${coachNames[i]}, ${ap} AP" title="${coachNames[i]}">
+                <img src="assets/spell-${id}.png" alt="">
+                <b class="cost">${ap}</b>
+            </button>`).join('')}
+    </div>`;
+}
 function facingControl() {
     return `<div class="facing" data-facing="${facing}">
         <button class="utility facing-trigger" data-face aria-expanded="false"
@@ -134,7 +154,7 @@ function facingControl() {
     </div>`;
 }
 
-function mobile(hand) {
+function mobile(hand, verticalScroll = false) {
     const clock = `<div class="clock"><span>Turn 1</span><strong>${icon('time')}27s</strong></div>`;
     return `
         ${timeline()} ${eventStrip()} ${facingControl()}
@@ -146,10 +166,11 @@ function mobile(hand) {
         ${hand ? '' : clock}
         ${hand ? stats() : ''}
         <div class="dock">
-            ${hand ? coachBar() : stats()}
-            <button class="melee" data-detail="melee" aria-label="Melee attack"><img src="assets/melee.png" alt=""></button>
-            ${spellBar(hand)}
-            ${hand ? '' : coachBar()}
+            ${verticalScroll ? stats() + verticalScrollBar() : `
+                ${hand ? coachBar() : stats()}
+                <button class="melee" data-detail="melee" aria-label="Melee attack"><img src="assets/melee.png" alt=""></button>
+                ${spellBar(hand)}
+                ${hand ? '' : coachBar()}`}
             <div class="turn">
                 ${hand ? clock : ''}
                 <button class="end" data-detail="end">End turn ${icon('end')}</button>
@@ -160,7 +181,7 @@ function mobile(hand) {
 function fightScreen(id) {
     return `<div class="game ${id}">
         <div class="board"></div>
-        ${id === 'original' ? original() : mobile(id === 'cards')}
+        ${id === 'original' ? original() : mobile(id === 'cards', id === 'vertical-scroll')}
     </div>`;
 }
 
@@ -169,9 +190,10 @@ function detailContent(key) {
     const [type, index] = key.split('-');
     if (type === 'spell' || type === 'coach') {
         const { id, name, ap, range, locked } = (type === 'spell' ? spells : coach)[index];
+        const displayName = type === 'coach' ? (id === 184 ? 'Engluement' : id === 189 ? 'Célérité' : name) : name;
         return `<img src="assets/spell-${id}.png" alt="">
             <div><small>${type === 'coach' ? 'Coach spell' : 'Fighter spell'}</small>
-            <strong>${name}</strong>${ap} AP · ${range === 'Self' ? range : 'Range ' + range}
+            <strong>${displayName}</strong>${ap} AP · ${range === 'Self' ? range : 'Range ' + range}
             ${locked ? '<p>' + locked + '</p>' : ''}</div>`;
     }
     if (type === 'event') {
