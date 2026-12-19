@@ -3,6 +3,7 @@ const fightLayouts = [
     { id: 'touch', name: 'Touch layout', caption: 'Larger spells and an End turn button by your right thumb.' },
     { id: 'cards', name: 'Card hand', caption: 'Each card shows the spell name and AP cost.' },
     { id: 'vertical', name: 'Vertical', caption: 'Six spells line the right edge, with coach spells and melee beside them.' },
+    { id: 'vertical-scroll', name: 'Vertical scroll', caption: 'Six spells, melee and two coach cards in a scrollable right-side rail.' },
 ];
 
 const teamLayouts = [

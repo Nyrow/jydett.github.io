@@ -87,15 +87,15 @@
 }
 
 /* Shared mobile controls */
-.touch, .cards, .vertical {
+.touch, .cards, .vertical, .vertical-scroll {
     --panel: linear-gradient(160deg, #363526fa, #1d2019fa);
     --trim: #c6a463;
     --shade: inset 0 1px #ffefb533, 0 2px 0 #17160f, 0 3px 6px #0006;
     --accent-ink: #ffe091;
     --radius: 12px;
 }
-.touch, .vertical { --pan-x: 23%; --pan-y: 64%; }
-.touch .board::before, .cards .board::before, .vertical .board::before {
+.touch, .vertical, .vertical-scroll { --pan-x: 23%; --pan-y: 64%; }
+.touch .board::before, .cards .board::before, .vertical .board::before, .vertical-scroll .board::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -451,6 +451,31 @@
     flex-direction: row;
 }
 
+/* Vertical scroll: nine actions share one touch-scrollable rail. */
+.vertical-scroll { --button: clamp(40px, 10.4cqh, 50px); }
+.vertical-scroll .dock { display: contents; }
+.vertical-scroll .dock > * { position: absolute; }
+.vertical-scroll .vertical-rail { position: absolute; z-index: 4; top: 50%; right: var(--edge); transform: translateY(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px; width: calc(var(--button) + 14px);
+    height: min(calc(var(--button) * 6.5 + 50px), calc(100% - 28px)); padding: 7px; overflow-y: auto; overflow-x: hidden;
+    overscroll-behavior: contain; touch-action: pan-y; scroll-snap-type: y proximity; scrollbar-width: none; -ms-overflow-style: none;
+    border: 1px solid #bda168; border-radius: 28px; background: linear-gradient(#36372aec, #141611f5);
+    box-shadow: 0 0 0 2px #17170fba, 0 6px 10px #0008; }
+.vertical-scroll .vertical-rail::-webkit-scrollbar { display: none; }
+.vertical-scroll .vertical-rail > button { flex: 0 0 var(--button); width: var(--button); height: var(--button); min-height: var(--button); scroll-snap-align: start; }
+.vertical-scroll .spell { position: relative; border: 0; background: #fdf2d4; border-radius: 50%; box-shadow: var(--shade); }
+.vertical-scroll .spell img { position: absolute; width: 106%; height: 106%; }
+.vertical-scroll .spell.locked { background: #4a453d; }
+.vertical-scroll .spell .cost { left: -3px; right: auto; }
+.vertical-scroll .melee { border-radius: 50%; box-shadow: 0 0 0 2px #281c11, var(--shade); background: radial-gradient(circle, #ffeda6, #cf803e); border: 2px solid #ffd783; }
+.vertical-scroll .melee img { width: 86%; }
+.vertical-scroll .coach-card { border-radius: 9px; border: 2px solid #e8c073; background: #352a1d; box-shadow: var(--shade); }
+.vertical-scroll .coach-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 7px; }
+.vertical-scroll .turn { right: calc(var(--edge) + var(--button) + 32px); bottom: 17px; }
+.vertical-scroll .events { right: calc(var(--edge) + var(--button) + 32px); }
+.vertical-scroll .clock { left: 42.5%; }
+.vertical-scroll .stats { left: var(--edge); bottom: 17px; display: flex; height: 48px; gap: 14px; padding: 0 14px; }
+.vertical-scroll .utilities { top: auto; bottom: 18px; left: calc(var(--edge) + 192px); right: auto; flex-direction: row; }
 /* Card hand */
 .cards {
     --panel: linear-gradient(150deg, #242644f5, #101229f5);
