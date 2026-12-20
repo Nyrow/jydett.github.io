@@ -924,3 +924,63 @@
     object-fit: cover;
     border-radius: inherit;
 }
+
+
+/* V7 stats panel: size to its widest label/value row, never clip PDV/PA/PM. */
+.vertical-scroll-timer-v7 .v7-stats-slot {
+    width: max-content;
+    min-width: max-content;
+}
+.vertical-scroll-timer-v7 .v7-stats-slot .stats {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: max-content !important;
+    min-width: max-content !important;
+    height: auto !important;
+    box-sizing: border-box;
+    padding: 9px 13px;
+    gap: 8px;
+    background: rgba(25, 27, 24, var(--stats-opacity, 1));
+    border: 1px solid rgba(218, 198, 139, .72);
+    border-radius: 17px;
+    box-shadow: 0 3px 8px #0008, inset 0 1px 2px #fff2;
+}
+.vertical-scroll-timer-v7 .v7-stats-slot .stats span {
+    display: inline-flex;
+    width: max-content;
+    min-width: max-content;
+    white-space: nowrap;
+    justify-content: flex-start;
+    gap: 6px;
+    font-size: 19px;
+    line-height: 1.15;
+}
+
+/* Shared utility-button styling for draggable tools, matching Chat / Toolbar. */
+.game .rule-tool,
+.game .fighter-info-tool {
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 10px;
+    background: linear-gradient(145deg, #30322f, #171a18);
+    box-shadow: inset 0 1px 2px #ffffff20, 0 2px 7px #0009;
+    padding: 5px;
+}
+.game .rule-tool svg,
+.game .fighter-info-tool svg { width: 100%; height: 100%; }
+
+/* Independent opacity controls for HUD surfaces. */
+.game .utilities .chat { opacity: var(--chat-opacity, 1); }
+.game .utilities .utility:not(.chat) { opacity: var(--toolbar-opacity, 1); }
+.game .stats { opacity: var(--stats-opacity, 1); }
+.game .rule-tool { opacity: var(--rule-opacity, 1); }
+.game .fighter-info-tool { opacity: var(--fighter-info-opacity, 1); }
+.game .spells,
+.game .vertical-rail {
+    background: linear-gradient(
+        color-mix(in srgb, #36372a calc(var(--dock-opacity, 1) * 100%), transparent),
+        color-mix(in srgb, #141611 calc(var(--dock-opacity, 1) * 100%), transparent)
+    );
+}
+.game .spells { border-color: color-mix(in srgb, #bda168 calc(var(--dock-opacity, 1) * 100%), transparent); }
+.game .vertical-rail { border-color: color-mix(in srgb, #bda168 calc(var(--dock-opacity, 1) * 100%), transparent); }
