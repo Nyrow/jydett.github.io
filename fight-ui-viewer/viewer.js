@@ -23,7 +23,7 @@ const compare = document.querySelector('#compare');
 const display = document.querySelector('#display');
 let active = 0;
 const apOptions = { show: true, icon: 'circle', position: 'bottom-right', greyBrightness: 48 };
-const fightOptions = { endColor: '#b8e85a', blueCount: 4, redCount: 5, showRule: false };
+const fightOptions = { endColor: '#b8e85a', blueCount: 4, redCount: 5, showRule: false, showFighterInfo: false };
 function refreshAPOptions() {
     document.querySelectorAll('.game').forEach(game => {
         game.classList.toggle('ap-hidden', !apOptions.show);
@@ -32,6 +32,8 @@ function refreshAPOptions() {
         game.style.setProperty('--end-button-color', fightOptions.endColor);
         const rule = game.querySelector('.rule-tool');
         if (rule) rule.hidden = !fightOptions.showRule;
+        const infoTool = game.querySelector('.fighter-info-tool');
+        if (infoTool) infoTool.hidden = !fightOptions.showFighterInfo;
         for (const pos of ['top-left','top-right','bottom-left','bottom-right']) game.classList.toggle('ap-' + pos, apOptions.position === pos);
     });
 }
@@ -205,6 +207,9 @@ document.querySelectorAll('input[name="ap-position"]').forEach(input => input.on
 const ruleToggle = document.querySelector('#show-rule-tool');
 ruleToggle.checked = fightOptions.showRule;
 ruleToggle.onchange = event => { fightOptions.showRule = event.target.checked; refreshAPOptions(); };
+const infoToggle = document.querySelector('#show-fighter-info');
+infoToggle.checked = fightOptions.showFighterInfo;
+infoToggle.onchange = event => { fightOptions.showFighterInfo = event.target.checked; refreshAPOptions(); };
 const endColorInput = document.querySelector('#end-button-color');
 endColorInput.value = fightOptions.endColor;
 endColorInput.oninput = event => {
@@ -224,30 +229,36 @@ for (const team of ['blue', 'red']) {
 }
 
 
-// The rule control can be dragged anywhere inside the active phone screen.
-let ruleDrag = null;
+// Rule and fighter-info controls can be dragged inside the active fight screen.
+let toolDrag = null;
 display.addEventListener('pointerdown', event => {
-    const rule = event.target.closest('.rule-tool');
-    if (!rule || rule.hidden) return;
-    const game = rule.closest('.game');
+    const tool = event.target.closest('.rule-tool, .fighter-info-tool');
+    if (!tool || tool.hidden) return;
+    const game = tool.closest('.game');
     const rect = game.getBoundingClientRect();
     const scale = rect.width / game.offsetWidth;
-    ruleDrag = { rule, game, pointerId: event.pointerId, scale, startX: event.clientX, startY: event.clientY,
-        left: rule.offsetLeft, top: rule.offsetTop, moved: false };
-    rule.setPointerCapture(event.pointerId);
+    toolDrag = { tool, game, pointerId: event.pointerId, scale, startX: event.clientX, startY: event.clientY,
+        left: tool.offsetLeft, top: tool.offsetTop, moved: false };
+    tool.setPointerCapture(event.pointerId);
     event.preventDefault();
 });
 display.addEventListener('pointermove', event => {
-    if (!ruleDrag || event.pointerId !== ruleDrag.pointerId) return;
-    const d = ruleDrag, size = d.rule.offsetWidth;
+    if (!toolDrag || event.pointerId !== toolDrag.pointerId) return;
+    const d = toolDrag, size = d.tool.offsetWidth;
     const dx = (event.clientX - d.startX) / d.scale;
     const dy = (event.clientY - d.startY) / d.scale;
-    if (Math.abs(dx) + Math.abs(dy) > 2) d.moved = true;
+    if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true;
     const maxX = d.game.clientWidth - size, maxY = d.game.clientHeight - size;
-    d.rule.style.left = Math.max(0, Math.min(maxX, d.left + dx)) + 'px';
-    d.rule.style.top = Math.max(0, Math.min(maxY, d.top + dy)) + 'px';
+    d.tool.style.left = Math.max(0, Math.min(maxX, d.left + dx)) + 'px';
+    d.tool.style.top = Math.max(0, Math.min(maxY, d.top + dy)) + 'px';
 });
 display.addEventListener('pointerup', event => {
-    if (ruleDrag && event.pointerId === ruleDrag.pointerId) ruleDrag = null;
+    if (!toolDrag || event.pointerId !== toolDrag.pointerId) return;
+    const d = toolDrag;
+    if (d.tool.classList.contains('fighter-info-tool') && !d.moved) {
+        d.game.classList.toggle('fighter-info-visible');
+        d.tool.setAttribute('aria-pressed', String(d.game.classList.contains('fighter-info-visible')));
+    }
+    toolDrag = null;
 });
-display.addEventListener('pointercancel', () => { ruleDrag = null; });
+display.addEventListener('pointercancel', () => { toolDrag = null; }); });
