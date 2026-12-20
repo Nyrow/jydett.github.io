@@ -816,3 +816,21 @@
 .vertical-scroll-timer-v8 .event,
 .vertical-scroll-timer-v8 .event:first-child { width: 58px; height: 58px; }
 .vertical-scroll-timer-v8 .event:first-child img { width: 100%; }
+
+
+/* Global action-point badge options, shared by every rendered fight layout. */
+.game.ap-hidden .cost { display: none !important; }
+.game.ap-top-left .cost { top: -3px; bottom: auto; left: -3px; right: auto; }
+.game.ap-top-right .cost { top: -3px; bottom: auto; right: -3px; left: auto; }
+.game.ap-bottom-left .cost { bottom: -3px; top: auto; left: -3px; right: auto; }
+.game.ap-bottom-right .cost { bottom: -3px; top: auto; right: -3px; left: auto; }
+.game.ap-star .cost {
+    border: 0;
+    border-radius: 0;
+    clip-path: polygon(50% 0%, 62% 30%, 96% 35%, 72% 58%, 79% 94%, 50% 76%, 21% 94%, 28% 58%, 4% 35%, 38% 30%);
+    background: linear-gradient(155deg, #42bde8, #075481);
+    width: 23px;
+    height: 23px;
+    padding-top: 1px;
+    filter: drop-shadow(0 1px 2px #121e24);
+}
