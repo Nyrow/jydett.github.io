@@ -23,13 +23,15 @@ const compare = document.querySelector('#compare');
 const display = document.querySelector('#display');
 let active = 0;
 const apOptions = { show: true, icon: 'circle', position: 'bottom-right', greyBrightness: 48 };
-const fightOptions = { endColor: '#b8e85a', blueCount: 4, redCount: 5 };
+const fightOptions = { endColor: '#b8e85a', blueCount: 4, redCount: 5, showRule: false };
 function refreshAPOptions() {
     document.querySelectorAll('.game').forEach(game => {
         game.classList.toggle('ap-hidden', !apOptions.show);
         game.classList.toggle('ap-star', apOptions.icon === 'star');
         game.style.setProperty('--disabled-brightness', apOptions.greyBrightness / 100);
         game.style.setProperty('--end-button-color', fightOptions.endColor);
+        const rule = game.querySelector('.rule-tool');
+        if (rule) rule.hidden = !fightOptions.showRule;
         for (const pos of ['top-left','top-right','bottom-left','bottom-right']) game.classList.toggle('ap-' + pos, apOptions.position === pos);
     });
 }
@@ -200,7 +202,7 @@ document.querySelectorAll('input[name="ap-position"]').forEach(input => input.on
 });
 
 
-const endColorInput = document.querySelector('#end-button-color');
+const ruleToggle = document.querySelector('#show-rule-tool');\nruleToggle.checked = fightOptions.showRule;\nruleToggle.onchange = event => { fightOptions.showRule = event.target.checked; refreshAPOptions(); };\nconst endColorInput = document.querySelector('#end-button-color');
 endColorInput.value = fightOptions.endColor;
 endColorInput.oninput = event => {
     fightOptions.endColor = event.target.value;
@@ -217,3 +219,32 @@ for (const team of ['blue', 'red']) {
     control.value = String(fightOptions[team + 'Count']);
     control.onchange = event => updateTeamCount(team, event.target.value);
 }
+
+
+// The rule control can be dragged anywhere inside the active phone screen.
+let ruleDrag = null;
+display.addEventListener('pointerdown', event => {
+    const rule = event.target.closest('.rule-tool');
+    if (!rule || rule.hidden) return;
+    const game = rule.closest('.game');
+    const rect = game.getBoundingClientRect();
+    const scale = rect.width / game.offsetWidth;
+    ruleDrag = { rule, game, pointerId: event.pointerId, scale, startX: event.clientX, startY: event.clientY,
+        left: rule.offsetLeft, top: rule.offsetTop, moved: false };
+    rule.setPointerCapture(event.pointerId);
+    event.preventDefault();
+});
+display.addEventListener('pointermove', event => {
+    if (!ruleDrag || event.pointerId !== ruleDrag.pointerId) return;
+    const d = ruleDrag, size = d.rule.offsetWidth;
+    const dx = (event.clientX - d.startX) / d.scale;
+    const dy = (event.clientY - d.startY) / d.scale;
+    if (Math.abs(dx) + Math.abs(dy) > 2) d.moved = true;
+    const maxX = d.game.clientWidth - size, maxY = d.game.clientHeight - size;
+    d.rule.style.left = Math.max(0, Math.min(maxX, d.left + dx)) + 'px';
+    d.rule.style.top = Math.max(0, Math.min(maxY, d.top + dy)) + 'px';
+});
+display.addEventListener('pointerup', event => {
+    if (ruleDrag && event.pointerId === ruleDrag.pointerId) ruleDrag = null;
+});
+display.addEventListener('pointercancel', () => { ruleDrag = null; });
