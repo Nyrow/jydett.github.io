@@ -1084,3 +1084,15 @@
 /* v1.10.16: keep tooltips behind the spell rail after any toggle. */
 .game .vertical-rail { position: relative; z-index: 30 !important; }
 .game .detail { z-index: 10 !important; }
+
+
+/* v1.10.17: pin the spell rail to the right edge in V5, V6 and V7. */
+.game.vertical-scroll .vertical-rail {
+    position: absolute !important;
+    top: 50% !important;
+    right: var(--edge) !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    z-index: 30 !important;
+}
