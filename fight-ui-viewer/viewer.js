@@ -319,11 +319,14 @@ function initMovingGestures() {
             const distance = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
             const centerX = (pts[0].x + pts[1].x) / 2;
             const centerY = (pts[0].y + pts[1].y) / 2;
-            // Apply only 35% of the pinch-distance change: much finer, less jumpy control.
-            const nextScale = clamp(g.scale * Math.pow(distance / Math.max(1, g.distance), 0.35));
-            const ratio = nextScale / g.scale;
-            state.x = g.x + (centerX - g.centerX) + (g.centerX - g.x) * ratio;
-            state.y = g.y + (centerY - g.centerY) + (g.centerY - g.y) * ratio;
+            // Keep the exact point beneath the fingers fixed while scaling.
+            // This makes the board move naturally with the pinch midpoint.
+            const rect = board.getBoundingClientRect();
+            const nextScale = clamp(g.scale * distance / Math.max(1, g.distance));
+            const anchorX = (g.centerX - rect.left - g.x) / g.scale;
+            const anchorY = (g.centerY - rect.top - g.y) / g.scale;
+            state.x = (centerX - rect.left) - anchorX * nextScale;
+            state.y = (centerY - rect.top) - anchorY * nextScale;
             state.scale = nextScale;
             state.moved = true;
             apply();
@@ -345,14 +348,15 @@ function initMovingGestures() {
     }, true);
     world.addEventListener('wheel', event => {
         event.preventDefault();
-        const rect = world.getBoundingClientRect();
-        // Scale continuously with wheel delta instead of jumping 12% per event.
+        const rect = board.getBoundingClientRect();
+        // Zoom towards the pointer, using board-local coordinates.
         const factor = Math.exp(-event.deltaY * 0.0007);
         const nextScale = clamp(state.scale * factor);
-        const ratio = nextScale / state.scale;
         const px = event.clientX - rect.left, py = event.clientY - rect.top;
-        state.x = px - (px - state.x) * ratio;
-        state.y = py - (py - state.y) * ratio;
+        const anchorX = (px - state.x) / state.scale;
+        const anchorY = (py - state.y) / state.scale;
+        state.x = px - anchorX * nextScale;
+        state.y = py - anchorY * nextScale;
         state.scale = nextScale;
         apply();
     }, { passive: false });
