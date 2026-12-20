@@ -316,3 +316,7 @@ nav {
 .general-options label { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
 .general-options input { accent-color: var(--accent); }
 .option-toggle { padding: 10px; border-radius: 9px; background: #ffffff0a; line-height: 1.35; }
+
+.general-options input[type="range"] { width: 100%; margin: 10px 0 2px; accent-color: var(--accent); cursor: pointer; }
+.grey-slider { display: flex; justify-content: space-between; margin-top: 16px; color: #bfc2c8; }
+.grey-slider strong { color: var(--accent); font-variant-numeric: tabular-nums; }
