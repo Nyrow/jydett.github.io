@@ -834,7 +834,7 @@
 }
 
 
-/* V8: isolated isometric board study — intentionally no combat UI. */
+/* V8: true isometric diamond grid, projected on two diagonal axes. */
 .iso8-only {
     position:relative;
     width:100%;
@@ -850,30 +850,26 @@
     overflow:hidden;
 }
 .iso8-only .iso8-board {
-    width:min(64%, 440px);
-    aspect-ratio:9 / 8;
-    display:grid;
-    grid-template-columns:repeat(9,1fr);
-    grid-template-rows:repeat(8,1fr);
-    transform:rotate(45deg) scale(.88);
-    gap:2px;
+    position:relative;
+    width:min(76%,680px);
+    aspect-ratio:2 / 1;
     filter:drop-shadow(0 18px 18px #0008);
 }
 .iso8-only .iso8-tile {
-    position:relative;
-    min-width:0;
-    min-height:0;
+    position:absolute;
+    width:11.7647059%;
+    height:23.5294118%;
+    box-sizing:border-box;
     background:linear-gradient(145deg,#718c78 0%,#496451 55%,#354b3c 100%);
-    border:1px solid #a9c5a066;
-    border-radius:2px;
-    box-shadow:inset 0 1px 2px #e4f2dc33,0 1px 2px #0006;
+    border:1px solid #26382c;
+    clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
 }
 .iso8-only .iso8-tile:nth-child(odd) {
     background:linear-gradient(145deg,#78927d 0%,#526d59 55%,#3b5342 100%);
 }
 .iso8-only .iso8-tile.has-panda {
     background:linear-gradient(145deg,#8cb58d,#527e5b);
-    box-shadow:inset 0 0 0 2px #c7f5a777,0 0 16px #72db8b66;
+    filter:drop-shadow(0 0 5px #72db8b99);
 }
 .iso8-only .iso8-panda {
     position:absolute;
@@ -882,7 +878,6 @@
     height:150%;
     left:0;
     top:-63%;
-    transform:rotate(-45deg);
     pointer-events:none;
 }
 .iso8-only .iso8-panda .head {
@@ -930,5 +925,5 @@
     box-shadow:0 3px 4px #0009;
 }
 @container (width < 790px) {
-    .iso8-only .iso8-board {width:min(72%,380px);transform:rotate(45deg) scale(.86)}
+    .iso8-only .iso8-board {width:min(88%,620px)}
 }
