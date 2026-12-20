@@ -187,6 +187,7 @@ function choose(index) {
     scaleDisplay(display);
     fitV7DeityCards(display);
     refreshAPOptions();
+    if (location.hash === '#moving') initMovingGestures();
 }
 
 function showScreen() {
@@ -320,8 +321,8 @@ function initMovingGestures() {
             const centerY = (pts[0].y + pts[1].y) / 2;
             const nextScale = clamp(g.scale * distance / Math.max(1, g.distance));
             const ratio = nextScale / g.scale;
-            state.x = centerX - (g.centerX - g.x) * ratio - g.centerX + centerX;
-            state.y = centerY - (g.centerY - g.y) * ratio - g.centerY + centerY;
+            state.x = g.x + (centerX - g.centerX) + (g.centerX - g.x) * ratio;
+            state.y = g.y + (centerY - g.centerY) + (g.centerY - g.y) * ratio;
             state.scale = nextScale;
             state.moved = true;
             apply();
