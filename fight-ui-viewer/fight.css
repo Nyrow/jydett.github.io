@@ -959,7 +959,8 @@
 
 /* Shared utility-button styling for draggable tools, matching Chat / Toolbar. */
 .game .rule-tool,
-.game .fighter-info-tool {
+.game .fighter-info-tool,
+.game .facing-trigger {
     border: 1px solid rgba(255,255,255,.22);
     border-radius: 10px;
     background: linear-gradient(145deg, #30322f, #171a18);
@@ -982,6 +983,7 @@
 .game .stats {
     opacity: 1 !important;
     background-color: color-mix(in srgb, #191b18 calc(var(--button-bg-opacity) * 100%), transparent) !important;
+    border-color: color-mix(in srgb, #c8b77d calc(var(--button-bg-opacity) * 100%), transparent) !important;
 }
 .game .spells,
 .game .vertical-rail {
