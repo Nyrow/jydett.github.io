@@ -26,6 +26,7 @@ const paths = {
     flag: '<path d="M5 22V4m0 1c5-6 8 4 15-1v11c-7 5-10-5-15 1z"/>',
     chat: '<path d="M21 13a5 5 0 0 1-5 5h-5l-6 4v-5a5 5 0 0 1-3-4V8a5 5 0 0 1 5-5h9a5 5 0 0 1 5 5z"/><path d="M7 9h9m-9 4h5"/>',
     tools: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     grid: '<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18m6 0V3M3 9h18M3 15h18"/>',
     layers: '<path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
     eye: '<path d="M2 12Q12-3 22 12 12 27 2 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -104,7 +105,7 @@ function eventStrip() {
 
 function stats() {
     return `<button class="stats" data-fighter="0" aria-label="Current fighter details" title="Inspect active fighter">
-        <span class="hp" aria-label="75 points de vie">${icon('heart')}<strong>75</strong><small>PDV</small></span>
+        <span class="hp" aria-label="80 points de vie">${icon('heart')}<strong>80</strong><small>PDV</small></span>
         <span class="ap" aria-label="6 points d'action">${icon('star')}<strong>6</strong><small>PA</small></span>
         <span class="mp" aria-label="3 points de mouvement">${icon('boot')}<strong>3</strong><small>PM</small></span>
     </button>`;
@@ -194,7 +195,7 @@ function mobile(hand, verticalScroll = false, timerHud = false, v7 = false, v8 =
         ${v7 ? '' : '<button class="utility forfeit" data-detail="forfeit" aria-label="Forfeit" title="Forfeit">' + icon('flag') + '</button>'}
         ${v7 ? '<div class="v7-stats-slot">' + stats() + '</div>' : ''}
         <div class="utilities">
-            <button class="utility" data-detail="menu" aria-label="Menu" title="Menu">${icon('tools')}</button>
+            <button class="utility" data-detail="menu" aria-label="Menu" title="Menu">${icon('menu')}</button>
             <button class="utility chat" data-detail="chat" aria-label="Chat" title="Chat">${icon('chat')}</button>
         </div>
         ${hand || timerHud ? '' : clock}
@@ -226,20 +227,20 @@ function fightScreen(id) {
                 <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="3" fill="#302b16" stroke="#b5a15b" stroke-width="2.5"/><path d="M10 10h28v8H10z" fill="#d4bd58"/><path d="M14 34c0-6 4-9 10-9s10 3 10 9v3H14z" fill="#c6ad4f"/><circle cx="24" cy="21" r="5" fill="#d8c46e"/></svg>
             </button>
             <div class="fighter-info-overlay" aria-hidden="true">
-                <div class="fighter-info blue-info" style="--x:17%;--y:35%"><b>Aelyra</b><span>100/100 PDV</span></div>
+                <div class="fighter-info blue-info" style="--x:17%;--y:35%"><b>Aelyra</b><span>80/80 PDV</span></div>
                 <div class="fighter-info blue-info" style="--x:18%;--y:53%"><b>Miloza</b><span>90/90 PDV</span></div>
-                <div class="fighter-info blue-info" style="--x:57%;--y:53%"><b>Zelko</b><span>120/120 PDV</span></div>
-                <div class="fighter-info blue-info" style="--x:36%;--y:73%"><b>Ravka</b><span>150/150 PDV</span></div>
-                <div class="fighter-info blue-info" style="--x:48%;--y:75%"><b>Sylven</b><span>110/110 PDV</span></div>
+                <div class="fighter-info blue-info" style="--x:57%;--y:53%"><b>Zelko</b><span>70/70 PDV</span></div>
+                <div class="fighter-info blue-info" style="--x:36%;--y:73%"><b>Ravka</b><span>60/60 PDV</span></div>
+                <div class="fighter-info blue-info" style="--x:48%;--y:75%"><b>Sylven</b><span>65/65 PDV</span></div>
                 <div class="fighter-info blue-info" style="--x:72%;--y:83%"><b>Bamboulin</b><span>130/130 PDV</span></div>
-                <div class="fighter-info blue-info" style="--x:10%;--y:82%"><b>Rikiki</b><span>95/95 PDV</span></div>
-                <div class="fighter-info red-info" style="--x:84%;--y:18%"><b>Miawka</b><span>100/100 PDV</span></div>
-                <div class="fighter-info red-info" style="--x:79%;--y:72%"><b>Brakmar</b><span>140/140 PDV</span></div>
-                <div class="fighter-info red-info" style="--x:65%;--y:27%"><b>Nyx</b><span>85/85 PDV</span></div>
-                <div class="fighter-info red-info" style="--x:48%;--y:15%"><b>Flècheline</b><span>105/105 PDV</span></div>
-                <div class="fighter-info red-info" style="--x:91%;--y:47%"><b>Chronos</b><span>120/120 PDV</span></div>
-                <div class="fighter-info red-info" style="--x:30%;--y:18%"><b>Karnage</b><span>150/150 PDV</span></div>
-                <div class="fighter-info red-info" style="--x:59%;--y:42%"><b>Feuillombre</b><span>110/110 PDV</span></div>
+                <div class="fighter-info blue-info" style="--x:10%;--y:82%"><b>Rikiki</b><span>80/80 PDV</span></div>
+                <div class="fighter-info red-info" style="--x:84%;--y:18%"><b>Miawka</b><span>80/80 PDV</span></div>
+                <div class="fighter-info red-info" style="--x:79%;--y:72%"><b>Brakmar</b><span>60/60 PDV</span></div>
+                <div class="fighter-info red-info" style="--x:65%;--y:27%"><b>Nyx</b><span>90/90 PDV</span></div>
+                <div class="fighter-info red-info" style="--x:48%;--y:15%"><b>Flècheline</b><span>70/70 PDV</span></div>
+                <div class="fighter-info red-info" style="--x:91%;--y:47%"><b>Chronos</b><span>70/70 PDV</span></div>
+                <div class="fighter-info red-info" style="--x:30%;--y:18%"><b>Karnage</b><span>60/60 PDV</span></div>
+                <div class="fighter-info red-info" style="--x:59%;--y:42%"><b>Feuillombre</b><span>65/65 PDV</span></div>
             </div>`}    </div>`;
 }
 
