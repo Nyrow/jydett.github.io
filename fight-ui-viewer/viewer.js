@@ -16,12 +16,15 @@ const teamLayouts = [
 ];
 
 function movingScreen() {
-    // A true 15 × 15 isometric lattice: two families of parallel 30° lines.
+    // 15 × 15 diamond grid. One move = one edge to an adjacent tile.
     const halfW = 20;
     const halfH = halfW * Math.tan(Math.PI / 6);
     const originX = 300;
     const originY = 20;
+    const center = 7;
+    const movement = 3;
     const lines = [];
+    const reachable = [];
 
     for (let i = 0; i <= 15; i++) {
         const x1 = originX + i * halfW;
@@ -37,18 +40,30 @@ function movingScreen() {
         lines.push(`<path d="M ${a1} ${b1} L ${a2} ${b2}"/>`);
     }
 
-    return `<div class="moving-board" aria-label="Isometric grid, 15 by 15, with a character at the center">
-        <svg class="iso-grid" viewBox="0 0 600 386" preserveAspectRatio="xMidYMid meet" role="img" aria-label="15 by 15 isometric grid at 30 degrees">
+    for (let row = 0; row < 15; row++) {
+        for (let col = 0; col < 15; col++) {
+            if (Math.abs(row - center) + Math.abs(col - center) > movement) continue;
+            const x = originX + (col - row) * halfW;
+            const y = originY + (col + row) * halfH;
+            reachable.push(`<path class="iso-reachable-tile" d="M ${x} ${y} l ${halfW} ${halfH} l -${halfW} ${halfH} l -${halfW} -${halfH} Z"/>`);
+        }
+    }
+
+    // The feet touch the center of tile (7,7), not a grid intersection.
+    return `<div class="moving-board" aria-label="Isometric grid, 15 by 15. Character centered on a tile with 3 movement points highlighted.">
+        <svg class="iso-grid" viewBox="0 0 600 386" preserveAspectRatio="xMidYMid meet" role="img" aria-label="15 by 15 isometric grid with three movement points">
             <path class="iso-diamond" d="M 300 20 L 600 193 L 300 366 L 0 193 Z"/>
+            <g class="iso-reachable">${reachable.join('')}</g>
             <g class="iso-lines">${lines.join('')}</g>
-            <g class="iso-character" transform="translate(300 193)">
-                <ellipse cx="0" cy="12" rx="13" ry="6" class="iso-shadow"/>
-                <path d="M-8 1 L-9 13 Q0 19 9 13 L8 1Z" class="iso-body"/>
-                <circle cx="0" cy="-6" r="7" class="iso-head"/>
-                <path d="M-8 -8 Q0 -19 8 -8Z" class="iso-hat"/>
-                <path d="M-4 0h8" class="iso-detail"/>
+            <g class="iso-character" transform="translate(300 174)">
+                <ellipse cx="0" cy="18" rx="13" ry="5" class="iso-shadow"/>
+                <path d="M-8 0 L-9 13 Q0 19 9 13 L8 0Z" class="iso-body"/>
+                <circle cx="0" cy="-7" r="7" class="iso-head"/>
+                <path d="M-8 -9 Q0 -20 8 -9Z" class="iso-hat"/>
+                <path d="M-4 -1h8" class="iso-detail"/>
             </g>
         </svg>
+        <span class="movement-points">3 PM</span>
     </div>`;
 }
 
