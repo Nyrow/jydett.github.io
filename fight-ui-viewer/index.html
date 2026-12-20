@@ -27,7 +27,7 @@
                 <path d="M16 25l9-9 3 3-3 3 4 4 2 1-4 4-1-2-4-4-3 3z"/>
             </svg>
             <h1>Arena UI</h1>
-            <span class="version" aria-label="Viewer version">v1.10.25</span>
+            <span class="version" aria-label="Viewer version">v1.10.26</span>
             <div class="screens" role="group" aria-label="Preview screen">
                 <a href="#fights">Fights</a>
                 <a href="#teams">Teams</a>
@@ -87,7 +87,15 @@
                 <label class="opacity-option"><span>Opacité commune des fonds de boutons <strong data-opacity-value="background">50%</strong></span><input type="range" min="0" max="100" value="50" id="button-bg-opacity"></label>
                 <p class="option-help">Contrôle uniquement les fonds de Chat, Toolbar, PDV / PA / PM, barre de sorts, Règle et Info combattants. Les icônes et textes restent opaques.</p>
             </section>  </section>
-            <section class="general-option-group">
+                        <section class="general-option-group">
+                <h3>Déplacement caméra</h3>
+                <fieldset>
+                    <legend>Nombre de doigts</legend>
+                    <label><input type="radio" name="camera-move" value="one" checked> 1 doigt</label>
+                    <label><input type="radio" name="camera-move" value="two"> 2 doigts</label>
+                </fieldset>
+            </section>
+<section class="general-option-group">
                 <h3>Apparence</h3>
                 <label class="color-option" for="end-button-color"><span>Couleur du bouton « Passer »</span><input id="end-button-color" type="color" value="#b8e85a"></label>
             </section>
