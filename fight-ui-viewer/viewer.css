@@ -333,3 +333,5 @@ nav {
 .opacity-option span { display: flex; justify-content: space-between; color: #d6d7da; }
 .opacity-option strong { color: var(--accent); font-variant-numeric: tabular-nums; }
 .opacity-option input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+.option-help { color: #aeb1b7; font-size: 11px; line-height: 1.4; margin: 8px 0 0; }
