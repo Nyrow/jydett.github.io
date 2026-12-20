@@ -133,7 +133,7 @@ function showScreen() {
         strip.append(item);
         observer.observe(item.querySelector('.display'));
     });
-    choose(teams ? 1 : 0);
+    choose(teams ? 1 : layouts.length - 1);
     setSize();
     if (comparing || matchMedia('(max-width: 570px) and (orientation: portrait)').matches) showComparison(true);
 }
