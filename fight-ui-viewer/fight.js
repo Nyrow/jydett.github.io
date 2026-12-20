@@ -215,6 +215,9 @@ function fightScreen(id) {
     return `<div class="game ${id}${timerHud ? " vertical-scroll" : ""}">
         <div class="board"></div>
         ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud, id === 'vertical-scroll-timer-v7', id === 'vertical-scroll-timer-v8')}
+        <button class="rule-tool" type="button" aria-label="Règle" title="Règle" hidden>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 5h38v38H5z" fill="#262313" stroke="#a99a60" stroke-width="2.5"/><path d="M11 37 37 11v26z" fill="#b9aa70" fill-opacity=".16" stroke="#c3b477" stroke-width="2"/><path d="M11 37h26V11" fill="none" stroke="#e0d39a" stroke-width="2.5"/><path d="M15 33l4-4m1 0 3-3m1 0 3-3m1 0 3-3" stroke="#a99a60" stroke-width="1.5"/></svg>
+        </button>
     </div>`;
 }
 
