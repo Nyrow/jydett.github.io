@@ -342,15 +342,18 @@ function initMovingGestures() {
     });
     const finish = event => {
         state.pointers.delete(event.pointerId);
-        if (state.moved) state.suppressClick = true;
+        // Ignore only the synthetic click immediately following a drag/pinch.
+        // Never leave a stale suppression flag that can eat the next deliberate tile tap.
+        if (state.moved) state.suppressClickUntil = Date.now() + 250;
         state.gesture = makeGesture();
     };
     world.addEventListener('pointerup', finish);
     world.addEventListener('pointercancel', finish);
     world.addEventListener('lostpointercapture', finish);
     board.addEventListener('click', event => {
-        if (state.suppressClick) {
-            state.suppressClick = false;
+        if (Date.now() <= (state.suppressClickUntil || 0)) {
+            state.suppressClickUntil = 0;
+            event.preventDefault();
             event.stopImmediatePropagation();
         }
     }, true);
