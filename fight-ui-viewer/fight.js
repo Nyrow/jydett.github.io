@@ -85,57 +85,6 @@ function timeline(timerHud = false) {
         ${red.map(fighter => fighterButton(fighter, 'red')).join('')}
     </div>`;
 }
-let isoMove = { col: 2, row: 2, pm: 3, turn: 1 };
-const isoBlocked = new Set(['4,1','4,2','4,3','3,4']);
-const isoEnemies = new Map([['6,1','C'],['6,3','S'],['5,5','E']]);
-
-function isoReachable() {
-    const found = new Map();
-    for(let row=0;row<7;row++) for(let col=0;col<8;col++) {
-        const key=col+','+row, distance=Math.abs(col-isoMove.col)+Math.abs(row-isoMove.row);
-        if(distance<=isoMove.pm && !isoBlocked.has(key) && !isoEnemies.has(key)) found.set(key,distance);
-    }
-    return found;
-}
-function isoBoard() {
-    const reach=isoReachable(), tiles=[];
-    for(let row=0;row<7;row++) for(let col=0;col<8;col++) {
-        const key=col+','+row, active=col===isoMove.col&&row===isoMove.row;
-        const enemy=isoEnemies.get(key), blocked=isoBlocked.has(key), cost=reach.get(key);
-        const cls=['iso-tile',cost!==undefined?'can-move':'',active?'active-tile':'',enemy?'occupied':'',blocked?'blocked':''].filter(Boolean).join(' ');
-        let token=active?'<span class="iso-panda"><b></b></span>':enemy?'<span class="iso-enemy">'+enemy+'</span>':blocked?'<span class="iso-rock"></span>':'';
-        tiles.push('<button class="'+cls+'" data-iso="'+key+'" '+(cost===undefined||active?'disabled':'')+' aria-label="'+(active?'Active Pandawa':enemy?'Enemy occupied':blocked?'Obstacle':cost!==undefined?'Move here, '+cost+' PM':'Out of reach')+'">'+token+(cost!==undefined&&!active?'<small>'+cost+'</small>':'')+'</button>');
-    }
-    return '<div class="iso-scene"><div class="iso-status"><span><b>PANDAWA</b><small>ACTIVE FIGHTER</small></span><strong>'+isoMove.pm+' <small>PM</small></strong></div><div class="iso-grid">'+tiles.join('')+'</div><div class="iso-legend"><span><i></i>Move available</span><span><i></i>Occupied / blocked</span></div><div class="iso-message">Tap a highlighted tile to move</div></div>';
-}
-function isoMoveTo(game,key) {
-    const cost=isoReachable().get(key);
-    if(cost===undefined||cost===0) return;
-    const [col,row]=key.split(',').map(Number);
-    isoMove.col=col; isoMove.row=row; isoMove.pm-=cost;
-    game.querySelector('.iso-scene').outerHTML=isoBoard();
-    const mp=game.querySelector('.stats .mp');
-    if(mp) mp.innerHTML=icon('boot')+isoMove.pm;
-    game.querySelector('.iso-message').textContent=isoMove.pm?'Moved '+cost+' PM · '+isoMove.pm+' PM remaining':'No PM remaining · End turn to refresh';
-}
-function isoEndTurn(game) {
-    isoMove.turn++;
-    isoMove.col=2; isoMove.row=2; isoMove.pm=3;
-    game.querySelector('.iso-scene').outerHTML=isoBoard();
-    const mp=game.querySelector('.stats .mp');
-    if(mp) mp.innerHTML=icon('boot')+'3';
-    const hint=game.querySelector('.iso-message');
-    if(hint) hint.textContent='Turn '+isoMove.turn+' · Pandawa has 3 PM';
-    const marker=game.querySelector('.turn-marker b');
-    if(marker) marker.textContent=isoMove.turn;
-    const seconds=game.querySelector('.end-icon-only .seconds');
-    if(seconds) seconds.textContent='30s';
-    game.dataset.remaining='30';
-    const progress=game.querySelector('.turn-progress span');
-    if(progress) progress.style.width='100%';
-    game.querySelector('.turn-progress')?.classList.remove('critical');
-}
-
 function eventStrip() {
     return `<div class="events" aria-label="Fight events">
         ${events.map(({ id, name }, i) => `
@@ -227,7 +176,7 @@ function facingControl() {
     </div>`;
 }
 
-function mobile(hand, verticalScroll = false, timerHud = false, movementHud = false) {
+function mobile(hand, verticalScroll = false, timerHud = false) {
     const clock = `<div class="clock"><span>Turn 1</span><strong>${icon('time')}27s</strong></div>`;
     const timerProgress = timerHud ? '<div class="turn-progress" role="img" aria-label="30 seconds remaining"><span></span></div>' : '';
     const endButton = timerHud
@@ -257,33 +206,12 @@ function mobile(hand, verticalScroll = false, timerHud = false, movementHud = fa
 }
 
 function fightScreen(id) {
-    if (id === 'iso-only') return isoOnlyScreen();
-    const movementHud = id === 'vertical-scroll-iso';
-    const timerHud = id === 'vertical-scroll-timer' || movementHud;
+    const timerHud = id === 'vertical-scroll-timer';
     const verticalScroll = id === 'vertical-scroll' || timerHud;
-    isoMove = { col: 2, row: 2, pm: 3, turn: 1 };
-    return `<div class="game ${timerHud ? 'vertical-scroll-timer' : id} ${movementHud ? 'vertical-scroll-iso' : ''}">
-        <div class="board">${movementHud ? isoBoard() : ''}</div>
+    return `<div class="game ${id}${timerHud ? " vertical-scroll" : ""}">
+        <div class="board"></div>
         ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud)}
     </div>`;
-}
-
-
-function isoOnlyScreen() {
-    const cols = 9, rows = 8, tiles = [];
-    for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
-        const panda = col === 4 && row === 4;
-        const span = cols + rows - 1;
-        const centerX = (col - row + rows) / span * 100;
-        const centerY = (col + row + 1) / span * 100;
-        const left = centerX - 100 / span;
-        const top = centerY - 100 / span;
-        tiles.push('<div class="iso8-tile' + (panda ? ' has-panda' : '') +
-            '" style="left:' + left + '%;top:' + top + '%">' +
-            (panda ? '<div class="iso8-panda"><span class="ear left"></span><span class="ear right"></span><span class="head"><i></i><b></b></span><span class="body"></span></div>' : '') +
-            '</div>');
-    }
-    return '<div class="game iso8-only"><div class="iso8-ground"><div class="iso8-board">' + tiles.join('') + '</div></div></div>';
 }
 
 // Live preview countdown shared by the top progress strip and end-turn control.
@@ -400,10 +328,6 @@ function closeDetail(container) {
 }
 
 function inspectFight(event) {
-    const game = event.currentTarget.querySelector('.game');
-    const isoTile = event.target.closest('[data-iso]');
-    if (isoTile && !isoTile.disabled) { isoMoveTo(game, isoTile.dataset.iso); return; }
-    if (event.target.closest('.end-icon-only') && game.classList.contains('vertical-scroll-iso')) { isoEndTurn(game); return; }
     const opener = event.target.closest('[data-fighter]');
     if (opener) {
         const container = event.currentTarget;
