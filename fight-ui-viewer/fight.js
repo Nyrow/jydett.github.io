@@ -273,10 +273,11 @@ function isoOnlyScreen() {
     const cols = 9, rows = 8, tiles = [];
     for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
         const panda = col === 4 && row === 4;
-        const centerX = (col - row + rows - 1) / (cols + rows - 2) * 100;
-        const centerY = (col + row) / (cols + rows - 2) * 100;
-        const left = centerX - 100 / (cols + rows - 2);
-        const top = centerY - 100 / (cols + rows - 2);
+        const span = cols + rows - 1;
+        const centerX = (col - row + rows) / span * 100;
+        const centerY = (col + row + 1) / span * 100;
+        const left = centerX - 100 / span;
+        const top = centerY - 100 / span;
         tiles.push('<div class="iso8-tile' + (panda ? ' has-panda' : '') +
             '" style="left:' + left + '%;top:' + top + '%">' +
             (panda ? '<div class="iso8-panda"><span class="ear left"></span><span class="ear right"></span><span class="head"><i></i><b></b></span><span class="body"></span></div>' : '') +
