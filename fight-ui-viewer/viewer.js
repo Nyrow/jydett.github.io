@@ -74,6 +74,7 @@ function movingScreen() {
     const ghostY = preview ? originY + (preview.col + preview.row) * halfH + halfH : 0;
 
     return `<div class="moving-board" aria-label="Isometric grid, 15 by 15. Click a reachable tile once to preview, twice to move.">
+        <div class="moving-world">
         <svg class="iso-grid" viewBox="0 0 600 386" preserveAspectRatio="xMidYMid meet" role="img" aria-label="15 by 15 isometric grid with orthogonal movement">
             <path class="iso-diamond" d="M 300 20 L 600 193 L 300 366 L 0 193 Z"/>
             <g class="iso-tiles">${tiles.join('')}</g>
@@ -82,6 +83,7 @@ function movingScreen() {
             ${movingCharacter(charX, charY)}
             ${preview ? movingCharacter(ghostX, ghostY, true) : ''}
         </svg>
+        </div>
         <span class="movement-points">${pm} PM</span>
         <button class="moving-pass end end-icon-only" type="button" aria-label="Passer et récupérer 3 PM" title="Passer">
             <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 39V27C7 12 18 4 33 4H43V0L63 16 43 33V26H33C24 26 19 30 19 39Z" fill="currentColor"/></svg>
@@ -270,6 +272,89 @@ display.addEventListener('teamchange', () => {
     });
 });
 
+
+function initMovingGestures() {
+    const board = display.querySelector('.moving-board');
+    const world = display.querySelector('.moving-world');
+    if (!board || !world || world.dataset.gesturesReady) return;
+    world.dataset.gesturesReady = 'true';
+    const state = { pointers: new Map(), scale: 1, x: 0, y: 0, gesture: null, moved: false, suppressClick: false };
+    const clamp = value => Math.min(3.5, Math.max(0.65, value));
+    const apply = () => { world.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) scale(${state.scale})`; };
+    const makeGesture = () => {
+        const pts = [...state.pointers.values()];
+        if (pts.length >= 2) return {
+            type: 'pinch',
+            distance: Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y),
+            centerX: (pts[0].x + pts[1].x) / 2,
+            centerY: (pts[0].y + pts[1].y) / 2,
+            scale: state.scale, x: state.x, y: state.y
+        };
+        if (pts.length === 1) return { type: 'pan', x: state.x, y: state.y, startX: pts[0].x, startY: pts[0].y };
+        return null;
+    };
+    world.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        event.preventDefault();
+        world.setPointerCapture(event.pointerId);
+        state.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        state.gesture = makeGesture();
+        state.moved = false;
+    });
+    world.addEventListener('pointermove', event => {
+        if (!state.pointers.has(event.pointerId)) return;
+        event.preventDefault();
+        state.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        const g = state.gesture;
+        if (!g) return;
+        const pts = [...state.pointers.values()];
+        if (g.type === 'pan' && pts.length === 1) {
+            const dx = pts[0].x - g.startX, dy = pts[0].y - g.startY;
+            if (Math.abs(dx) + Math.abs(dy) > 5) state.moved = true;
+            state.x = g.x + dx;
+            state.y = g.y + dy;
+            apply();
+        } else if (g.type === 'pinch' && pts.length >= 2) {
+            const distance = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+            const centerX = (pts[0].x + pts[1].x) / 2;
+            const centerY = (pts[0].y + pts[1].y) / 2;
+            const nextScale = clamp(g.scale * distance / Math.max(1, g.distance));
+            const ratio = nextScale / g.scale;
+            state.x = centerX - (g.centerX - g.x) * ratio - g.centerX + centerX;
+            state.y = centerY - (g.centerY - g.y) * ratio - g.centerY + centerY;
+            state.scale = nextScale;
+            state.moved = true;
+            apply();
+        }
+    });
+    const finish = event => {
+        state.pointers.delete(event.pointerId);
+        if (state.moved) state.suppressClick = true;
+        state.gesture = makeGesture();
+    };
+    world.addEventListener('pointerup', finish);
+    world.addEventListener('pointercancel', finish);
+    world.addEventListener('lostpointercapture', finish);
+    board.addEventListener('click', event => {
+        if (state.suppressClick) {
+            state.suppressClick = false;
+            event.stopImmediatePropagation();
+        }
+    }, true);
+    world.addEventListener('wheel', event => {
+        event.preventDefault();
+        const rect = world.getBoundingClientRect();
+        const factor = event.deltaY < 0 ? 1.12 : 1 / 1.12;
+        const nextScale = clamp(state.scale * factor);
+        const ratio = nextScale / state.scale;
+        const px = event.clientX - rect.left, py = event.clientY - rect.top;
+        state.x = px - (px - state.x) * ratio;
+        state.y = py - (py - state.y) * ratio;
+        state.scale = nextScale;
+        apply();
+    }, { passive: false });
+}
+
 display.addEventListener('click', event => {
     if (location.hash !== '#moving') return;
     if (event.target.closest('.moving-pass')) {
@@ -297,6 +382,7 @@ display.addEventListener('click', event => {
         movingState.preview = { row, col };
     }
     choose(active);
+    initMovingGestures();
 });
 window.addEventListener('hashchange', showScreen);
 window.addEventListener('resize', () => fitV7DeityCards(display));
