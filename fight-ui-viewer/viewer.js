@@ -23,11 +23,13 @@ const compare = document.querySelector('#compare');
 const display = document.querySelector('#display');
 let active = 0;
 const apOptions = { show: true, icon: 'circle', position: 'bottom-right', greyBrightness: 48 };
+const fightOptions = { endColor: '#b8e85a', blueCount: 4, redCount: 5 };
 function refreshAPOptions() {
     document.querySelectorAll('.game').forEach(game => {
         game.classList.toggle('ap-hidden', !apOptions.show);
         game.classList.toggle('ap-star', apOptions.icon === 'star');
         game.style.setProperty('--disabled-brightness', apOptions.greyBrightness / 100);
+        game.style.setProperty('--end-button-color', fightOptions.endColor);
         for (const pos of ['top-left','top-right','bottom-left','bottom-right']) game.classList.toggle('ap-' + pos, apOptions.position === pos);
     });
 }
@@ -195,3 +197,22 @@ document.querySelectorAll('input[name="ap-icon"]').forEach(input => input.onchan
 document.querySelectorAll('input[name="ap-position"]').forEach(input => input.onchange = event => {
     if (event.target.checked) { apOptions.position = event.target.value; refreshAPOptions(); }
 });
+
+
+const endColorInput = document.querySelector('#end-button-color');
+endColorInput.value = fightOptions.endColor;
+endColorInput.oninput = event => {
+    fightOptions.endColor = event.target.value;
+    refreshAPOptions();
+};
+function updateTeamCount(team, value) {
+    fightOptions[team + 'Count'] = Number(value);
+    window.fightPreviewOptions[team + 'Count'] = Number(value);
+    if (layouts === fightLayouts) choose(active);
+    if (viewer.classList.contains('comparing')) showScreen();
+}
+for (const team of ['blue', 'red']) {
+    const control = document.querySelector('#' + team + '-team-count');
+    control.value = String(fightOptions[team + 'Count']);
+    control.onchange = event => updateTeamCount(team, event.target.value);
+}
