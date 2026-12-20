@@ -1040,3 +1040,5 @@
     color: inherit;
 }
 .game .game-menu button:hover { background: #ffffff25; }
+
+.vertical-scroll-timer-v7 .events { gap: 3px; }
