@@ -194,7 +194,7 @@ function mobile(hand, verticalScroll = false, timerHud = false, v7 = false, v8 =
         <div class="dock">
             ${verticalScroll ? ((v7 || v8) ? '' : stats()) + verticalScrollBar() : `
                 ${hand ? coachBar() : stats()}
-                <button class="melee" data-detail="melee" aria-label="Melee attack"><img src="assets/melee.png" alt=""></button>
+                <button class="melee" data-detail="melee" aria-label="Melee attack"><img src="assets/melee.png" alt=""><b class="cost">5</b></button>
                 ${spellBar(hand)}
                 ${hand ? '' : coachBar()}`}
             <div class="turn">
