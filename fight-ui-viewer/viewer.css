@@ -386,9 +386,14 @@ nav {
 }
 .moving-board .iso-grid { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .iso-diamond { fill: #385b4a; fill-opacity: .58; stroke: #e0f5e5; stroke-width: 3; }
-.iso-reachable-tile { fill: #a9e85d; fill-opacity: .48; stroke: #d9ff9d; stroke-width: 1.4; }
+.iso-tile-hit { fill: transparent; stroke: none; pointer-events: all; cursor: default; }
+.iso-tile-hit.is-reachable { fill: #a9e85d; fill-opacity: .38; stroke: #d9ff9d; stroke-width: 1.3; cursor: pointer; }
+.iso-tile-hit.is-reachable:hover { fill-opacity: .68; }
+.iso-tile-hit.is-selected { fill: #b6eaff; fill-opacity: .72; stroke: #e5f8ff; stroke-width: 2; }
+.iso-route-tile { fill: #66c9f2; fill-opacity: .48; stroke: #b9edff; stroke-width: 1.8; pointer-events: none; }
 .iso-lines path { fill: none; stroke: #d2f0dc; stroke-width: 2; stroke-opacity: .95; vector-effect: non-scaling-stroke; }
-.iso-character { filter: drop-shadow(0 2px 2px #000b); }
+.iso-character { filter: drop-shadow(0 2px 2px #000b); pointer-events: none; }
+.iso-character-ghost { opacity: .38; filter: drop-shadow(0 0 5px #b8edff); }
 .movement-points {
     position: absolute;
     top: 8px;
@@ -400,6 +405,17 @@ nav {
     background: #17251dcc;
     font: 800 12px/1 Inter, sans-serif;
     letter-spacing: .5px;
+}
+.movement-hint {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    padding: 4px 7px;
+    border-radius: 5px;
+    color: #e3eee7;
+    background: #101b17cc;
+    font: 600 10px/1.2 Inter, sans-serif;
+    pointer-events: none;
 }
 .iso-shadow { fill: #080d0b; opacity: .7; }
 .iso-body { fill: #d7a64e; stroke: #392b1b; stroke-width: 1.5; }
