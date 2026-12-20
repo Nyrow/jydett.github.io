@@ -23,7 +23,7 @@ const compare = document.querySelector('#compare');
 const display = document.querySelector('#display');
 let active = 0;
 const apOptions = { show: true, icon: 'circle', position: 'bottom-right', greyBrightness: 48 };
-const fightOptions = { endColor: '#b8e85a', blueCount: 4, redCount: 5, showRule: false, showFighterInfo: false , backgroundOpacity: 100 };
+const fightOptions = { endColor: '#b8e85a', blueCount: 4, redCount: 5, showRule: true, showFighterInfo: true , backgroundOpacity: 100 };
 function refreshAPOptions() {
     document.querySelectorAll('.game').forEach(game => {
         game.classList.toggle('ap-hidden', !apOptions.show);
@@ -35,6 +35,17 @@ function refreshAPOptions() {
         if (rule) rule.hidden = !fightOptions.showRule;
         const infoTool = game.querySelector('.fighter-info-tool');
         if (infoTool) infoTool.hidden = !fightOptions.showFighterInfo;
+        const infoLabels = game.querySelectorAll('.fighter-info-overlay .fighter-info');
+        let blueIndex = 0, redIndex = 0;
+        infoLabels.forEach(label => {
+            if (label.classList.contains('blue-info')) {
+                label.hidden = blueIndex >= fightOptions.blueCount;
+                blueIndex++;
+            } else if (label.classList.contains('red-info')) {
+                label.hidden = redIndex >= fightOptions.redCount;
+                redIndex++;
+            }
+        });
         for (const pos of ['top-left','top-right','bottom-left','bottom-right']) game.classList.toggle('ap-' + pos, apOptions.position === pos);
     });
 }
