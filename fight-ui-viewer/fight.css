@@ -310,16 +310,24 @@
 .stats {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, max-content);
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    min-width: max-content;
+    box-sizing: border-box;
+    font-family: "Lilita One", sans-serif;
     font-size: 18px;
-    font-weight: 850;
+    font-weight: 400;
     font-variant-numeric: tabular-nums;
-    gap: 2px 8px;
-    padding: 4px 9px;
+    gap: 3px 10px;
+    padding: 7px 11px;
 }
-.stats span { display: flex; align-items: center; gap: 5px; justify-content: center; }
-.stats svg { width: 18px; filter: drop-shadow(0 1px 1px #0009); }
-.stats .hp { grid-column: span 2; }
+.stats span { display: inline-flex; align-items: center; gap: 4px; justify-content: center; white-space: nowrap; }
+.stats span strong { font: inherit; }
+.stats span small { font: 400 11px/1 "Lilita One", sans-serif; letter-spacing: .1px; opacity: .95; }
+.stats svg { width: 18px; height: 18px; flex: 0 0 18px; filter: drop-shadow(0 1px 1px #0009); }
+.stats .hp { grid-column: auto; }
 .hp svg { color: #ff5a63; }
 .ap svg { color: #48d7ff; }
 .mp svg { color: #a4e457; }
@@ -849,6 +857,21 @@
 .game .rule-tool svg { width: 100%; height: 100%; stroke-linejoin: miter; }
 
 
+@font-face {
+    font-family: "Copperplate Gothic Condensed";
+    src: url("assets/COPPERPLATE%20GOTHIC%20CONDENSED%20BOLD.OTF") format("opentype");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Lilita One";
+    src: url("assets/LilitaOne-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
 /* Fighter information toggle and translucent name / HP plates. */
 .game .fighter-info-tool {
     position: absolute;
@@ -885,11 +908,11 @@
     color: #fff;
     background: rgba(12, 13, 14, .76);
     box-shadow: 0 2px 5px #0007;
-    font: 700 clamp(8px, 1.6cqw, 15px)/1.2 Georgia, serif;
+    font: 700 clamp(8px, 1.6cqw, 15px)/1.2 "Copperplate Gothic Condensed", Georgia, serif;
     white-space: nowrap;
 }
-.fighter-info b { font-variant: small-caps; }
-.fighter-info span { font-family: Arial, sans-serif; font-size: .88em; font-weight: 600; }
+.fighter-info b { font-variant: small-caps; font-family: "Copperplate Gothic Condensed", Georgia, serif; }
+.fighter-info span { font-family: "Copperplate Gothic Condensed", Georgia, serif; font-size: .88em; font-weight: 700; }
 .fighter-info.blue-info { border-left: 2px solid #58a9d8; }
 .fighter-info.red-info { border-left: 2px solid #c75c52; }
 
