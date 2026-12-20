@@ -16,6 +16,8 @@ const teamLayouts = [
 ];
 
 const movingState = { row: 7, col: 7, pm: 3, preview: null };
+// Camera state survives the Moving screen redraws caused by previewing or confirming a move.
+const movingCamera = { scale: 1, x: 0, y: 0 };
 
 function movingCharacter(x, y, ghost = false) {
     return `<g class="iso-character${ghost ? ' iso-character-ghost' : ''}" transform="translate(${x} ${y - 19})">
@@ -279,9 +281,15 @@ function initMovingGestures() {
     const world = display.querySelector('.moving-world');
     if (!board || !world || world.dataset.gesturesReady) return;
     world.dataset.gesturesReady = 'true';
-    const state = { pointers: new Map(), scale: 1, x: 0, y: 0, gesture: null, moved: false, suppressClick: false };
+    const state = { pointers: new Map(), scale: movingCamera.scale, x: movingCamera.x, y: movingCamera.y, gesture: null, moved: false, suppressClick: false };
     const clamp = value => Math.min(3.5, Math.max(0.65, value));
-    const apply = () => { world.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) scale(${state.scale})`; };
+    const apply = () => {
+        movingCamera.scale = state.scale;
+        movingCamera.x = state.x;
+        movingCamera.y = state.y;
+        world.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) scale(${state.scale})`;
+    };
+    apply();
     const makeGesture = () => {
         const pts = [...state.pointers.values()];
         if (pts.length >= 2) return {
