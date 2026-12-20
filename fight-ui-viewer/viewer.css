@@ -379,15 +379,28 @@ nav {
 .moving-board {
     position: absolute;
     inset: 0;
-    display: grid;
-    place-items: center;
+    display: block;
     overflow: hidden;
+    transform-origin: top left;
     background: radial-gradient(ellipse at center, #283b34 0%, #18211f 72%);
 }
 .moving-board .iso-grid { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .iso-diamond { fill: #385b4a; fill-opacity: .58; stroke: #e0f5e5; stroke-width: 3; }
+.iso-reachable-tile { fill: #a9e85d; fill-opacity: .48; stroke: #d9ff9d; stroke-width: 1.4; }
 .iso-lines path { fill: none; stroke: #d2f0dc; stroke-width: 2; stroke-opacity: .95; vector-effect: non-scaling-stroke; }
 .iso-character { filter: drop-shadow(0 2px 2px #000b); }
+.movement-points {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    padding: 4px 8px;
+    border: 1px solid #d9ff9d88;
+    border-radius: 6px;
+    color: #e7ffc9;
+    background: #17251dcc;
+    font: 800 12px/1 Inter, sans-serif;
+    letter-spacing: .5px;
+}
 .iso-shadow { fill: #080d0b; opacity: .7; }
 .iso-body { fill: #d7a64e; stroke: #392b1b; stroke-width: 1.5; }
 .iso-head { fill: #f0c99a; stroke: #392b1b; stroke-width: 1.3; }
