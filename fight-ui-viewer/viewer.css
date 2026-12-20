@@ -253,6 +253,36 @@ nav {
     [aria-pressed=true] .index::after { display: none; }
     #caption { font-size: 13px; margin-top: 15px; }
 }
+/* Mobile portrait: split the top navigation into compact rows instead of overflowing. */
+@media (max-width: 570px) and (orientation: portrait) {
+    header {
+        height: auto;
+        min-height: var(--header);
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+    }
+    .brand {
+        width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+    .screens {
+        margin-left: auto;
+        max-width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .screens a { padding: 7px 10px; }
+    .controls {
+        width: 100%;
+        min-width: 0;
+        justify-content: space-between;
+        gap: 6px;
+    }
+    .controls button, .device-picker { min-width: 0; }
+}
 @media (max-width: 570px) {
     #compare { width: 38px; justify-content: center; padding: 0; }
     #compare span { display: none; }
