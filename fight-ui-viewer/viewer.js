@@ -22,9 +22,10 @@ const compare = document.querySelector('#compare');
 const display = document.querySelector('#display');
 let active = 0;
 const apOptions = { show: true, icon: 'circle', position: 'bottom-right', greyBrightness: 48 };
-const fightOptions = { endColor: '#b8e85a', blueCount: 4, redCount: 5, showRule: true, showFighterInfo: true , backgroundOpacity: 50 };
+const fightOptions = { endColor: '#b8e85a', blueCount: 4, redCount: 5, showRule: true, showFighterInfo: true, backgroundOpacity: 50, spellCount: 6, specialCount: 2 };
 function refreshAPOptions() {
     document.querySelectorAll('.game').forEach(game => {
+        if (game.classList.contains('original')) return;
         game.classList.toggle('ap-hidden', !apOptions.show);
         game.classList.toggle('ap-star', apOptions.icon === 'star');
         game.style.setProperty('--disabled-brightness', apOptions.greyBrightness / 100);
@@ -246,6 +247,21 @@ function updateTeamCount(team, value) {
     if (layouts === fightLayouts) choose(active);
     if (viewer.classList.contains('comparing')) showScreen();
 }
+function updateCardCounts() {
+    fightOptions.spellCount = Number(document.querySelector('#spell-count').value);
+    fightOptions.specialCount = Number(document.querySelector('#special-count').value);
+    window.fightPreviewOptions.spellCount = fightOptions.spellCount;
+    window.fightPreviewOptions.specialCount = fightOptions.specialCount;
+    document.querySelector('#spell-count-value').textContent = fightOptions.spellCount;
+    document.querySelector('#special-count-value').textContent = fightOptions.specialCount;
+    if (layouts === fightLayouts) choose(active);
+    if (viewer.classList.contains('comparing')) showScreen();
+}
+document.querySelector('#spell-count').value = String(fightOptions.spellCount);
+document.querySelector('#special-count').value = String(fightOptions.specialCount);
+document.querySelector('#spell-count').oninput = updateCardCounts;
+document.querySelector('#special-count').oninput = updateCardCounts;
+
 for (const team of ['blue', 'red']) {
     const control = document.querySelector('#' + team + '-team-count');
     control.value = String(fightOptions[team + 'Count']);
