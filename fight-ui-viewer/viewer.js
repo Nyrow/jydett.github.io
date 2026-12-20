@@ -6,6 +6,7 @@ const fightLayouts = [
     { id: 'vertical-scroll', name: 'Vertical scroll', caption: 'Six spells, melee and two coach cards in a scrollable right-side rail.' },
     { id: 'vertical-scroll-timer', name: 'Vertical scroll + timer', caption: 'Vertical spell rail, orange end-turn arrow and dual turn timer.' },
     { id: 'vertical-scroll-timer-v7', name: 'V7 · Vertical stats', caption: 'V6 duplicated: no forfeit button, vertical HP/AP/MP under the Panda.' },
+    { id: 'vertical-scroll-timer-v8', name: 'V8 · Deity cards left', caption: 'V7 base: deity cards bottom-left, fighter stats top-right.' },
 ];
 
 const teamLayouts = [
