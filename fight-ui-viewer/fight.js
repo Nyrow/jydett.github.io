@@ -137,16 +137,16 @@ function coachBar() {
 function verticalScrollBar() {
     const coachNames = ['Engluement', 'Célérité'];
     return `<div class="vertical-rail" aria-label="Combat actions, scroll to see all nine">
+        <button class="melee" data-detail="melee" aria-label="Corps à corps, 5 PA" title="Corps à corps — 5 PA">
+            <img src="assets/melee.png" alt="">
+            <b class="cost">5</b>
+        </button>
         ${spells.map(({ id, name, ap, locked }, i) => `
             <button class="spell${locked ? ' locked' : ''}" data-detail="spell-${i}"
                     aria-label="${name}, ${ap} AP${locked ? ', unavailable' : ''}" title="${name}">
                 <img src="assets/icon-${id}.png" alt="">
                 <b class="cost">${ap}</b>
             </button>`).join('')}
-        <button class="melee" data-detail="melee" aria-label="Corps à corps, 5 PA" title="Corps à corps — 5 PA">
-            <img src="assets/melee.png" alt="">
-            <b class="cost">5</b>
-        </button>
         ${coach.map(({ id, ap }, i) => `
             <button class="coach-card" data-detail="coach-${i}" aria-label="${coachNames[i]}, ${ap} AP" title="${coachNames[i]}">
                 <img src="assets/spell-${id}.png" alt="">
