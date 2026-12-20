@@ -18,6 +18,7 @@ const events = [
 ];
 const directions = { nw: 'Northwest', ne: 'Northeast', sw: 'Southwest', se: 'Southeast' };
 let facing = 'sw';
+window.fightPreviewOptions = { blueCount: 4, redCount: 5 };
 
 const paths = {
     chevron: '<path d="m5 9 7 7 7-7"/>',
@@ -66,6 +67,10 @@ function timeline(timerHud = false) {
         { index: 2, breed: 1, name: 'Feca' },
         { index: 4, breed: 5, name: 'Xelor' },
     ];
+    const blueCount = Math.max(1, Math.min(7, window.fightPreviewOptions?.blueCount ?? 4));
+    const redCount = Math.max(1, Math.min(7, window.fightPreviewOptions?.redCount ?? 5));
+    const blueTeam = Array.from({ length: blueCount }, (_, i) => blue[i % blue.length]);
+    const redTeam = Array.from({ length: redCount }, (_, i) => red[i % red.length]);
     const fighterButton = (fighter, side) => {
         const { index, breed, name } = fighter;
         const spriteIndex = (breed - 1) * 2;
@@ -80,9 +85,9 @@ function timeline(timerHud = false) {
         </button>`;
     };
     return `<div class="timeline" aria-label="Turn order">
-        ${blue.map(fighter => fighterButton(fighter, 'blue')).join('')}
+        ${blueTeam.map(fighter => fighterButton(fighter, 'blue')).join('')}
         <span class="turn-marker" role="img" aria-label="Turn 3 begins"><span class="turn-marker-arrow">↪</span><b>3</b></span>
-        ${red.map(fighter => fighterButton(fighter, 'red')).join('')}
+        ${redTeam.map(fighter => fighterButton(fighter, 'red')).join('')}
     </div>`;
 }
 function eventStrip() {
