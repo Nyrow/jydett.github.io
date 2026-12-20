@@ -6,14 +6,14 @@
     <meta name="theme-color" content="#111214">
     <title>Fight UI · Mobile preview</title>
     <link rel="stylesheet" href="viewer.css?v=1.0.0">
-    <link rel="stylesheet" href="fight.css?v=ap-options-2">
+    <link rel="stylesheet" href="fight.css?v=ap-options-3">
     <link rel="stylesheet" href="coach.css">
     <link rel="stylesheet" href="team.css">
-    <script defer src="fight.js?v=ap-options-2"></script>
+    <script defer src="fight.js?v=ap-options-3"></script>
     <script defer src="coach.js"></script>
     <script defer src="team-data.js"></script>
     <script defer src="team.js"></script>
-    <script defer src="viewer.js?v=ap-options-2"></script>
+    <script defer src="viewer.js?v=ap-options-3"></script>
 </head>
 <body>
     <header>
@@ -24,7 +24,7 @@
                 <path d="M16 25l9-9 3 3-3 3 4 4 2 1-4 4-1-2-4-4-3 3z"/>
             </svg>
             <h1>Arena UI</h1>
-            <span class="version" aria-label="Viewer version">v1.6.1</span>
+            <span class="version" aria-label="Viewer version">v1.6.2</span>
             <div class="screens" role="group" aria-label="Preview screen">
                 <a href="#fights">Fights</a>
                 <a href="#teams">Teams</a>
@@ -50,7 +50,7 @@
             </button>
         </div>
     </header>
-    <main>\n        <aside id="general-options-panel" class="general-options" hidden aria-label="General options">\n            <div class="options-heading"><h2>Options générales</h2><button type="button" id="close-general-options" aria-label="Fermer">×</button></div>\n            <section><h3>Points d’actions</h3>\n                <label class="option-toggle"><input id="ap-show" type="checkbox" checked><span>Afficher les PA des sorts et cartes coach</span></label>\n                <fieldset><legend>Icône des PA</legend><label><input type="radio" name="ap-icon" value="circle" checked> Rond</label><label><input type="radio" name="ap-icon" value="star"> Étoile</label></fieldset>\n                <fieldset><legend>Position de l’icône PA</legend>\n                    <label><input type="radio" name="ap-position" value="top-left"> Haut gauche</label><label><input type="radio" name="ap-position" value="top-right"> Haut droit</label>\n                    <label><input type="radio" name="ap-position" value="bottom-left"> Bas gauche</label><label><input type="radio" name="ap-position" value="bottom-right" checked> Bas droit</label>\n                </fieldset>\n            </section>\n        </aside>
+    <main>\n        <aside id="general-options-panel" class="general-options" hidden aria-label="General options">\n            <div class="options-heading"><h2>Options générales</h2><button type="button" id="close-general-options" aria-label="Fermer">×</button></div>\n            <section><h3>Points d’actions</h3>\n                <label class="option-toggle"><input id="ap-show" type="checkbox" checked><span>Afficher les PA des sorts et cartes coach</span></label>\n                <fieldset><legend>Icône des PA</legend><label><input type="radio" name="ap-icon" value="circle" checked> Rond</label><label><input type="radio" name="ap-icon" value="star"> Étoile</label></fieldset>\n                <fieldset><legend>Position de l’icône PA</legend>\n                    <label><input type="radio" name="ap-position" value="top-left"> Haut gauche</label><label><input type="radio" name="ap-position" value="top-right"> Haut droit</label>\n                    <label><input type="radio" name="ap-position" value="bottom-left"> Bas gauche</label><label><input type="radio" name="ap-position" value="bottom-right" checked> Bas droit</label>\n                </fieldset>\n                <label class="grey-slider" for="ap-grey-brightness"><span>Greyed out spells :</span><strong id="ap-grey-value">48%</strong></label>\n                <input id="ap-grey-brightness" type="range" min="0" max="100" step="1" value="48" aria-label="Greyed out spells brightness">\n            </section>\n        </aside>
         <section id="viewer" aria-label="Layout preview">
             <div class="stage">
                 <button class="arrow" id="prev" aria-label="Previous layout" title="Previous layout (←)">
