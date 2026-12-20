@@ -29,7 +29,12 @@
     position: absolute;
     inset: 0;
     background: url(assets/arena.png) var(--pan-x) var(--pan-y) / auto var(--map-height) no-repeat;
+    transform-origin: center center;
+    touch-action: none;
+    will-change: transform;
+    cursor: grab;
 }
+.board:active { cursor: grabbing; }
 
 /* Source pixels remain unscaled inside each cutout. The phone frame handles the
    outer safe area, so the white flag and the right edge of chat stay visible. */
