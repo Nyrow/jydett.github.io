@@ -22,11 +22,12 @@ const viewer = document.querySelector('#viewer');
 const compare = document.querySelector('#compare');
 const display = document.querySelector('#display');
 let active = 0;
-const apOptions = { show: true, icon: 'circle', position: 'bottom-right' };
+const apOptions = { show: true, icon: 'circle', position: 'bottom-right', greyBrightness: 48 };
 function refreshAPOptions() {
     document.querySelectorAll('.game').forEach(game => {
         game.classList.toggle('ap-hidden', !apOptions.show);
         game.classList.toggle('ap-star', apOptions.icon === 'star');
+        game.style.setProperty('--disabled-brightness', apOptions.greyBrightness / 100);
         for (const pos of ['top-left','top-right','bottom-left','bottom-right']) game.classList.toggle('ap-' + pos, apOptions.position === pos);
     });
 }
@@ -184,7 +185,7 @@ document.querySelector('#close-general-options').onclick = () => {
     optionsPanel.hidden = true;
     optionsButton.setAttribute('aria-expanded', 'false');
 };
-document.querySelector('#ap-show').onchange = event => { apOptions.show = event.target.checked; refreshAPOptions(); };
+const greySlider = document.querySelector('#ap-grey-brightness');\nconst greyValue = document.querySelector('#ap-grey-value');\ngreySlider.oninput = event => { apOptions.greyBrightness = Number(event.target.value); greyValue.textContent = apOptions.greyBrightness + '%'; refreshAPOptions(); };\ndocument.querySelector('#ap-show').onchange = event => { apOptions.show = event.target.checked; refreshAPOptions(); };
 document.querySelectorAll('input[name="ap-icon"]').forEach(input => input.onchange = event => {
     if (event.target.checked) { apOptions.icon = event.target.value; refreshAPOptions(); }
 });
