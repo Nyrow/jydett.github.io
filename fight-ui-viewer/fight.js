@@ -254,7 +254,15 @@ setInterval(() => {
         if (label) label.textContent = remaining + 's';
         if (progress) progress.style.width = (remaining / 30 * 100) + '%';
         const bar = game.querySelector('.turn-progress');
-        if (bar) bar.classList.toggle('critical', remaining <= 10);
+        if (bar) {
+            bar.classList.toggle('critical', remaining <= 10);
+            bar.classList.toggle('urgent', remaining <= 5);
+        }
+        const endButton = game.querySelector('.end-icon-only');
+        if (endButton) {
+            endButton.classList.toggle('critical', remaining <= 10);
+            endButton.classList.toggle('urgent', remaining <= 5);
+        }
         const strip = game.querySelector('.turn-progress');
         if (strip) strip.setAttribute('aria-label', remaining + ' seconds remaining');
     });
