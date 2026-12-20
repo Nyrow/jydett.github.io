@@ -991,3 +991,36 @@
     ) !important;
     border-color: color-mix(in srgb, #bda168 calc(var(--button-bg-opacity) * 100%), transparent) !important;
 }
+
+
+/* V7: compact stats and move Chat / Toolbar to the lower-left corner. */
+.vertical-scroll-timer-v7 .v7-stats-slot .stats {
+    font-size: 67%;
+    gap: 4px;
+    padding: 5px 6px;
+    border-radius: 12px;
+}
+.vertical-scroll-timer-v7 .v7-stats-slot .stats span {
+    font-size: 13px;
+    gap: 4px;
+}
+.vertical-scroll-timer-v7 .v7-stats-slot .stats svg {
+    width: 13px;
+    height: 13px;
+    flex-basis: 13px;
+}
+.vertical-scroll-timer-v7 .utilities {
+    position: absolute;
+    top: auto;
+    right: auto;
+    left: var(--edge);
+    bottom: 8px;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    z-index: 8;
+}
+.vertical-scroll-timer-v7 .utilities .utility {
+    width: 42px;
+    height: 42px;
+}
