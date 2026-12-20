@@ -54,33 +54,32 @@ function original() {
 }
 
 function timeline(timerHud = false) {
+    // Character classes and generated names for the sample combat.
     const blue = [
-        { index: 0, breed: 12, name: 'Pandawa' },
-        { index: 1, breed: 4, name: 'Sram', asset: 'sram.png' },
-        { index: 2, breed: 6, name: 'Ecaflip', asset: 'eca.png' },
-        { index: 0, breed: 7, name: 'Iop', asset: 'iop.png' },
+        { index: 0, name: 'Aelyra', asset: 'cra.png' },
+        { index: 1, name: 'Miloza', asset: 'eniripsa.png' },
+        { index: 2, name: 'Zelko', asset: 'xelor.png' },
+        { index: 3, name: 'Ravka', asset: 'Sacrieur.png' },
+        { index: 4, name: 'Sylven', asset: 'Sadida.png' },
+        { index: 5, name: 'Bamboulin', asset: 'panda.png' },
+        { index: 6, name: 'Rikiki', asset: 'roublard.png' },
     ];
     const red = [
-        { index: 3, breed: 9, name: 'Cra' },
-        { index: 4, breed: 11, name: 'Sacrier' },
-        { index: 1, breed: 13, name: 'Roublard', asset: 'roublard.png' },
-        { index: 2, breed: 1, name: 'Feca' },
-        { index: 4, breed: 5, name: 'Xelor' },
+        { index: 7, name: 'Miawka', asset: 'eca.png' },
+        { index: 8, name: 'Brakmar', asset: 'iop.png' },
+        { index: 9, name: 'Nyx', asset: 'sram.png' },
+        { index: 10, name: 'Flècheline', asset: 'cra.png' },
+        { index: 11, name: 'Chronos', asset: 'xelor.png' },
+        { index: 12, name: 'Karnage', asset: 'Sacrieur.png' },
+        { index: 13, name: 'Feuillombre', asset: 'Sadida.png' },
     ];
     const blueCount = Math.max(1, Math.min(7, window.fightPreviewOptions?.blueCount ?? 4));
     const redCount = Math.max(1, Math.min(7, window.fightPreviewOptions?.redCount ?? 5));
-    const blueTeam = Array.from({ length: blueCount }, (_, i) => blue[i % blue.length]);
-    const redTeam = Array.from({ length: redCount }, (_, i) => red[i % red.length]);
+    const blueTeam = blue.slice(0, blueCount);
+    const redTeam = red.slice(0, redCount);
     const fighterButton = (fighter, side) => {
-        const { index, breed, name } = fighter;
-        const spriteIndex = (breed - 1) * 2;
-        const x = (spriteIndex % 7) / 6 * 100;
-        const y = Math.floor(spriteIndex / 7) / 3 * 100;
-        const art = fighter.asset
-            ? `<img class="fighter-portrait" src="assets/${fighter.asset}" alt="">`
-            : timerHud
-                ? `<span class="timeline-avatar" aria-hidden="true" style="background-position:${x}% ${y}%"></span>`
-                : portraitOf(roster[index]);
+        const { index, name } = fighter;
+        const art = `<img class="fighter-portrait" src="assets/${fighter.asset}" alt="${name}">`;
         return `<button class="fighter ${side}" data-fighter="${index}" title="Inspect ${name}"
                 aria-label="${side === 'red' ? 'Red team, ' : 'Blue team, '}${name}">
             ${art}
@@ -224,20 +223,20 @@ function fightScreen(id) {
             <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="3" fill="#302b16" stroke="#b5a15b" stroke-width="2.5"/><path d="M10 10h28v8H10z" fill="#d4bd58"/><path d="M14 34c0-6 4-9 10-9s10 3 10 9v3H14z" fill="#c6ad4f"/><circle cx="24" cy="21" r="5" fill="#d8c46e"/></svg>
         </button>
         <div class="fighter-info-overlay" aria-hidden="true">
-            <div class="fighter-info blue-info" style="--x:17%;--y:35%"><b>Harry</b><span>100/100 PDV</span></div>
-            <div class="fighter-info blue-info" style="--x:18%;--y:53%"><b>Ron</b><span>75/75 PDV</span></div>
-            <div class="fighter-info blue-info" style="--x:57%;--y:53%"><b>Limero</b><span>150/150 PDV</span></div>
-            <div class="fighter-info red-info" style="--x:84%;--y:18%"><b>Hermione</b><span>90/90 PDV</span></div>
-            <div class="fighter-info red-info extra-info" style="--x:79%;--y:72%"><b>Adversaire 2</b><span>100/100 PDV</span></div>
-            <div class="fighter-info red-info extra-info" style="--x:65%;--y:27%"><b>Adversaire 3</b><span>100/100 PDV</span></div>
-            <div class="fighter-info blue-info extra-info" style="--x:36%;--y:73%"><b>Allié 4</b><span>100/100 PDV</span></div>
-            <div class="fighter-info red-info extra-info" style="--x:48%;--y:15%"><b>Adversaire 4</b><span>100/100 PDV</span></div>
-            <div class="fighter-info red-info extra-info" style="--x:91%;--y:47%"><b>Adversaire 5</b><span>100/100 PDV</span></div>
-            <div class="fighter-info extra-info" style="--x:30%;--y:18%"><b>Combattant 10</b><span>100/100 PDV</span></div>
-            <div class="fighter-info extra-info" style="--x:48%;--y:75%"><b>Combattant 11</b><span>100/100 PDV</span></div>
-            <div class="fighter-info extra-info" style="--x:72%;--y:83%"><b>Combattant 12</b><span>100/100 PDV</span></div>
-            <div class="fighter-info extra-info" style="--x:10%;--y:82%"><b>Combattant 13</b><span>100/100 PDV</span></div>
-            <div class="fighter-info extra-info" style="--x:59%;--y:42%"><b>Combattant 14</b><span>100/100 PDV</span></div>
+            <div class="fighter-info blue-info" style="--x:17%;--y:35%"><b>Aelyra</b><span>100/100 PDV</span></div>
+            <div class="fighter-info blue-info" style="--x:18%;--y:53%"><b>Miloza</b><span>90/90 PDV</span></div>
+            <div class="fighter-info blue-info" style="--x:57%;--y:53%"><b>Zelko</b><span>120/120 PDV</span></div>
+            <div class="fighter-info blue-info" style="--x:36%;--y:73%"><b>Ravka</b><span>150/150 PDV</span></div>
+            <div class="fighter-info blue-info" style="--x:48%;--y:75%"><b>Sylven</b><span>110/110 PDV</span></div>
+            <div class="fighter-info blue-info" style="--x:72%;--y:83%"><b>Bamboulin</b><span>130/130 PDV</span></div>
+            <div class="fighter-info blue-info" style="--x:10%;--y:82%"><b>Rikiki</b><span>95/95 PDV</span></div>
+            <div class="fighter-info red-info" style="--x:84%;--y:18%"><b>Miawka</b><span>100/100 PDV</span></div>
+            <div class="fighter-info red-info" style="--x:79%;--y:72%"><b>Brakmar</b><span>140/140 PDV</span></div>
+            <div class="fighter-info red-info" style="--x:65%;--y:27%"><b>Nyx</b><span>85/85 PDV</span></div>
+            <div class="fighter-info red-info" style="--x:48%;--y:15%"><b>Flècheline</b><span>105/105 PDV</span></div>
+            <div class="fighter-info red-info" style="--x:91%;--y:47%"><b>Chronos</b><span>120/120 PDV</span></div>
+            <div class="fighter-info red-info" style="--x:30%;--y:18%"><b>Karnage</b><span>150/150 PDV</span></div>
+            <div class="fighter-info red-info" style="--x:59%;--y:42%"><b>Feuillombre</b><span>110/110 PDV</span></div>
         </div>
     </div>`;
 }
