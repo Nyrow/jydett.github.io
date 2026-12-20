@@ -384,9 +384,9 @@ nav {
     overflow: hidden;
     background: radial-gradient(ellipse at center, #283b34 0%, #18211f 72%);
 }
-.iso-grid { width: min(94%, 94%); height: min(94%, 94%); overflow: visible; }
-.iso-tile { fill: #31483e; fill-opacity: .18; stroke: #8db59a; stroke-opacity: .62; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.iso-tile:nth-child(odd) { fill: #b0d1a5; fill-opacity: .06; }
+.iso-grid { display: block; width: 100%; height: 100%; overflow: visible; }
+.iso-tile { fill: #547765; fill-opacity: .28; stroke: #c1e4cb; stroke-opacity: .95; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.iso-tile:nth-child(odd) { fill: #a7d2b2; fill-opacity: .16; }
 .iso-shadow { fill: #080d0b; opacity: .7; }
 .iso-body { fill: #d7a64e; stroke: #392b1b; stroke-width: 1.5; }
 .iso-head { fill: #f0c99a; stroke: #392b1b; stroke-width: 1.3; }
