@@ -56,14 +56,14 @@ function original() {
 function timeline(timerHud = false) {
     const blue = [
         { index: 0, breed: 12, name: 'Pandawa' },
-        { index: 1, breed: 4, name: 'Sram' },
-        { index: 2, breed: 6, name: 'Ecaflip' },
-        { index: 0, breed: 7, name: 'Eniripsa' },
+        { index: 1, breed: 4, name: 'Sram', asset: 'sram.png' },
+        { index: 2, breed: 6, name: 'Ecaflip', asset: 'eca.png' },
+        { index: 0, breed: 7, name: 'Iop', asset: 'iop.png' },
     ];
     const red = [
         { index: 3, breed: 9, name: 'Cra' },
         { index: 4, breed: 11, name: 'Sacrier' },
-        { index: 1, breed: 13, name: 'Rogue' },
+        { index: 1, breed: 13, name: 'Roublard', asset: 'roublard.png' },
         { index: 2, breed: 1, name: 'Feca' },
         { index: 4, breed: 5, name: 'Xelor' },
     ];
@@ -76,9 +76,11 @@ function timeline(timerHud = false) {
         const spriteIndex = (breed - 1) * 2;
         const x = (spriteIndex % 7) / 6 * 100;
         const y = Math.floor(spriteIndex / 7) / 3 * 100;
-        const art = timerHud
-            ? `<span class="timeline-avatar" aria-hidden="true" style="background-position:${x}% ${y}%"></span>`
-            : portraitOf(roster[index]);
+        const art = fighter.asset
+            ? `<img class="fighter-portrait" src="assets/${fighter.asset}" alt="">`
+            : timerHud
+                ? `<span class="timeline-avatar" aria-hidden="true" style="background-position:${x}% ${y}%"></span>`
+                : portraitOf(roster[index]);
         return `<button class="fighter ${side}" data-fighter="${index}" title="Inspect ${name}"
                 aria-label="${side === 'red' ? 'Red team, ' : 'Blue team, '}${name}">
             ${art}
