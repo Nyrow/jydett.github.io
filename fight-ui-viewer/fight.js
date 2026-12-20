@@ -337,7 +337,8 @@ function initBoardGestures(board) {
         apply();
     }, { passive: false });
 }
-\n// Preview-only popovers. The match, chat and turn clock remain frozen.
+
+// Preview-only popovers. The match, chat and turn clock remain frozen.
 function detailContent(key) {
     const [type, index] = key.split('-');
     if (type === 'spell' || type === 'coach') {
