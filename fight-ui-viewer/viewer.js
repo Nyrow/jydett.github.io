@@ -14,7 +14,34 @@ const teamLayouts = [
     { id: 'tiles', name: 'Grid', caption: 'Two rows leave room to compare spells and equipment across all six fighters.' },
     { id: 'focus', name: 'Split view', caption: 'Select a fighter on the left to inspect their stats and loadout on the right.' },
 ];
-let layouts, renderScreen;
+
+function movingScreen() {
+    const size = 40, halfW = size / 2, halfH = halfW * Math.tan(Math.PI / 6);
+    const originX = 300, originY = 0;
+    const tiles = [];
+    for (let row = 0; row < 15; row++) {
+        for (let col = 0; col < 15; col++) {
+            const x = originX + (col - row) * halfW;
+            const y = originY + (col + row) * halfH;
+            const points = `${x},${y} ${x + halfW},${y + halfH} ${x},${y + 2 * halfH} ${x - halfW},${y + halfH}`;
+            tiles.push(`<polygon class="iso-tile" points="${points}"/>`);
+        }
+    }
+    const cx = originX, cy = originY + 14 * halfH + halfH;
+    return `<div class="moving-board" aria-label="Isometric grid, 15 by 15, with a character at the center">
+        <svg class="iso-grid" viewBox="0 0 600 346" role="img" aria-label="15 by 15 isometric grid at 30 degrees">
+            <g>${tiles.join('')}</g>
+            <g class="iso-character" transform="translate(${cx} ${cy})">
+                <ellipse cx="0" cy="12" rx="11" ry="5" class="iso-shadow"/>
+                <path d="M-7 1 L-8 12 Q0 17 8 12 L7 1Z" class="iso-body"/>
+                <circle cx="0" cy="-5" r="6" class="iso-head"/>
+                <path d="M-7 -7 Q0 -17 7 -7Z" class="iso-hat"/>
+                <path d="M-4 0h8" class="iso-detail"/>
+            </g>
+        </svg>
+    </div>`;
+}
+\nlet layouts, renderScreen;
 const picker = document.querySelector('.device-picker select');
 const strip = document.querySelector('nav');
 const viewer = document.querySelector('#viewer');
@@ -103,7 +130,7 @@ function choose(index) {
     if (viewer.classList.contains('comparing')) showComparison(false);
     strip.querySelectorAll('.label').forEach((button, i) => button.setAttribute('aria-pressed', i === active));
     display.innerHTML = renderScreen(layout.id);
-    display.setAttribute('aria-label', layout.name + (layouts === teamLayouts ? ' team builder' : ' fight screen'));
+    display.setAttribute('aria-label', layout.name + (layouts === teamLayouts ? ' team builder' : location.hash === '#moving' ? ' moving screen' : ' fight screen'));
     document.querySelector('#caption').textContent = layout.caption;
     scaleDisplay(display);
     fitV7DeityCards(display);
@@ -133,7 +160,7 @@ function showScreen() {
         strip.append(item);
         observer.observe(item.querySelector('.display'));
     });
-    choose(teams ? 1 : layouts.length - 1);
+    choose(moving ? 0 : teams ? 1 : layouts.length - 1);
     setSize();
     if (comparing || matchMedia('(max-width: 570px) and (orientation: portrait)').matches) showComparison(true);
 }
