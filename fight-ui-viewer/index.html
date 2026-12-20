@@ -6,14 +6,14 @@
     <meta name="theme-color" content="#111214">
     <title>Fight UI · Mobile preview</title>
     <link rel="stylesheet" href="viewer.css?v=1.6.5">
-    <link rel="stylesheet" href="fight.css?v=general-options-28">
+    <link rel="stylesheet" href="fight.css?v=general-options-29">
     <link rel="stylesheet" href="coach.css">
     <link rel="stylesheet" href="team.css">
-    <script defer src="fight.js?v=general-options-28"></script>
+    <script defer src="fight.js?v=general-options-29"></script>
     <script defer src="coach.js"></script>
     <script defer src="team-data.js"></script>
     <script defer src="team.js"></script>
-    <script defer src="viewer.js?v=general-options-28"></script>
+    <script defer src="viewer.js?v=general-options-29"></script>
 </head>
 <body>
     <header>
@@ -24,7 +24,7 @@
                 <path d="M16 25l9-9 3 3-3 3 4 4 2 1-4 4-1-2-4-4-3 3z"/>
             </svg>
             <h1>Arena UI</h1>
-            <span class="version" aria-label="Viewer version">v1.10.12</span>
+            <span class="version" aria-label="Viewer version">v1.10.13</span>
             <div class="screens" role="group" aria-label="Preview screen">
                 <a href="#fights">Fights</a>
                 <a href="#teams">Teams</a>
@@ -67,6 +67,13 @@
             <section class="general-option-group">
                 <h3>Outils</h3>
                 <label class="option-toggle"><input id="show-rule-tool" type="checkbox"><span>Afficher le bouton « Règle » (déplaçable)</span></label>
+            </section>
+            <section class="general-option-group">
+                <h3>Sorts et cartes spéciales</h3>
+                <label class="grey-slider" for="spell-count"><span>Nombre de sorts</span><strong id="spell-count-value">6</strong></label>
+                <input id="spell-count" type="range" min="0" max="6" step="1" value="6" aria-label="Nombre de sorts">
+                <label class="grey-slider" for="special-count"><span>Cartes spéciales</span><strong id="special-count-value">2</strong></label>
+                <input id="special-count" type="range" min="0" max="3" step="1" value="2" aria-label="Nombre de cartes spéciales">
             </section>
             <section class="general-option-group">
                 <h3>Combattants</h3>
