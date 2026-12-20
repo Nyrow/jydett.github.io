@@ -335,7 +335,7 @@
     font-weight: 850;
     font-size: clamp(14px, 1.9cqw, 18px);
     color: #202c08;
-    background: linear-gradient(#e0fc6e, #94c536);
+    background: linear-gradient(color-mix(in srgb, var(--end-button-color, #b8e85a), white 22%), color-mix(in srgb, var(--end-button-color, #b8e85a), black 20%));
     border: 2px solid #f4ffae;
     border-radius: 16px;
     box-shadow: inset 0 -3px #81ab2d, 0 0 0 2px #293219, 0 4px 0 #1b230a, 0 6px 12px #0007;
