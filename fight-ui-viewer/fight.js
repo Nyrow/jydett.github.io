@@ -269,7 +269,75 @@ setInterval(() => {
     });
 }, 1000);
 
-// Preview-only popovers. The match, chat and turn clock remain frozen.
+
+/* Touch navigation for the arena map: two-finger pan + pinch zoom. */
+const boardGestures = new WeakMap();
+function initBoardGestures(board) {
+    if (boardGestures.has(board)) return;
+    const state = { pointers: new Map(), scale: 1, x: 0, y: 0, gesture: null };
+    boardGestures.set(board, state);
+    const apply = () => { board.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) scale(${state.scale})`; };
+    board.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        event.preventDefault();
+        board.setPointerCapture(event.pointerId);
+        state.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (state.pointers.size >= 2) {
+            const pts = [...state.pointers.values()];
+            state.gesture = {
+                distance: Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y),
+                centerX: (pts[0].x + pts[1].x) / 2,
+                centerY: (pts[0].y + pts[1].y) / 2,
+                scale: state.scale, x: state.x, y: state.y
+            };
+        }
+    });
+    board.addEventListener('pointermove', event => {
+        if (!state.pointers.has(event.pointerId)) return;
+        event.preventDefault();
+        state.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (state.pointers.size < 2 || !state.gesture) return;
+        const pts = [...state.pointers.values()];
+        const distance = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        const centerX = (pts[0].x + pts[1].x) / 2;
+        const centerY = (pts[0].y + pts[1].y) / 2;
+        const g = state.gesture;
+        state.scale = Math.min(4, Math.max(1, g.scale * distance / Math.max(1, g.distance)));
+        state.x = g.x + centerX - g.centerX;
+        state.y = g.y + centerY - g.centerY;
+        apply();
+    });
+    const finish = event => {
+        state.pointers.delete(event.pointerId);
+        state.gesture = null;
+        if (state.pointers.size === 2) {
+            const pts = [...state.pointers.values()];
+            state.gesture = {
+                distance: Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y),
+                centerX: (pts[0].x + pts[1].x) / 2,
+                centerY: (pts[0].y + pts[1].y) / 2,
+                scale: state.scale, x: state.x, y: state.y
+            };
+        }
+    };
+    board.addEventListener('pointerup', finish);
+    board.addEventListener('pointercancel', finish);
+    board.addEventListener('lostpointercapture', finish);
+    board.addEventListener('wheel', event => {
+        event.preventDefault();
+        const rect = board.getBoundingClientRect();
+        const factor = event.deltaY < 0 ? 1.12 : 1 / 1.12;
+        const next = Math.min(4, Math.max(1, state.scale * factor));
+        const ratio = next / state.scale;
+        const px = event.clientX - rect.left;
+        const py = event.clientY - rect.top;
+        state.x = px - (px - state.x) * ratio;
+        state.y = py - (py - state.y) * ratio;
+        state.scale = next;
+        apply();
+    }, { passive: false });
+}
+\n// Preview-only popovers. The match, chat and turn clock remain frozen.
 function detailContent(key) {
     const [type, index] = key.split('-');
     if (type === 'spell' || type === 'coach') {
