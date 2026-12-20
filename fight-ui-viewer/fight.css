@@ -810,7 +810,7 @@
     left: var(--edge);
     bottom: 8px;
     align-items: center;
-    gap: 7px;
+    gap: 3px;
 }
 .vertical-scroll-timer-v8 .event,
 .vertical-scroll-timer-v8 .event:first-child { width: 58px; height: 58px; }
