@@ -185,7 +185,8 @@ document.querySelector('#close-general-options').onclick = () => {
     optionsPanel.hidden = true;
     optionsButton.setAttribute('aria-expanded', 'false');
 };
-const greySlider = document.querySelector('#ap-grey-brightness');\nconst greyValue = document.querySelector('#ap-grey-value');\ngreySlider.oninput = event => { apOptions.greyBrightness = Number(event.target.value); greyValue.textContent = apOptions.greyBrightness + '%'; refreshAPOptions(); };\ndocument.querySelector('#ap-show').onchange = event => { apOptions.show = event.target.checked; refreshAPOptions(); };
+const greySlider = document.querySelector('#ap-grey-brightness');\nconst greyValue = document.querySelector('#ap-grey-value');\ngreySlider.oninput = event => { apOptions.greyBrightness = Number(event.target.value); greyValue.textContent = apOptions.greyBrightness + '%'; refreshAPOptions(); };
+document.querySelector('#ap-show').onchange = event => { apOptions.show = event.target.checked; refreshAPOptions(); };
 document.querySelectorAll('input[name="ap-icon"]').forEach(input => input.onchange = event => {
     if (event.target.checked) { apOptions.icon = event.target.value; refreshAPOptions(); }
 });
