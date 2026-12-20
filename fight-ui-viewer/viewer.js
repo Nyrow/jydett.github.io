@@ -162,7 +162,7 @@ function showScreen() {
     });
     choose(moving ? 0 : teams ? 1 : layouts.length - 1);
     setSize();
-    if (comparing || matchMedia('(max-width: 570px) and (orientation: portrait)').matches) showComparison(true);
+    if (!moving && (comparing || matchMedia('(max-width: 570px) and (orientation: portrait)').matches)) showComparison(true);
 }
 
 function expand(on) {
