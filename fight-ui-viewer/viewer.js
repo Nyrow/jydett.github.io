@@ -297,6 +297,10 @@ display.addEventListener('pointercancel', () => { toolDrag = null; });
 
 
 
+document.querySelectorAll('input[name="camera-move"]').forEach(input => input.onchange = event => {
+    if (event.target.checked) window.fightPreviewOptions.cameraMove = event.target.value;
+});
+
 const backgroundOpacity = document.querySelector('#button-bg-opacity');
 const backgroundOpacityValue = document.querySelector('[data-opacity-value="background"]');
 backgroundOpacity.value = String(fightOptions.backgroundOpacity);
