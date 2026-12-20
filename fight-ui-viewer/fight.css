@@ -764,3 +764,23 @@
     background: #48200a;
     border-color: #ffb34e;
 }
+
+
+/* V7: V6 duplicate with a vertical stats stack beneath the active Panda. */
+.vertical-scroll-timer-v7 .forfeit { display: none; }
+.vertical-scroll-timer-v7 .v7-stats-slot {
+    position: absolute;
+    z-index: 5;
+    left: var(--edge);
+    top: 72px;
+}
+.vertical-scroll-timer-v7 .v7-stats-slot .stats {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 8px 9px;
+    border-radius: 18px;
+}
+.vertical-scroll-timer-v7 .v7-stats-slot .stats span { justify-content: flex-start; }
