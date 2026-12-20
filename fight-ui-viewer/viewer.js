@@ -83,6 +83,10 @@ function movingScreen() {
             ${preview ? movingCharacter(ghostX, ghostY, true) : ''}
         </svg>
         <span class="movement-points">${pm} PM</span>
+        <button class="moving-pass end end-icon-only" type="button" aria-label="Passer et récupérer 3 PM" title="Passer">
+            <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 39V27C7 12 18 4 33 4H43V0L63 16 43 33V26H33C24 26 19 30 19 39Z" fill="currentColor"/></svg>
+            <span>Passer</span>
+        </button>
         <span class="movement-hint">${preview ? 'Clique à nouveau pour confirmer' : 'Clique une case verte pour prévisualiser'}</span>
     </div>`;
 }
@@ -268,6 +272,12 @@ display.addEventListener('teamchange', () => {
 
 display.addEventListener('click', event => {
     if (location.hash !== '#moving') return;
+    if (event.target.closest('.moving-pass')) {
+        movingState.pm = 3;
+        movingState.preview = null;
+        choose(active);
+        return;
+    }
     const tile = event.target.closest('.iso-tile-hit.is-reachable');
     if (!tile) return;
     const row = Number(tile.dataset.row);
