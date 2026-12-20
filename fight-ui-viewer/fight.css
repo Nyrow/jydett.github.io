@@ -729,7 +729,8 @@
 
 
 /* V6-only refinements: team portraits, 30s timer and reference-style pass icon. */
-.vertical-scroll-timer .fighter .timeline-avatar {
+.vertical-scroll-timer .fighter .timeline-avatar,
+.vertical-scroll-timer-v7 .fighter .timeline-avatar {
     display: block;
     width: 100%;
     height: 100%;
@@ -738,7 +739,8 @@
     background-repeat: no-repeat;
     transform: scale(1.7) translateY(3%);
 }
-.vertical-scroll-timer .fighter.red .timeline-avatar { transform: scale(1.7) translateY(3%); }
+.vertical-scroll-timer .fighter.red .timeline-avatar,
+.vertical-scroll-timer-v7 .fighter.red .timeline-avatar { transform: scale(1.7) translateY(3%); }
 .vertical-scroll-timer .turn-progress span { transition: background .2s ease; }
 .vertical-scroll-timer .turn-progress.critical span {
     background: linear-gradient(90deg, #f04420, #ff7832);
