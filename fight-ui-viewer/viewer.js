@@ -202,7 +202,10 @@ document.querySelectorAll('input[name="ap-position"]').forEach(input => input.on
 });
 
 
-const ruleToggle = document.querySelector('#show-rule-tool');\nruleToggle.checked = fightOptions.showRule;\nruleToggle.onchange = event => { fightOptions.showRule = event.target.checked; refreshAPOptions(); };\nconst endColorInput = document.querySelector('#end-button-color');
+const ruleToggle = document.querySelector('#show-rule-tool');
+ruleToggle.checked = fightOptions.showRule;
+ruleToggle.onchange = event => { fightOptions.showRule = event.target.checked; refreshAPOptions(); };
+const endColorInput = document.querySelector('#end-button-color');
 endColorInput.value = fightOptions.endColor;
 endColorInput.oninput = event => {
     fightOptions.endColor = event.target.value;
