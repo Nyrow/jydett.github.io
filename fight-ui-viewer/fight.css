@@ -788,36 +788,6 @@
 .vertical-scroll-timer-v7 .v7-stats-slot .stats span { justify-content: flex-start; }
 
 
-/* V8: keep V7's combat layout; move deity cards bottom-left and fighter stats top-right. */
-.vertical-scroll-timer-v8 .v8-stats-slot {
-    position: absolute;
-    z-index: 5;
-    top: 8px;
-    right: calc(var(--edge) + var(--button) + 22px);
-}
-.vertical-scroll-timer-v8 .v8-stats-slot .stats {
-    position: static;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 7px;
-    padding: 8px 9px;
-    border-radius: 18px;
-}
-.vertical-scroll-timer-v8 .v8-stats-slot .stats span { justify-content: flex-start; }
-.vertical-scroll-timer-v8 .events {
-    top: auto;
-    right: auto;
-    left: var(--edge);
-    bottom: 8px;
-    align-items: center;
-    gap: 3px;
-}
-.vertical-scroll-timer-v8 .event,
-.vertical-scroll-timer-v8 .event:first-child { width: 58px; height: 58px; }
-.vertical-scroll-timer-v8 .event:first-child img { width: 100%; }
-
-
 /* Global action-point badge options, shared by every rendered fight layout. */
 .game.ap-hidden .cost { display: none !important; }
 .game.ap-top-left .cost { top: -3px; bottom: auto; left: -3px; right: auto; }
