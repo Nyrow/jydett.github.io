@@ -244,6 +244,7 @@ endColorInput.oninput = event => {
 function updateTeamCount(team, value) {
     fightOptions[team + 'Count'] = Number(value);
     window.fightPreviewOptions[team + 'Count'] = Number(value);
+    document.querySelector('#' + team + '-team-count-value').textContent = String(value);
     if (layouts === fightLayouts) choose(active);
     if (viewer.classList.contains('comparing')) showScreen();
 }
@@ -265,7 +266,7 @@ document.querySelector('#special-count').oninput = updateCardCounts;
 for (const team of ['blue', 'red']) {
     const control = document.querySelector('#' + team + '-team-count');
     control.value = String(fightOptions[team + 'Count']);
-    control.onchange = event => updateTeamCount(team, event.target.value);
+    control.oninput = event => updateTeamCount(team, event.target.value);
 }
 
 
