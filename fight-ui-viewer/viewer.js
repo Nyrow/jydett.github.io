@@ -79,6 +79,7 @@ function choose(index) {
     display.setAttribute('aria-label', layout.name + (layouts === teamLayouts ? ' team builder' : ' fight screen'));
     document.querySelector('#caption').textContent = layout.caption;
     scaleDisplay(display);
+    refreshAPOptions();
 }
 
 function showScreen() {
