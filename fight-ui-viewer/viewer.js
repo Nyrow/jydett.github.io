@@ -170,24 +170,11 @@ document.addEventListener('keydown', event => {
         else if (viewer.classList.contains('comparing')) showComparison(false);
         else expand(false);
     }
-    if (event.key === 'ArrowRight') choose(active + 1);
-    if (event.key === 'ArrowLeft') choose(active - 1);
     if (event.key === 'f' && !viewer.classList.contains('comparing')) expand(!document.body.classList.contains('expanded'));
-    if (/^[1-9]$/.test(event.key) && Number(event.key) <= layouts.length) choose(Number(event.key) - 1);
 });
 
-let start;
-display.addEventListener('touchstart', event => {
-    start = event.target.closest('.facing, .coach-overlay, .team-sheet') ? null : event.touches[0];
-}, { passive: true });
-display.addEventListener('touchend', event => {
-    if (!start) return;
-    const end = event.changedTouches[0];
-    const distance = end.clientX - start.clientX;
-    if (Math.abs(distance) > 60 && Math.abs(distance) > 2 * Math.abs(end.clientY - start.clientY)) {
-        choose(active + (distance < 0 ? 1 : -1));
-    }
-});
+// Swipe navigation between layouts is intentionally disabled so touch gestures
+// on the arena board remain available for pan and pinch zoom.
 display.addEventListener('pointerdown', event => {
     const board = event.target.closest('.board');
     if (board) initBoardGestures(board);
