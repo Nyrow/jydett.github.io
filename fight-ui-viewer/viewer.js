@@ -188,7 +188,10 @@ display.addEventListener('touchend', event => {
         choose(active + (distance < 0 ? 1 : -1));
     }
 });
-display.addEventListener('pointerdown', event => {\n    const board = event.target.closest('.board');\n    if (board) initBoardGestures(board);\n    startFacingDrag(event);\n});
+display.addEventListener('pointerdown', event => {
+    const board = event.target.closest('.board');\n    if (board) initBoardGestures(board);
+    startFacingDrag(event);
+});
 display.addEventListener('click', event => {
     if (layouts === teamLayouts) teamBuilder.click(event);
     else inspectFight(event);
