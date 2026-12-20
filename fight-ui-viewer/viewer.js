@@ -41,7 +41,9 @@ function movingScreen() {
         </svg>
     </div>`;
 }
-\nlet layouts, renderScreen;
+
+
+let layouts, renderScreen;
 const picker = document.querySelector('.device-picker select');
 const strip = document.querySelector('nav');
 const viewer = document.querySelector('#viewer');
