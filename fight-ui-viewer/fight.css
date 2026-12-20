@@ -1086,9 +1086,10 @@
 }
 
 
-/* v1.10.16: keep tooltips behind the spell rail after any toggle. */
+/* v1.10.25: contextual tooltips stay behind every HUD element. */
+.game > :not(.board):not(.detail) { z-index: 1; }
+.game .detail { z-index: 0 !important; }
 .game .vertical-rail { position: relative; z-index: 30 !important; }
-.game .detail { z-index: 10 !important; }
 
 
 /* v1.10.17: pin the spell rail to the right edge in V5, V6 and V7. */
