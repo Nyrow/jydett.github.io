@@ -1042,3 +1042,24 @@
 .game .game-menu button:hover { background: #ffffff25; }
 
 .vertical-scroll-timer-v7 .events { gap: 3px; }
+
+
+/* v1.10.14: countdown urgency colors and compact Passer button. */
+.vertical-scroll:is(.vertical-scroll-timer, .vertical-scroll-timer-v7) .end-icon-only {
+    height: var(--button);
+    min-height: var(--button);
+}
+.vertical-scroll:is(.vertical-scroll-timer, .vertical-scroll-timer-v7) .end-icon-only.critical {
+    color: #482600;
+    background: linear-gradient(180deg, #ffc45c 0%, #f28a19 52%, #cf5908 100%);
+    border-color: #ffd078;
+}
+.vertical-scroll:is(.vertical-scroll-timer, .vertical-scroll-timer-v7) .end-icon-only.urgent {
+    color: #fff0ed;
+    background: linear-gradient(180deg, #ff7770 0%, #e12e28 52%, #a91519 100%);
+    border-color: #ffaaa3;
+    box-shadow: inset 0 2px 0 #fff3, inset 0 -3px 0 #780d1688, 0 3px 0 #651016, 0 4px 8px #0009;
+}
+.vertical-scroll:is(.vertical-scroll-timer, .vertical-scroll-timer-v7) .end-icon-only.urgent svg {
+    filter: drop-shadow(0 1px 0 #7b1010);
+}
