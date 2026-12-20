@@ -111,7 +111,6 @@ function spellBar(hand) {
                 <img src="assets/${hand ? 'spell' : 'icon'}-${id}.png" alt="">
                 ${hand ? '<strong>' + name + '</strong>' : ''}
                 <b class="cost">${ap}</b>
-                ${locked ? icon('lock') : ''}
             </button>`).join('')}
     </div>`;
 }
