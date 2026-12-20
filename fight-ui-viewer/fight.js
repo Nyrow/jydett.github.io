@@ -10,7 +10,7 @@ const spells = [
 const specials = [
     { id: 184, name: 'Engluement', ap: 1, range: '0–8', image: 'spell-184.png' },
     { id: 189, name: 'Célérité', ap: 1, range: '0–8', image: 'spell-189.png' },
-    { id: 0, name: 'Action héroïque', ap: null, range: '—', image: 'action heroique.png' },
+    { id: 0, name: 'Action héroïque', ap: null, range: '—', image: 'action%20heroique.png' },
 ];
 const events = [
     { id: 7, name: 'Goddess Cra', info: 'Cras gain +1 range and +25% critical chance this turn.' },
@@ -218,30 +218,29 @@ function fightScreen(id) {
     return `<div class="game ${id}${timerHud ? " vertical-scroll" : ""}">
         <div class="board"></div>
         ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud, id === 'vertical-scroll-timer-v7', false)}
-        ${id === "original" ? "" : '<button class="rule-tool" type="button" aria-label="Règle" title="Règle" hidden>'}
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 5h38v38H5z" fill="#262313" stroke="#a99a60" stroke-width="2.5"/><path d="M11 37 37 11v26z" fill="#b9aa70" fill-opacity=".16" stroke="#c3b477" stroke-width="2"/><path d="M11 37h26V11" fill="none" stroke="#e0d39a" stroke-width="2.5"/><path d="M15 33l4-4m1 0 3-3m1 0 3-3m1 0 3-3" stroke="#a99a60" stroke-width="1.5"/></svg>
-        </button>
-        ${id === "original" ? "" : '<button class="fighter-info-tool" type="button" aria-label="Informations combattants" title="Informations combattants" hidden>'}
-            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="3" fill="#302b16" stroke="#b5a15b" stroke-width="2.5"/><path d="M10 10h28v8H10z" fill="#d4bd58"/><path d="M14 34c0-6 4-9 10-9s10 3 10 9v3H14z" fill="#c6ad4f"/><circle cx="24" cy="21" r="5" fill="#d8c46e"/></svg>
-        </button>
-        ${id === "original" ? "" : '<div class="fighter-info-overlay" aria-hidden="true">'}
-            <div class="fighter-info blue-info" style="--x:17%;--y:35%"><b>Aelyra</b><span>100/100 PDV</span></div>
-            <div class="fighter-info blue-info" style="--x:18%;--y:53%"><b>Miloza</b><span>90/90 PDV</span></div>
-            <div class="fighter-info blue-info" style="--x:57%;--y:53%"><b>Zelko</b><span>120/120 PDV</span></div>
-            <div class="fighter-info blue-info" style="--x:36%;--y:73%"><b>Ravka</b><span>150/150 PDV</span></div>
-            <div class="fighter-info blue-info" style="--x:48%;--y:75%"><b>Sylven</b><span>110/110 PDV</span></div>
-            <div class="fighter-info blue-info" style="--x:72%;--y:83%"><b>Bamboulin</b><span>130/130 PDV</span></div>
-            <div class="fighter-info blue-info" style="--x:10%;--y:82%"><b>Rikiki</b><span>95/95 PDV</span></div>
-            <div class="fighter-info red-info" style="--x:84%;--y:18%"><b>Miawka</b><span>100/100 PDV</span></div>
-            <div class="fighter-info red-info" style="--x:79%;--y:72%"><b>Brakmar</b><span>140/140 PDV</span></div>
-            <div class="fighter-info red-info" style="--x:65%;--y:27%"><b>Nyx</b><span>85/85 PDV</span></div>
-            <div class="fighter-info red-info" style="--x:48%;--y:15%"><b>Flècheline</b><span>105/105 PDV</span></div>
-            <div class="fighter-info red-info" style="--x:91%;--y:47%"><b>Chronos</b><span>120/120 PDV</span></div>
-            <div class="fighter-info red-info" style="--x:30%;--y:18%"><b>Karnage</b><span>150/150 PDV</span></div>
-            <div class="fighter-info red-info" style="--x:59%;--y:42%"><b>Feuillombre</b><span>110/110 PDV</span></div>
-        </div>
-        ${id === "original" ? "" : "</div>"}
-    </div>`;
+        ${id === "original" ? "" : `
+            <button class="rule-tool" type="button" aria-label="Règle" title="Règle" hidden>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 5h38v38H5z" fill="#262313" stroke="#a99a60" stroke-width="2.5"/><path d="M11 37 37 11v26z" fill="#b9aa70" fill-opacity=".16" stroke="#c3b477" stroke-width="2"/><path d="M11 37h26V11" fill="none" stroke="#e0d39a" stroke-width="2.5"/><path d="M15 33l4-4m1 0 3-3m1 0 3-3m1 0 3-3" stroke="#a99a60" stroke-width="1.5"/></svg>
+            </button>
+            <button class="fighter-info-tool" type="button" aria-label="Informations combattants" title="Informations combattants" hidden>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="3" fill="#302b16" stroke="#b5a15b" stroke-width="2.5"/><path d="M10 10h28v8H10z" fill="#d4bd58"/><path d="M14 34c0-6 4-9 10-9s10 3 10 9v3H14z" fill="#c6ad4f"/><circle cx="24" cy="21" r="5" fill="#d8c46e"/></svg>
+            </button>
+            <div class="fighter-info-overlay" aria-hidden="true">
+                <div class="fighter-info blue-info" style="--x:17%;--y:35%"><b>Aelyra</b><span>100/100 PDV</span></div>
+                <div class="fighter-info blue-info" style="--x:18%;--y:53%"><b>Miloza</b><span>90/90 PDV</span></div>
+                <div class="fighter-info blue-info" style="--x:57%;--y:53%"><b>Zelko</b><span>120/120 PDV</span></div>
+                <div class="fighter-info blue-info" style="--x:36%;--y:73%"><b>Ravka</b><span>150/150 PDV</span></div>
+                <div class="fighter-info blue-info" style="--x:48%;--y:75%"><b>Sylven</b><span>110/110 PDV</span></div>
+                <div class="fighter-info blue-info" style="--x:72%;--y:83%"><b>Bamboulin</b><span>130/130 PDV</span></div>
+                <div class="fighter-info blue-info" style="--x:10%;--y:82%"><b>Rikiki</b><span>95/95 PDV</span></div>
+                <div class="fighter-info red-info" style="--x:84%;--y:18%"><b>Miawka</b><span>100/100 PDV</span></div>
+                <div class="fighter-info red-info" style="--x:79%;--y:72%"><b>Brakmar</b><span>140/140 PDV</span></div>
+                <div class="fighter-info red-info" style="--x:65%;--y:27%"><b>Nyx</b><span>85/85 PDV</span></div>
+                <div class="fighter-info red-info" style="--x:48%;--y:15%"><b>Flècheline</b><span>105/105 PDV</span></div>
+                <div class="fighter-info red-info" style="--x:91%;--y:47%"><b>Chronos</b><span>120/120 PDV</span></div>
+                <div class="fighter-info red-info" style="--x:30%;--y:18%"><b>Karnage</b><span>150/150 PDV</span></div>
+                <div class="fighter-info red-info" style="--x:59%;--y:42%"><b>Feuillombre</b><span>110/110 PDV</span></div>
+            </div>`}    </div>`;
 }
 
 // Live preview countdown shared by the top progress strip and end-turn control.
