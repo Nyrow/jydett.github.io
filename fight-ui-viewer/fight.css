@@ -620,30 +620,30 @@
 }
 
 /* Read-only detail previews */
- .detail {
+  .detail {
     position: absolute;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 7px;
     left: 50%;
     top: 45%;
     transform: translate(-50%, -50%);
-    padding: 14px 40px 14px 14px;
+    padding: 7px 30px 7px 7px;
     border-radius: 16px;
     background: var(--panel);
     border: 1px solid var(--trim);
-    line-height: 1.4;
-    font-size: 13px;
+    line-height: 1.2;
+    font-size: 11px;
     box-shadow: var(--shade);
     width: max-content;
     max-width: 365px;
     z-index: 4;
 }
 .game .vertical-rail { position: absolute; z-index: 8; }
-.detail img { width: 110px; background: #fff3da; border-radius: 7px; }
-.detail .punch { width: 38px; border-radius: 50%; }
-.detail strong { display: block; font-size: 16px; margin: 2px 0 4px; }
-.detail > button { position: absolute; top: 0; right: 0; padding: 13px; }
+ .detail img { width: 55px; background: #fff3da; border-radius: 5px; }
+ .detail .punch { width: 30px; border-radius: 50%; }
+ .detail strong { display: block; font-size: 13px; margin: 1px 0 2px; }
+ .detail > button { position: absolute; top: 0; right: 0; padding: 8px; }
 .detail > button svg { width: 18px; }
 .detail b { color: var(--accent-ink); }
 .tool-list { display: grid; grid-template-columns: repeat(4, 70px); gap: 6px; margin-top: 8px; }
