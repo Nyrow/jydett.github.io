@@ -1063,3 +1063,19 @@
 .vertical-scroll:is(.vertical-scroll-timer, .vertical-scroll-timer-v7) .end-icon-only.urgent svg {
     filter: drop-shadow(0 1px 0 #7b1010);
 }
+
+
+/* v1.10.15: consistent corner radius across controls, deity cards and timeline. */
+.game .end,
+.game .end-icon-only,
+.game .coach-card,
+.game .rule-tool,
+.game .fighter-info-tool,
+.game .facing-trigger,
+.game .game-menu button,
+.game .fighter {
+    border-radius: var(--radius);
+}
+.game .coach-card img {
+    border-radius: calc(var(--radius) - 2px);
+}
