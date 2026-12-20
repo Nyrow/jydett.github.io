@@ -23,13 +23,19 @@ const compare = document.querySelector('#compare');
 const display = document.querySelector('#display');
 let active = 0;
 const apOptions = { show: true, icon: 'circle', position: 'bottom-right', greyBrightness: 48 };
-const fightOptions = { endColor: '#b8e85a', blueCount: 4, redCount: 5, showRule: false, showFighterInfo: false };
+const fightOptions = { endColor: '#b8e85a', blueCount: 4, redCount: 5, showRule: false, showFighterInfo: false, opacity: { chat: 100, toolbar: 100, stats: 100, dock: 100, rule: 100, fighterInfo: 100 } };
 function refreshAPOptions() {
     document.querySelectorAll('.game').forEach(game => {
         game.classList.toggle('ap-hidden', !apOptions.show);
         game.classList.toggle('ap-star', apOptions.icon === 'star');
         game.style.setProperty('--disabled-brightness', apOptions.greyBrightness / 100);
         game.style.setProperty('--end-button-color', fightOptions.endColor);
+        game.style.setProperty('--chat-opacity', fightOptions.opacity.chat / 100);
+        game.style.setProperty('--toolbar-opacity', fightOptions.opacity.toolbar / 100);
+        game.style.setProperty('--stats-opacity', fightOptions.opacity.stats / 100);
+        game.style.setProperty('--dock-opacity', fightOptions.opacity.dock / 100);
+        game.style.setProperty('--rule-opacity', fightOptions.opacity.rule / 100);
+        game.style.setProperty('--fighter-info-opacity', fightOptions.opacity.fighterInfo / 100);
         const rule = game.querySelector('.rule-tool');
         if (rule) rule.hidden = !fightOptions.showRule;
         const infoTool = game.querySelector('.fighter-info-tool');
@@ -262,3 +268,16 @@ display.addEventListener('pointerup', event => {
     toolDrag = null;
 });
 display.addEventListener('pointercancel', () => { toolDrag = null; });
+
+
+document.querySelectorAll('[data-opacity-target]').forEach(input => {
+    const target = input.dataset.opacityTarget;
+    const value = document.querySelector('[data-opacity-value="' + target + '"]');
+    input.value = String(fightOptions.opacity[target]);
+    value.textContent = input.value + '%';
+    input.oninput = event => {
+        fightOptions.opacity[target] = Number(event.target.value);
+        value.textContent = event.target.value + '%';
+        refreshAPOptions();
+    };
+});
