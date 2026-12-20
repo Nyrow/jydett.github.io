@@ -182,10 +182,12 @@ function mobile(hand, verticalScroll = false, timerHud = false) {
     const endButton = timerHud
         ? '<button class="end end-icon-only" data-detail="end" aria-label="End turn"><span class="seconds">30s</span><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 39V27C7 12 18 4 33 4H43V0L63 16 43 33V26H33C24 26 19 30 19 39Z" fill="currentColor"/></svg></button>'
         : ` <button class="end" data-detail="end">End turn ${icon('end')}</button>`;
+    const v7 = timerHud && document.body.dataset.previewVersion === 'v7';
     return `
         ${timerProgress}
         ${timeline(timerHud)} ${eventStrip()} ${facingControl()}
-        <button class="utility forfeit" data-detail="forfeit" aria-label="Forfeit" title="Forfeit">${icon('flag')}</button>
+        ${v7 ? '' : '<button class="utility forfeit" data-detail="forfeit" aria-label="Forfeit" title="Forfeit">' + icon('flag') + '</button>'}
+        ${v7 ? '<div class="v7-stats-slot">' + stats() + '</div>' : ''}
         <div class="utilities">
             <button class="utility" data-detail="tools" aria-label="Toolbar" title="Toolbar">${icon('tools')}</button>
             <button class="utility chat" data-detail="chat" aria-label="Chat" title="Chat">${icon('chat')}</button>
@@ -193,7 +195,7 @@ function mobile(hand, verticalScroll = false, timerHud = false) {
         ${hand || timerHud ? '' : clock}
         ${hand ? stats() : ''}
         <div class="dock">
-            ${verticalScroll ? stats() + verticalScrollBar() : `
+            ${verticalScroll ? (v7 ? '' : stats()) + verticalScrollBar() : `
                 ${hand ? coachBar() : stats()}
                 <button class="melee" data-detail="melee" aria-label="Melee attack"><img src="assets/melee.png" alt=""></button>
                 ${spellBar(hand)}
@@ -206,7 +208,7 @@ function mobile(hand, verticalScroll = false, timerHud = false) {
 }
 
 function fightScreen(id) {
-    const timerHud = id === 'vertical-scroll-timer';
+    const timerHud = id === 'vertical-scroll-timer' || id === 'vertical-scroll-timer-v7';
     const verticalScroll = id === 'vertical-scroll' || timerHud;
     return `<div class="game ${id}${timerHud ? " vertical-scroll" : ""}">
         <div class="board"></div>
