@@ -104,9 +104,9 @@ function eventStrip() {
 
 function stats() {
     return `<button class="stats" data-fighter="0" aria-label="Current fighter details" title="Inspect active fighter">
-        <span class="hp" aria-label="75 HP">${icon('heart')}75</span>
-        <span class="ap" aria-label="6 AP">${icon('star')}6</span>
-        <span class="mp" aria-label="3 MP">${icon('boot')}3</span>
+        <span class="hp" aria-label="75 points de vie">${icon('heart')}<strong>75</strong><small>PDV</small></span>
+        <span class="ap" aria-label="6 points d'action">${icon('star')}<strong>6</strong><small>PA</small></span>
+        <span class="mp" aria-label="3 points de mouvement">${icon('boot')}<strong>3</strong><small>PM</small></span>
     </button>`;
 }
 
