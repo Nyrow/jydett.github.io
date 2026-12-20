@@ -391,6 +391,7 @@ nav {
 .iso-tile-hit.is-reachable:hover { fill-opacity: .68; }
 .iso-tile-hit.is-selected { fill: #b6eaff; fill-opacity: .72; stroke: #e5f8ff; stroke-width: 2; }
 .iso-route-tile { fill: #66c9f2; fill-opacity: .48; stroke: #b9edff; stroke-width: 1.8; pointer-events: none; }
+.iso-lines { pointer-events: none; }
 .iso-lines path { fill: none; stroke: #d2f0dc; stroke-width: 2; stroke-opacity: .95; vector-effect: non-scaling-stroke; }
 .iso-character { filter: drop-shadow(0 2px 2px #000b); pointer-events: none; }
 .iso-character-ghost { opacity: .38; filter: drop-shadow(0 0 5px #b8edff); }
