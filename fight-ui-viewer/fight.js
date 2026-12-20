@@ -136,7 +136,6 @@ function verticalScrollBar() {
                     aria-label="${name}, ${ap} AP${locked ? ', unavailable' : ''}" title="${name}">
                 <img src="assets/icon-${id}.png" alt="">
                 <b class="cost">${ap}</b>
-                ${locked ? icon('lock') : ''}
             </button>`).join('')}
         <button class="melee" data-detail="melee" aria-label="Corps à corps" title="Corps à corps">
             <img src="assets/melee.png" alt="">
