@@ -1079,3 +1079,8 @@
 .game .coach-card img {
     border-radius: calc(var(--radius) - 2px);
 }
+
+
+/* v1.10.16: keep tooltips behind the spell rail after any toggle. */
+.game .vertical-rail { position: relative; z-index: 30 !important; }
+.game .detail { z-index: 10 !important; }
