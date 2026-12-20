@@ -620,7 +620,7 @@
 }
 
 /* Read-only detail previews */
-.detail {
+ .detail {
     position: absolute;
     display: flex;
     align-items: center;
@@ -639,6 +639,7 @@
     max-width: 365px;
     z-index: 4;
 }
+.game .vertical-rail { position: absolute; z-index: 8; }
 .detail img { width: 110px; background: #fff3da; border-radius: 7px; }
 .detail .punch { width: 38px; border-radius: 50%; }
 .detail strong { display: block; font-size: 16px; margin: 2px 0 4px; }
@@ -1027,3 +1028,43 @@
     width: 42px;
     height: 42px;
 }
+
+
+/* V7: deity cards yield to a full-width fighter timeline. */
+.vertical-scroll-timer-v7 .events { transition: top .12s ease; }
+
+/* V7 utility row: Chat, then Règle and fighter information. */
+.vertical-scroll-timer-v7 .utilities {
+    top: auto;
+    right: auto;
+    left: var(--edge);
+    bottom: 8px;
+    flex-direction: row;
+    gap: 7px;
+    z-index: 16;
+}
+.vertical-scroll-timer-v7 .rule-tool,
+.vertical-scroll-timer-v7 .fighter-info-tool {
+    top: auto;
+    bottom: 8px;
+    left: calc(var(--edge) + 3 * 46px + 2 * 7px);
+    z-index: 16;
+}
+.vertical-scroll-timer-v7 .fighter-info-tool {
+    left: calc(var(--edge) + 4 * 46px + 3 * 7px);
+}
+
+/* The spell rail remains above contextual spell / melee info popovers. */
+.game .vertical-rail { z-index: 9; }
+.game .detail { z-index: 4; }
+.game .game-menu { display: grid; gap: 6px; min-width: 190px; }
+.game .game-menu strong { margin-bottom: 4px; color: var(--accent-ink); }
+.game .game-menu button {
+    min-height: 34px;
+    padding: 7px 10px;
+    text-align: left;
+    border-radius: 7px;
+    background: #ffffff12;
+    color: inherit;
+}
+.game .game-menu button:hover { background: #ffffff25; }
