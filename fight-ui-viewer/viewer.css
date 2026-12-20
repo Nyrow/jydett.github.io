@@ -320,3 +320,9 @@ nav {
 .general-options input[type="range"] { width: 100%; margin: 10px 0 2px; accent-color: var(--accent); cursor: pointer; }
 .grey-slider { display: flex; justify-content: space-between; margin-top: 16px; color: #bfc2c8; }
 .grey-slider strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+.general-option-group { border-top: 1px solid #ffffff18; margin-top: 16px; padding-top: 14px; }
+.general-option-group h3 { font-size: 14px; color: var(--accent); margin: 0 0 12px; }
+.color-option, .team-count-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 13px; }
+.color-option input[type="color"] { width: 42px; height: 30px; border: 1px solid #ffffff35; border-radius: 6px; padding: 2px; background: #17191c; cursor: pointer; }
+.team-count-option select { min-width: 62px; height: 32px; border: 1px solid #ffffff30; border-radius: 7px; padding: 0 8px; background: #17191c; color: inherit; }
