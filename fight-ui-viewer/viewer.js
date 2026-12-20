@@ -139,12 +139,14 @@ function choose(index) {
 
 function showScreen() {
     const teams = location.hash === '#teams';
-    layouts = teams ? teamLayouts : fightLayouts;
-    renderScreen = teams ? teamBuilder.screen : fightScreen;
+    const moving = location.hash === '#moving';
+    layouts = moving ? [{ id: 'moving-v1', name: 'Version 1', caption: '15 × 15 isometric grid · character at the center.' }] : teams ? teamLayouts : fightLayouts;
+    renderScreen = moving ? () => movingScreen() : teams ? teamBuilder.screen : fightScreen;
     document.body.classList.toggle('team-mode', teams);
-    document.title = (teams ? 'Elite teams' : 'Fight UI') + ' · Mobile preview';
+    document.body.classList.toggle('moving-mode', moving);
+    document.title = (moving ? 'Moving' : teams ? 'Elite teams' : 'Fight UI') + ' · Mobile preview';
     for (const link of document.querySelectorAll('.screens a')) {
-        link.setAttribute('aria-current', link.hash === (teams ? '#teams' : '#fights') ? 'page' : 'false');
+        link.setAttribute('aria-current', link.hash === (moving ? '#moving' : teams ? '#teams' : '#fights') ? 'page' : 'false');
     }
     const comparing = viewer.classList.contains('comparing');
     strip.querySelectorAll('.display').forEach(element => observer.unobserve(element));
