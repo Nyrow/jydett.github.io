@@ -974,6 +974,7 @@
 /* Shared background-only opacity: icons, text and badges stay fully opaque. */
 .game { --button-bg-opacity: 1; }
 .game .utilities button,
+.game .facing-trigger,
 .game .rule-tool,
 .game .fighter-info-tool {
     opacity: 1 !important;
