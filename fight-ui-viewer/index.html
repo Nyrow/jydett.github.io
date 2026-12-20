@@ -6,14 +6,14 @@
     <meta name="theme-color" content="#111214">
     <title>Fight UI · Mobile preview</title>
     <link rel="stylesheet" href="viewer.css?v=1.0.0">
-    <link rel="stylesheet" href="fight.css?v=v8-1">
+    <link rel="stylesheet" href="fight.css?v=ap-options-1">
     <link rel="stylesheet" href="coach.css">
     <link rel="stylesheet" href="team.css">
-    <script defer src="fight.js?v=v8-1"></script>
+    <script defer src="fight.js?v=ap-options-1"></script>
     <script defer src="coach.js"></script>
     <script defer src="team-data.js"></script>
     <script defer src="team.js"></script>
-    <script defer src="viewer.js?v=v8-1"></script>
+    <script defer src="viewer.js?v=ap-options-1"></script>
 </head>
 <body>
     <header>
@@ -24,7 +24,7 @@
                 <path d="M16 25l9-9 3 3-3 3 4 4 2 1-4 4-1-2-4-4-3 3z"/>
             </svg>
             <h1>Arena UI</h1>
-            <span class="version" aria-label="Viewer version">v1.5.0</span>
+            <span class="version" aria-label="Viewer version">v1.6.0</span>
             <div class="screens" role="group" aria-label="Preview screen">
                 <a href="#fights">Fights</a>
                 <a href="#teams">Teams</a>
@@ -41,7 +41,7 @@
                 </select>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </label>
-            <button id="compare" aria-pressed="false" aria-label="Compare layouts" title="Compare layouts">
+            <button id="general-options" aria-expanded="false" aria-controls="general-options-panel" title="General options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-5v2m0 14v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M3 12h2m14 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Options</span></button>\n            <button id="compare" aria-pressed="false" aria-label="Compare layouts" title="Compare layouts">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="8" height="16" rx="1.5"/><rect x="14" y="4" width="8" height="16" rx="1.5"/></svg>
                 <span>Compare</span>
             </button>
@@ -50,7 +50,7 @@
             </button>
         </div>
     </header>
-    <main>
+    <main>\n        <aside id="general-options-panel" class="general-options" hidden aria-label="General options">\n            <div class="options-heading"><h2>Options générales</h2><button type="button" id="close-general-options" aria-label="Fermer">×</button></div>\n            <section><h3>Points d’actions</h3>\n                <label class="option-toggle"><input id="ap-show" type="checkbox" checked><span>Afficher les PA des sorts et cartes coach</span></label>\n                <fieldset><legend>Icône des PA</legend><label><input type="radio" name="ap-icon" value="circle" checked> Rond</label><label><input type="radio" name="ap-icon" value="star"> Étoile</label></fieldset>\n                <fieldset><legend>Position de l’icône PA</legend>\n                    <label><input type="radio" name="ap-position" value="top-left"> Haut gauche</label><label><input type="radio" name="ap-position" value="top-right"> Haut droit</label>\n                    <label><input type="radio" name="ap-position" value="bottom-left"> Bas gauche</label><label><input type="radio" name="ap-position" value="bottom-right" checked> Bas droit</label>\n                </fieldset>\n            </section>\n        </aside>
         <section id="viewer" aria-label="Layout preview">
             <div class="stage">
                 <button class="arrow" id="prev" aria-label="Previous layout" title="Previous layout (←)">
