@@ -261,4 +261,4 @@ display.addEventListener('pointerup', event => {
     }
     toolDrag = null;
 });
-display.addEventListener('pointercancel', () => { toolDrag = null; }); });
+display.addEventListener('pointercancel', () => { toolDrag = null; });
