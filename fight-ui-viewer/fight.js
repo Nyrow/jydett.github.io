@@ -176,13 +176,12 @@ function facingControl() {
     </div>`;
 }
 
-function mobile(hand, verticalScroll = false, timerHud = false) {
+function mobile(hand, verticalScroll = false, timerHud = false, v7 = false) {
     const clock = `<div class="clock"><span>Turn 1</span><strong>${icon('time')}27s</strong></div>`;
     const timerProgress = timerHud ? '<div class="turn-progress" role="img" aria-label="30 seconds remaining"><span></span></div>' : '';
     const endButton = timerHud
         ? '<button class="end end-icon-only" data-detail="end" aria-label="End turn"><span class="seconds">30s</span><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 39V27C7 12 18 4 33 4H43V0L63 16 43 33V26H33C24 26 19 30 19 39Z" fill="currentColor"/></svg></button>'
         : ` <button class="end" data-detail="end">End turn ${icon('end')}</button>`;
-    const v7 = timerHud && document.body.dataset.previewVersion === 'v7';
     return `
         ${timerProgress}
         ${timeline(timerHud)} ${eventStrip()} ${facingControl()}
@@ -212,13 +211,13 @@ function fightScreen(id) {
     const verticalScroll = id === 'vertical-scroll' || timerHud;
     return `<div class="game ${id}${timerHud ? " vertical-scroll" : ""}">
         <div class="board"></div>
-        ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud)}
+        ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud, id === 'vertical-scroll-timer-v7')}
     </div>`;
 }
 
 // Live preview countdown shared by the top progress strip and end-turn control.
 setInterval(() => {
-    document.querySelectorAll('.vertical-scroll-timer').forEach(game => {
+    document.querySelectorAll('.vertical-scroll-timer, .vertical-scroll-timer-v7').forEach(game => {
         let remaining = Number(game.dataset.remaining || 30);
         remaining = remaining <= 1 ? 30 : remaining - 1;
         game.dataset.remaining = String(remaining);
