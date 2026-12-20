@@ -371,17 +371,8 @@
     font-size: 12px;
     box-shadow: 0 1px 2px 1px #121e24;
 }
-.locked img { filter: grayscale(.85) brightness(.53); }
-.locked svg {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    translate: -50% -50%;
-    color: white;
-    fill: #272026cc;
-    width: 18px;
-    filter: drop-shadow(0 1px 2px #000);
-}
+.locked img { filter: grayscale(1) brightness(.48); }
+.locked { cursor: not-allowed; }
 .coach { gap: 4px; }
 .coach span {
     color: #ffedba;
