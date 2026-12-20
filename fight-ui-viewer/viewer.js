@@ -15,55 +15,75 @@ const teamLayouts = [
     { id: 'focus', name: 'Split view', caption: 'Select a fighter on the left to inspect their stats and loadout on the right.' },
 ];
 
+const movingState = { row: 7, col: 7, pm: 3, preview: null };
+
+function movingCharacter(x, y, ghost = false) {
+    return `<g class="iso-character${ghost ? ' iso-character-ghost' : ''}" transform="translate(${x} ${y - 19})">
+        <ellipse cx="0" cy="18" rx="13" ry="5" class="iso-shadow"/>
+        <path d="M-8 0 L-9 13 Q0 19 9 13 L8 0Z" class="iso-body"/>
+        <circle cx="0" cy="-7" r="7" class="iso-head"/>
+        <path d="M-8 -9 Q0 -20 8 -9Z" class="iso-hat"/>
+        <path d="M-4 -1h8" class="iso-detail"/>
+    </g>`;
+}
+
 function movingScreen() {
-    // 15 × 15 diamond grid. One move = one edge to an adjacent tile.
     const halfW = 20;
     const halfH = halfW * Math.tan(Math.PI / 6);
     const originX = 300;
     const originY = 20;
-    const center = 7;
-    const movement = 3;
+    const { row: currentRow, col: currentCol, pm, preview } = movingState;
     const lines = [];
-    const reachable = [];
+    const tiles = [];
+    const previewPath = [];
 
     for (let i = 0; i <= 15; i++) {
-        const x1 = originX + i * halfW;
-        const y1 = originY + i * halfH;
-        const x2 = originX + (i - 15) * halfW;
-        const y2 = originY + (i + 15) * halfH;
-        lines.push(`<path d="M ${x1} ${y1} L ${x2} ${y2}"/>`);
-
-        const a1 = originX - i * halfW;
-        const b1 = originY + i * halfH;
-        const a2 = originX + (15 - i) * halfW;
-        const b2 = originY + (15 + i) * halfH;
-        lines.push(`<path d="M ${a1} ${b1} L ${a2} ${b2}"/>`);
+        lines.push(`<path d="M ${originX + i * halfW} ${originY + i * halfH} L ${originX + (i - 15) * halfW} ${originY + (i + 15) * halfH}"/>`);
+        lines.push(`<path d="M ${originX - i * halfW} ${originY + i * halfH} L ${originX + (15 - i) * halfW} ${originY + (15 + i) * halfH}"/>`);
     }
 
+    const distance = (r, c) => Math.abs(r - currentRow) + Math.abs(c - currentCol);
     for (let row = 0; row < 15; row++) {
         for (let col = 0; col < 15; col++) {
-            if (Math.abs(row - center) + Math.abs(col - center) > movement) continue;
             const x = originX + (col - row) * halfW;
             const y = originY + (col + row) * halfH;
-            reachable.push(`<path class="iso-reachable-tile" d="M ${x} ${y} l ${halfW} ${halfH} l -${halfW} ${halfH} l -${halfW} -${halfH} Z"/>`);
+            const reachable = distance(row, col) <= pm;
+            const selected = preview && preview.row === row && preview.col === col;
+            const centerX = x;
+            const centerY = y + halfH;
+            tiles.push(`<path class="iso-tile-hit${reachable ? ' is-reachable' : ''}${selected ? ' is-selected' : ''}" data-row="${row}" data-col="${col}" d="M ${x} ${y} l ${halfW} ${halfH} l -${halfW} ${halfH} l -${halfW} -${halfH} Z"/>`);
         }
     }
 
-    // The feet touch the center of tile (7,7), not a grid intersection.
-    return `<div class="moving-board" aria-label="Isometric grid, 15 by 15. Character centered on a tile with 3 movement points highlighted.">
-        <svg class="iso-grid" viewBox="0 0 600 386" preserveAspectRatio="xMidYMid meet" role="img" aria-label="15 by 15 isometric grid with three movement points">
+    if (preview) {
+        // Build a deterministic shortest orthogonal route: row steps, then column steps.
+        let r = currentRow, c = currentCol;
+        const route = [{ row: r, col: c }];
+        while (r !== preview.row) { r += Math.sign(preview.row - r); route.push({ row: r, col: c }); }
+        while (c !== preview.col) { c += Math.sign(preview.col - c); route.push({ row: r, col: c }); }
+        route.slice(1).forEach((cell, index) => {
+            const x = originX + (cell.col - cell.row) * halfW;
+            const y = originY + (cell.col + cell.row) * halfH;
+            previewPath.push(`<path class="iso-route-tile" d="M ${x} ${y} l ${halfW} ${halfH} l -${halfW} ${halfH} l -${halfW} -${halfH} Z"/>`);
+        });
+    }
+
+    const charX = originX + (currentCol - currentRow) * halfW;
+    const charY = originY + (currentCol + currentRow) * halfH + halfH;
+    const ghostX = preview ? originX + (preview.col - preview.row) * halfW : 0;
+    const ghostY = preview ? originY + (preview.col + preview.row) * halfH + halfH : 0;
+
+    return `<div class="moving-board" aria-label="Isometric grid, 15 by 15. Click a reachable tile once to preview, twice to move.">
+        <svg class="iso-grid" viewBox="0 0 600 386" preserveAspectRatio="xMidYMid meet" role="img" aria-label="15 by 15 isometric grid with orthogonal movement">
             <path class="iso-diamond" d="M 300 20 L 600 193 L 300 366 L 0 193 Z"/>
-            <g class="iso-reachable">${reachable.join('')}</g>
+            <g class="iso-tiles">${tiles.join('')}</g>
+            <g class="iso-route">${previewPath.join('')}</g>
             <g class="iso-lines">${lines.join('')}</g>
-            <g class="iso-character" transform="translate(300 174)">
-                <ellipse cx="0" cy="18" rx="13" ry="5" class="iso-shadow"/>
-                <path d="M-8 0 L-9 13 Q0 19 9 13 L8 0Z" class="iso-body"/>
-                <circle cx="0" cy="-7" r="7" class="iso-head"/>
-                <path d="M-8 -9 Q0 -20 8 -9Z" class="iso-hat"/>
-                <path d="M-4 -1h8" class="iso-detail"/>
-            </g>
+            ${movingCharacter(charX, charY)}
+            ${preview ? movingCharacter(ghostX, ghostY, true) : ''}
         </svg>
-        <span class="movement-points">3 PM</span>
+        <span class="movement-points">${pm} PM</span>
+        <span class="movement-hint">${preview ? 'Clique à nouveau pour confirmer' : 'Clique une case verte pour prévisualiser'}</span>
     </div>`;
 }
 
@@ -244,6 +264,29 @@ display.addEventListener('teamchange', () => {
         element.innerHTML = renderScreen(layouts[index].id);
         scaleDisplay(element);
     });
+});
+
+display.addEventListener('click', event => {
+    if (location.hash !== '#moving') return;
+    const tile = event.target.closest('.iso-tile-hit.is-reachable');
+    if (!tile) return;
+    const row = Number(tile.dataset.row);
+    const col = Number(tile.dataset.col);
+    if (row === movingState.row && col === movingState.col) {
+        movingState.preview = null;
+        choose(active);
+        return;
+    }
+    const distance = Math.abs(row - movingState.row) + Math.abs(col - movingState.col);
+    if (movingState.preview && movingState.preview.row === row && movingState.preview.col === col) {
+        movingState.row = row;
+        movingState.col = col;
+        movingState.pm = Math.max(0, movingState.pm - distance);
+        movingState.preview = null;
+    } else {
+        movingState.preview = { row, col };
+    }
+    choose(active);
 });
 window.addEventListener('hashchange', showScreen);
 window.addEventListener('resize', () => fitV7DeityCards(display));
