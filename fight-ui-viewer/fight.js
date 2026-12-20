@@ -190,16 +190,16 @@ function mobile(hand, verticalScroll = false, timerHud = false, v7 = false, v8 =
     return `
         ${timerProgress}
         ${timeline(timerHud)} ${eventStrip()} ${facingControl()}
-        ${v7 || v8 ? '' : '<button class="utility forfeit" data-detail="forfeit" aria-label="Forfeit" title="Forfeit">' + icon('flag') + '</button>'}
-        ${v7 ? '<div class="v7-stats-slot">' + stats() + '</div>' : ''}${v8 ? '<div class="v8-stats-slot">' + stats() + '</div>' : ''}
+        ${v7 ? '' : '<button class="utility forfeit" data-detail="forfeit" aria-label="Forfeit" title="Forfeit">' + icon('flag') + '</button>'}
+        ${v7 ? '<div class="v7-stats-slot">' + stats() + '</div>' : ''}
         <div class="utilities">
-            <button class="utility" data-detail="tools" aria-label="Toolbar" title="Toolbar">${icon('tools')}</button>
+            <button class="utility" data-detail="menu" aria-label="Menu" title="Menu">${icon('tools')}</button>
             <button class="utility chat" data-detail="chat" aria-label="Chat" title="Chat">${icon('chat')}</button>
         </div>
         ${hand || timerHud ? '' : clock}
         ${hand ? stats() : ''}
         <div class="dock">
-            ${verticalScroll ? ((v7 || v8) ? '' : stats()) + verticalScrollBar() : `
+            ${verticalScroll ? (v7 ? '' : stats()) + verticalScrollBar() : `
                 ${hand ? coachBar() : stats()}
                 <button class="melee" data-detail="melee" aria-label="Melee attack"><img src="assets/melee.png" alt=""><b class="cost">5</b></button>
                 ${spellBar(hand)}
@@ -212,11 +212,11 @@ function mobile(hand, verticalScroll = false, timerHud = false, v7 = false, v8 =
 }
 
 function fightScreen(id) {
-    const timerHud = id === 'vertical-scroll-timer' || id === 'vertical-scroll-timer-v7' || id === 'vertical-scroll-timer-v8';
+    const timerHud = id === 'vertical-scroll-timer' || id === 'vertical-scroll-timer-v7';
     const verticalScroll = id === 'vertical-scroll' || timerHud;
     return `<div class="game ${id}${timerHud ? " vertical-scroll" : ""}">
         <div class="board"></div>
-        ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud, id === 'vertical-scroll-timer-v7', id === 'vertical-scroll-timer-v8')}
+        ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud, id === 'vertical-scroll-timer-v7', false)}
         <button class="rule-tool" type="button" aria-label="Règle" title="Règle" hidden>
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 5h38v38H5z" fill="#262313" stroke="#a99a60" stroke-width="2.5"/><path d="M11 37 37 11v26z" fill="#b9aa70" fill-opacity=".16" stroke="#c3b477" stroke-width="2"/><path d="M11 37h26V11" fill="none" stroke="#e0d39a" stroke-width="2.5"/><path d="M15 33l4-4m1 0 3-3m1 0 3-3m1 0 3-3" stroke="#a99a60" stroke-width="1.5"/></svg>
         </button>
@@ -274,6 +274,12 @@ function detailContent(key) {
         const { id, name, info } = events[index];
         return `<img src="assets/event-${id}.png" alt="">
             <div><small>Turn ${Number(index) + 1}</small><strong>${name}</strong>${info}</div>`;
+    }
+    if (type === 'menu') {
+        const items = ['Abandonner combat', 'Options', 'Se déconnecter', 'Quitter', 'Aide', 'Toolbar'];
+        return '<div class="game-menu"><strong>Menu</strong>' + items.map((name, i) =>
+            '<button type="button" data-menu-action="' + ['abandon','options','logout','quit','help','toolbar'][i] + '">' + name + '</button>'
+        ).join('') + '</div>';
     }
     if (type === 'tools') {
         const tools = {
@@ -356,6 +362,26 @@ function closeDetail(container) {
 }
 
 function inspectFight(event) {
+    const menuAction = event.target.closest('[data-menu-action]');
+    if (menuAction) {
+        const action = menuAction.dataset.menuAction;
+        const container = event.currentTarget;
+        if (action === 'toolbar') {
+            closeDetail(container);
+            const detail = document.createElement('div');
+            detail.className = 'detail';
+            detail.innerHTML = detailContent('tools') + '<button aria-label="Close">' + icon('close') + '</button>';
+            container.querySelector('.game').append(detail);
+        } else if (action === 'options') {
+            document.querySelector('#general-options')?.click();
+            closeDetail(container);
+        } else {
+            const labels = { abandon: 'Abandonner combat', logout: 'Se déconnecter', quit: 'Quitter', help: 'Aide' };
+            const detail = menuAction.closest('.detail');
+            detail.innerHTML = '<div><strong>' + labels[action] + '</strong><p>Action de démonstration.</p></div><button aria-label="Close">' + icon('close') + '</button>';
+        }
+        return;
+    }
     const opener = event.target.closest('[data-fighter]');
     if (opener) {
         const container = event.currentTarget;
