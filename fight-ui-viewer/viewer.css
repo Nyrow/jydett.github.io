@@ -328,3 +328,8 @@ nav {
 .team-count-option select { min-width: 62px; height: 32px; border: 1px solid #ffffff30; border-radius: 7px; padding: 0 8px; background: #17191c; color: inherit; }
 
 .general-options .option-toggle { display: flex; align-items: center; gap: 9px; }
+
+.opacity-option { display: flex; flex-direction: column; align-items: stretch !important; gap: 5px !important; padding: 5px 0; }
+.opacity-option span { display: flex; justify-content: space-between; color: #d6d7da; }
+.opacity-option strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+.opacity-option input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
