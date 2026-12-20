@@ -85,6 +85,17 @@ function showComparison(open) {
     window.scrollTo(0, 0);
 }
 
+function fitV7DeityCards(root = document) {
+    root.querySelectorAll('.vertical-scroll-timer-v7').forEach(game => {
+        const timeline = game.querySelector('.timeline');
+        const events = game.querySelector('.events');
+        if (!timeline || !events) return;
+        const overlaps = timeline.getBoundingClientRect().right + 8 >= events.getBoundingClientRect().left;
+        events.style.top = overlaps ? (timeline.offsetTop + timeline.offsetHeight + 8) + 'px' : '';
+        events.style.bottom = '';
+    });
+}
+
 function choose(index) {
     active = (index + layouts.length) % layouts.length;
     const layout = layouts[active];
@@ -94,6 +105,7 @@ function choose(index) {
     display.setAttribute('aria-label', layout.name + (layouts === teamLayouts ? ' team builder' : ' fight screen'));
     document.querySelector('#caption').textContent = layout.caption;
     scaleDisplay(display);
+    fitV7DeityCards(display);
     refreshAPOptions();
 }
 
@@ -187,6 +199,7 @@ display.addEventListener('teamchange', () => {
     });
 });
 window.addEventListener('hashchange', showScreen);
+window.addEventListener('resize', () => fitV7DeityCards(display));
 observer.observe(display);
 showScreen();
 
