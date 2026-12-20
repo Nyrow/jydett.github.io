@@ -7,9 +7,10 @@ const spells = [
     { id: 131, name: 'Alcoholic Breath', ap: 3, range: '1', locked: 'Cast Boozer first.' },
     { id: 130, name: 'Stabilization', ap: 1, range: '0–1' },
 ];
-const coach = [
-    { id: 184, name: 'Paralysis', ap: 1, range: '0–8' },
-    { id: 189, name: 'Dazzling Zipper', ap: 1, range: '0–8' },
+const specials = [
+    { id: 184, name: 'Engluement', ap: 1, range: '0–8', image: 'spell-184.png' },
+    { id: 189, name: 'Célérité', ap: 1, range: '0–8', image: 'spell-189.png' },
+    { id: 0, name: 'Action héroïque', ap: null, range: '—', image: 'action heroique.png' },
 ];
 const events = [
     { id: 7, name: 'Goddess Cra', info: 'Cras gain +1 range and +25% critical chance this turn.' },
@@ -18,7 +19,7 @@ const events = [
 ];
 const directions = { nw: 'Northwest', ne: 'Northeast', sw: 'Southwest', se: 'Southeast' };
 let facing = 'sw';
-window.fightPreviewOptions = { blueCount: 4, redCount: 5 };
+window.fightPreviewOptions = { blueCount: 4, redCount: 5, spellCount: 6, specialCount: 2 };
 
 const paths = {
     chevron: '<path d="m5 9 7 7 7-7"/>',
@@ -111,7 +112,7 @@ function stats() {
 
 function spellBar(hand) {
     return `<div class="spells" aria-label="Fighter spells">
-        ${spells.map(({ id, name, ap, locked }, i) => `
+        ${spells.slice(0, window.fightPreviewOptions?.spellCount ?? 6).map(({ id, name, ap, locked }, i) => `
             <button class="spell${locked ? ' locked' : ''}" data-detail="spell-${i}"
                     aria-label="${name}, ${ap} AP${locked ? ', unavailable' : ''}">
                 <img src="assets/${hand ? 'spell' : 'icon'}-${id}.png" alt="">
@@ -126,31 +127,31 @@ function coachBar() {
         <button class="open-coach" data-fighter="0" data-buffs aria-label="Coach, view active buffs" title="View buffs">
             <span>Coach ${icon('chevron')}</span>
         </button>
-        ${coach.map(({ id, name, ap }, i) => `
-            <button class="coach-card" data-detail="coach-${i}" aria-label="${name}, ${ap} AP">
-                <img src="assets/spell-${id}.png" alt="">
-                <b class="cost">${ap}</b>
+        ${specials.slice(0, window.fightPreviewOptions?.specialCount ?? 2).map((card, i) => `
+            <button class="coach-card" data-detail="coach-${i}" aria-label="${card.name}${card.ap == null ? '' : ', ' + card.ap + ' AP'}">
+                <img src="assets/${card.image}" alt="">
+                ${card.ap == null ? '' : '<b class="cost">' + card.ap + '</b>'}
             </button>`).join('')}
     </div>`;
 }
 
 function verticalScrollBar() {
-    const coachNames = ['Engluement', 'Célérité'];
+    const selectedSpecials = specials.slice(0, window.fightPreviewOptions?.specialCount ?? 2);
     return `<div class="vertical-rail" aria-label="Combat actions, scroll to see all nine">
         <button class="melee" data-detail="melee" aria-label="Corps à corps, 5 PA" title="Corps à corps — 5 PA">
             <img src="assets/melee.png" alt="">
             <b class="cost">5</b>
         </button>
-        ${spells.map(({ id, name, ap, locked }, i) => `
+        ${spells.slice(0, window.fightPreviewOptions?.spellCount ?? 6).map(({ id, name, ap, locked }, i) => `
             <button class="spell${locked ? ' locked' : ''}" data-detail="spell-${i}"
                     aria-label="${name}, ${ap} AP${locked ? ', unavailable' : ''}" title="${name}">
                 <img src="assets/icon-${id}.png" alt="">
                 <b class="cost">${ap}</b>
             </button>`).join('')}
-        ${coach.map(({ id, ap }, i) => `
-            <button class="coach-card" data-detail="coach-${i}" aria-label="${coachNames[i]}, ${ap} AP" title="${coachNames[i]}">
-                <img src="assets/spell-${id}.png" alt="">
-                <b class="cost">${ap}</b>
+        ${selectedSpecials.map((card, i) => `
+            <button class="coach-card" data-detail="coach-${i}" aria-label="${card.name}" title="${card.name}">
+                <img src="assets/${card.image}" alt="">
+                ${card.ap == null ? '' : '<b class="cost">' + card.ap + '</b>'}
             </button>`).join('')}
     </div>`;
 }
@@ -217,13 +218,13 @@ function fightScreen(id) {
     return `<div class="game ${id}${timerHud ? " vertical-scroll" : ""}">
         <div class="board"></div>
         ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud, id === 'vertical-scroll-timer-v7', false)}
-        <button class="rule-tool" type="button" aria-label="Règle" title="Règle" hidden>
+        ${id === "original" ? "" : '<button class="rule-tool" type="button" aria-label="Règle" title="Règle" hidden>'}
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 5h38v38H5z" fill="#262313" stroke="#a99a60" stroke-width="2.5"/><path d="M11 37 37 11v26z" fill="#b9aa70" fill-opacity=".16" stroke="#c3b477" stroke-width="2"/><path d="M11 37h26V11" fill="none" stroke="#e0d39a" stroke-width="2.5"/><path d="M15 33l4-4m1 0 3-3m1 0 3-3m1 0 3-3" stroke="#a99a60" stroke-width="1.5"/></svg>
         </button>
-        <button class="fighter-info-tool" type="button" aria-label="Informations combattants" title="Informations combattants" hidden>
+        ${id === "original" ? "" : '<button class="fighter-info-tool" type="button" aria-label="Informations combattants" title="Informations combattants" hidden>'}
             <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="3" fill="#302b16" stroke="#b5a15b" stroke-width="2.5"/><path d="M10 10h28v8H10z" fill="#d4bd58"/><path d="M14 34c0-6 4-9 10-9s10 3 10 9v3H14z" fill="#c6ad4f"/><circle cx="24" cy="21" r="5" fill="#d8c46e"/></svg>
         </button>
-        <div class="fighter-info-overlay" aria-hidden="true">
+        ${id === "original" ? "" : '<div class="fighter-info-overlay" aria-hidden="true">'}
             <div class="fighter-info blue-info" style="--x:17%;--y:35%"><b>Aelyra</b><span>100/100 PDV</span></div>
             <div class="fighter-info blue-info" style="--x:18%;--y:53%"><b>Miloza</b><span>90/90 PDV</span></div>
             <div class="fighter-info blue-info" style="--x:57%;--y:53%"><b>Zelko</b><span>120/120 PDV</span></div>
@@ -239,6 +240,7 @@ function fightScreen(id) {
             <div class="fighter-info red-info" style="--x:30%;--y:18%"><b>Karnage</b><span>150/150 PDV</span></div>
             <div class="fighter-info red-info" style="--x:59%;--y:42%"><b>Feuillombre</b><span>110/110 PDV</span></div>
         </div>
+        ${id === "original" ? "" : "</div>"}
     </div>`;
 }
 
@@ -263,11 +265,11 @@ setInterval(() => {
 function detailContent(key) {
     const [type, index] = key.split('-');
     if (type === 'spell' || type === 'coach') {
-        const { id, name, ap, range, locked } = (type === 'spell' ? spells : coach)[index];
+        const { id, name, ap, range, locked, image } = (type === 'spell' ? spells : specials)[index];
         const displayName = type === 'coach' ? (id === 184 ? 'Engluement' : id === 189 ? 'Célérité' : name) : name;
-        return `<img src="assets/spell-${id}.png" alt="">
-            <div><small>${type === 'coach' ? 'Coach spell' : 'Fighter spell'}</small>
-            <strong>${displayName}</strong>${ap} AP · ${range === 'Self' ? range : 'Range ' + range}
+        return `<img src="assets/${image || 'spell-' + id + '.png'}" alt="">
+            <div><small>${type === 'coach' ? 'Carte spéciale' : 'Sort'}</small>
+            <strong>${displayName}</strong>${ap == null ? '' : ap + ' PA · '}${range === 'Self' ? range : range === '—' ? '' : 'Portée ' + range}
             ${locked ? '<p>' + locked + '</p>' : ''}</div>`;
     }
     if (type === 'event') {
