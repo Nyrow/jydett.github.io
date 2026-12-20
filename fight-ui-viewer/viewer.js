@@ -319,7 +319,8 @@ function initMovingGestures() {
             const distance = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
             const centerX = (pts[0].x + pts[1].x) / 2;
             const centerY = (pts[0].y + pts[1].y) / 2;
-            const nextScale = clamp(g.scale * distance / Math.max(1, g.distance));
+            // Apply only 35% of the pinch-distance change: much finer, less jumpy control.
+            const nextScale = clamp(g.scale * Math.pow(distance / Math.max(1, g.distance), 0.35));
             const ratio = nextScale / g.scale;
             state.x = g.x + (centerX - g.centerX) + (g.centerX - g.x) * ratio;
             state.y = g.y + (centerY - g.centerY) + (g.centerY - g.y) * ratio;
@@ -345,7 +346,8 @@ function initMovingGestures() {
     world.addEventListener('wheel', event => {
         event.preventDefault();
         const rect = world.getBoundingClientRect();
-        const factor = event.deltaY < 0 ? 1.12 : 1 / 1.12;
+        // Scale continuously with wheel delta instead of jumping 12% per event.
+        const factor = Math.exp(-event.deltaY * 0.0007);
         const nextScale = clamp(state.scale * factor);
         const ratio = nextScale / state.scale;
         const px = event.clientX - rect.left, py = event.clientY - rect.top;
