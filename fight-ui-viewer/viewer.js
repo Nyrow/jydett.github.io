@@ -189,7 +189,8 @@ display.addEventListener('touchend', event => {
     }
 });
 display.addEventListener('pointerdown', event => {
-    const board = event.target.closest('.board');\n    if (board) initBoardGestures(board);
+    const board = event.target.closest('.board');
+    if (board) initBoardGestures(board);
     startFacingDrag(event);
 });
 display.addEventListener('click', event => {
