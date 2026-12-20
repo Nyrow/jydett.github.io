@@ -257,6 +257,7 @@ function mobile(hand, verticalScroll = false, timerHud = false, movementHud = fa
 }
 
 function fightScreen(id) {
+    if (id === 'iso-only') return isoOnlyScreen();
     const movementHud = id === 'vertical-scroll-iso';
     const timerHud = id === 'vertical-scroll-timer' || movementHud;
     const verticalScroll = id === 'vertical-scroll' || timerHud;
@@ -265,6 +266,18 @@ function fightScreen(id) {
         <div class="board">${movementHud ? isoBoard() : ''}</div>
         ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud)}
     </div>`;
+}
+
+
+function isoOnlyScreen() {
+    const tiles = [];
+    for (let row = 0; row < 8; row++) for (let col = 0; col < 9; col++) {
+        const panda = col === 4 && row === 4;
+        tiles.push('<div class="iso8-tile' + (panda ? ' has-panda' : '') + '">' +
+            (panda ? '<div class="iso8-panda"><span class="ear left"></span><span class="ear right"></span><span class="head"><i></i><b></b></span><span class="body"></span></div>' : '') +
+            '</div>');
+    }
+    return '<div class="game iso8-only"><div class="iso8-ground"><div class="iso8-board">' + tiles.join('') + '</div></div></div>';
 }
 
 // Live preview countdown shared by the top progress strip and end-turn control.
