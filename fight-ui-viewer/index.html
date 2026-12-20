@@ -6,14 +6,14 @@
     <meta name="theme-color" content="#111214">
     <title>Fight UI · Mobile preview</title>
     <link rel="stylesheet" href="viewer.css?v=1.6.5">
-    <link rel="stylesheet" href="fight.css?v=general-options-34">
+    <link rel="stylesheet" href="fight.css?v=general-options-35">
     <link rel="stylesheet" href="coach.css">
     <link rel="stylesheet" href="team.css">
-    <script defer src="fight.js?v=general-options-34"></script>
+    <script defer src="fight.js?v=general-options-35"></script>
     <script defer src="coach.js"></script>
     <script defer src="team-data.js"></script>
     <script defer src="team.js"></script>
-    <script defer src="viewer.js?v=general-options-34"></script>
+    <script defer src="viewer.js?v=general-options-35"></script>
 </head>
 <body>
     <header>
@@ -90,8 +90,10 @@
             </section>
             <section class="general-option-group">
                 <h3>Équipes</h3>
-                <label class="team-count-option" for="blue-team-count"><span>Personnages bleus</span><select id="blue-team-count"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
-                <label class="team-count-option" for="red-team-count"><span>Personnages rouges</span><select id="red-team-count"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option></select></label>
+                <label class="grey-slider" for="blue-team-count"><span>Personnages bleus</span><strong id="blue-team-count-value">4</strong></label>
+                <input id="blue-team-count" type="range" min="1" max="7" step="1" value="4" aria-label="Nombre de personnages bleus">
+                <label class="grey-slider" for="red-team-count"><span>Personnages rouges</span><strong id="red-team-count-value">5</strong></label>
+                <input id="red-team-count" type="range" min="1" max="7" step="1" value="5" aria-label="Nombre de personnages rouges">
             </section>
         </aside>
         <section id="viewer" aria-label="Layout preview">
