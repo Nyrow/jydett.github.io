@@ -1,163 +1,309 @@
-const fightLayouts = [
-    { id: 'original', name: 'Original', caption: 'The desktop HUD scaled to fit a phone.' },
-    { id: 'touch', name: 'Touch layout', caption: 'Larger spells and an End turn button by your right thumb.' },
-    { id: 'cards', name: 'Card hand', caption: 'Each card shows the spell name and AP cost.' },
-    { id: 'vertical', name: 'Vertical', caption: 'Six spells line the right edge, with coach spells and melee beside them.' },
-    { id: 'vertical-scroll', name: 'Vertical scroll', caption: 'Six spells, melee and two coach cards in a scrollable right-side rail.' },
-    { id: 'vertical-scroll-timer', name: 'Vertical scroll + timer', caption: 'Vertical spell rail, orange end-turn arrow and dual turn timer.' },
-    { id: 'vertical-scroll-timer-v7', name: 'V7 · Vertical stats', caption: 'V6 duplicated: no forfeit button, vertical HP/AP/MP under the Panda.' },
-    { id: 'vertical-scroll-timer-v8', name: 'V8 · Deity cards left', caption: 'V7 base: deity cards bottom-left, fighter stats top-right.' },
-];
-
-const teamLayouts = [
-    { id: 'legacy-team', name: 'Original', caption: 'The desktop Elite dialog fitted to a phone. Reference image only.' },
-    { id: 'lineup', name: 'Lineup', caption: 'Tap a fighter to equip or edit. Tap the team name to switch teams.' },
-    { id: 'tiles', name: 'Grid', caption: 'Two rows leave room to compare spells and equipment across all six fighters.' },
-    { id: 'focus', name: 'Split view', caption: 'Select a fighter on the left to inspect their stats and loadout on the right.' },
-];
-let layouts, renderScreen;
-const picker = document.querySelector('.device-picker select');
-const strip = document.querySelector('nav');
-const viewer = document.querySelector('#viewer');
-const compare = document.querySelector('#compare');
-const display = document.querySelector('#display');
-let active = 0;
-
-// Start touch previews close to 1:1 when expanded, while keeping the manual size picker.
-if (location.hash === '#teams' && matchMedia('(pointer: coarse)').matches) {
-    const width = Math.max(innerWidth, innerHeight);
-    const nearest = [...picker.options].sort((a, b) =>
-        Math.abs(parseInt(a.value) - width) - Math.abs(parseInt(b.value) - width));
-    picker.value = nearest[0].value;
+:root {
+    color-scheme: dark;
+    --accent: #c1f679;
+    --line: #ffffff20;
+    --ratio: 2.1641;
+    --header: 74px;
+    --rail: 166px;
+    --arrows: 172px;
+    --bezel: clamp(7px, 1vw, 14px);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Adwaita Sans", sans-serif;
+    background: #101113;
+    color: #f4f4f6;
+}
+* { box-sizing: border-box; }
+body, h1, p { margin: 0; }
+[hidden] { display: none !important; }
+button, select {
+    color: inherit;
+    font: inherit;
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+button:focus-visible, .device-picker:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+svg { flex-shrink: 0; display: block; }
+.controls svg, .arrow svg, #exit svg {
+    fill: none;
+    width: 18px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+header, .brand, .controls, .controls button, .device-picker, nav, .choice, .stage {
+    display: flex;
+    align-items: center;
+}
+header {
+    height: var(--header);
+    padding: 0 clamp(16px, 3.2vw, 60px);
+    background: #151618;
+    border-bottom: 1px solid #ffffff0f;
+    justify-content: space-between;
+}
+.brand { gap: 12px; }
+.brand svg { color: var(--accent); }
+h1 { font-size: 21px; letter-spacing: -.8px; line-height: 1; }
+.version { color: #8e929a; font: 600 10px/1 ui-monospace, monospace; letter-spacing: .35px; padding: 5px 6px; border: 1px solid #ffffff20; border-radius: 6px; background: #ffffff06; }
+.screens {
+    display: flex;
+    margin-left: 12px;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 10px;
+    background: #0c0d0f;
+    border: 1px solid var(--line);
+}
+.screens a {
+    padding: 8px 16px;
+    font-weight: 650;
+    font-size: 14px;
+    color: #b0b2b8;
+    border-radius: 7px;
+    text-decoration: none;
+}
+.screens a:hover { color: white; }
+.screens a[aria-current=page] { background: #303827; color: var(--accent); }
+.controls { gap: 10px; font-size: 14px; font-weight: 550; }
+.controls button, .device-picker, #exit {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    height: 38px;
+    background: #ffffff05;
+    color: #e5e6e9;
+    gap: 9px;
+    padding: 0 14px;
+    transition: background .15s, border-color .15s;
+}
+.device-picker { position: relative; padding: 0; font-variant-numeric: tabular-nums; }
+.device-picker svg { position: absolute; left: 13px; pointer-events: none; }
+.device-picker svg:last-child { left: auto; right: 12px; width: 15px; color: #b7b7bf; }
+select { appearance: none; outline: none; height: 100%; padding: 0 35px 0 40px; }
+option { background: #212326; }
+#expand, #exit { width: 38px; justify-content: center; padding: 0; }
+#expand svg, #exit svg { width: 20px; }
+.controls button:hover, .device-picker:hover, .arrow:hover, #exit:hover {
+    background: #2a2c30;
+    border-color: #ffffff40;
+}
+#compare[aria-pressed=true] {
+    color: var(--accent);
+    background: #bcff6a0d;
+    border-color: #bffa7577;
+}
+main {
+    min-height: calc(100dvh - var(--header));
+    display: grid;
+    align-items: center;
+    background:
+        radial-gradient(#ffffff0c .8px, transparent 1px) center / 20px 20px,
+        radial-gradient(ellipse at 50% 40%, #242629 0%, #17181b 54%, #101113 91%);
+}
+#viewer { padding: 32px 0; }
+.stage {
+    justify-content: center;
+    gap: calc(var(--arrows) / 2 - 54px);
+}
+.arrow {
+    display: grid;
+    place-items: center;
+    height: 46px;
+    width: 46px;
+    background: #ffffff06;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: #d3d4d7;
+    transition: background .15s, transform .15s;
+}
+.arrow:active { transform: scale(.93); }
+.arrow svg { width: 23px; }
+.phone {
+    --available: max(215px, 100dvh - var(--header) - var(--rail) - 74px - 2 * var(--bezel));
+    width: min(1190px, 79vw, 100vw - var(--arrows), var(--available) * var(--ratio) + 2 * var(--bezel));
+    position: relative;
+    border-radius: 6.7% / 13.5%;
+    padding: var(--bezel);
+    background: #070809;
+    box-shadow:
+        inset 0 0 0 1px #76777b,
+        inset 0 0 0 3px #35363a,
+        inset 0 0 0 4px #111216,
+        0 2px 3px #0009,
+        0 26px 56px -16px #000b;
+}
+.phone::before, .phone::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    background: linear-gradient(90deg, #313236, #65666a 8%, #45464a 92%, #26272a);
+    width: 7%;
+    height: 3px;
+    border-radius: 2px 2px 0 0;
+    right: 24%;
+}
+.phone::after { top: 100%; left: 22%; transform: rotate(180deg); box-shadow: -8vw 0 #45464a; }
+.display {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: var(--ratio);
+    isolation: isolate;
+    background: #131817;
+}
+.phone .display { border-radius: 5.6% / 11.6%; }
+nav {
+    margin: clamp(34px, 5.6vh, 68px) auto 0;
+    justify-content: center;
+    gap: 12px;
+}
+.choice {
+    position: relative;
+    gap: 14px;
+    padding: 10px;
+    width: 222px;
+    background: #1d1e21;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    text-align: left;
+    box-shadow: 0 2px 4px #0002;
+    transition: border-color .15s, background .15s;
+}
+.choice:hover { border-color: #ffffff4d; background: #25272a; }
+#viewer:not(.comparing) .choice:has(.label[aria-pressed=true]) {
+    border-color: var(--accent);
+    background: #262e21;
+    box-shadow: 0 0 0 1px #c1f6791c;
+}
+.choice .display { width: 94px; border-radius: 6px; flex-shrink: 0; }
+.choice p { display: none; }
+.label { display: grid; text-align: left; gap: 4px; font-size: 15px; font-weight: 650; letter-spacing: -.25px; }
+.label::after { content: ""; position: absolute; inset: 0; }
+.index { color: #a4a6ad; font: 550 11px/1.1 ui-monospace, monospace; letter-spacing: 1px; }
+[aria-pressed=true] .index { color: var(--accent); }
+[aria-pressed=true] .index::after {
+    content: "";
+    display: inline-block;
+    height: 5px;
+    width: 5px;
+    border-radius: 50%;
+    margin: 0 0 2px 7px;
+    background: currentColor;
+}
+#caption, .choice p { color: #a7a9b0; font-size: 14px; line-height: 1.5; }
+#caption { text-align: center; margin: 20px 16px 0; }
+#viewer.comparing { padding: 0; }
+.comparing .stage, .comparing #caption, .comparing .index::after { display: none; }
+.comparing nav {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    width: min(96vw, 1780px, max(1100px, (100dvh - 322px) * var(--ratio)));
+    margin: 26px auto;
+}
+.comparing .choice {
+    display: block;
+    width: calc(50% - 12px);
+    padding: 10px 10px 15px;
+    border-radius: 18px;
+}
+.comparing .choice .display { display: block; width: 100%; border-radius: 10px; }
+.comparing .choice .label { display: flex; align-items: center; gap: 10px; font-size: 16px; margin: 13px 6px 3px; }
+.comparing .choice .index { display: block; color: var(--accent); }
+.comparing .choice p { display: block; margin: 0 6px; font-size: 13px; }
+#exit { position: fixed; top: 12px; right: 12px; display: none; background: #18191bee; }
+.expanded { --arrows: 0px; }
+.expanded header, .expanded nav, .expanded #caption, .expanded .arrow,
+.expanded .phone::before, .expanded .phone::after { display: none; }
+.expanded #viewer { padding: 0; }
+.expanded main { min-height: 100dvh; background: #050607; }
+.expanded .phone { width: min(100vw, 100dvh * var(--ratio)); max-width: none; padding: 0; box-shadow: none; }
+.expanded .display { border-radius: 0; }
+.expanded #exit { display: flex; align-items: center; top: 60%; opacity: .65; }
+.expanded #exit:is(:hover, :focus-visible) { opacity: 1; }
+.expanded:has(#display .vertical) #exit { left: 10px; right: auto; top: 44%; }
+@media (max-width: 1000px) {
+    #viewer:not(.comparing) nav { max-width: 95vw; }
+    .choice { gap: 8px; padding: 8px; }
+    .choice .display { width: 43%; }
+    .label { font-size: 13px; }
+    :root { --arrows: 146px; }
+    .phone { width: calc(100vw - var(--arrows)); max-width: calc(var(--available) * var(--ratio)); }
+    .comparing nav { width: min(92vw, 740px); }
+    .comparing .choice { width: 100%; }
+}
+@media (max-width: 760px), (max-height: 540px) {
+    :root { --header: 60px; --arrows: 20px; --rail: 140px; }
+    .arrow, .brand h1 { display: none; }
+    .screens { margin: 0; }
+    .screens a { font-size: 13px; padding: 8px 11px; }
+    .brand { gap: 8px; }
+    .brand svg { width: 25px; }
+    h1 { font-size: 18px; }
+    .controls { gap: 6px; font-size: 13px; }
+    nav { gap: 8px; margin-top: 30px; }
+    .choice { width: 22vw; flex-direction: column; }
+    .choice .display { width: 100%; }
+    .choice .label { display: flex; gap: 5px; align-items: baseline; font-size: 12px; }
+    [aria-pressed=true] .index::after { display: none; }
+    #caption { font-size: 13px; margin-top: 15px; }
+}
+@media (max-width: 570px) {
+    #compare { width: 38px; justify-content: center; padding: 0; }
+    #compare span { display: none; }
+    #viewer:not(.comparing) nav { flex-wrap: wrap; max-width: 360px; width: 93vw; }
+    .choice { width: calc(50% - 4px); }
+    .choice .index { font-size: 10px; letter-spacing: 0; }
+    #caption { max-width: 310px; margin: 18px auto 0; }
+    #viewer { padding: 26px 0; }
+    .comparing nav { gap: 14px; margin: 16px auto; }
+    .comparing .choice { padding: 8px 8px 12px; }
+    .comparing .choice .label { margin-top: 9px; }
+}
+@media (max-width: 460px) {
+    .brand > svg, .device-picker svg:first-child { display: none; }
+    .screens a { padding-inline: 8px; }
+    select { padding-left: 8px; padding-right: 28px; }
+    header { padding: 0 8px; }
+}
+@media (max-width: 350px) {
+    .screens a { padding-inline: 5px; }
+    .device-picker svg { display: none; }
+    select { padding-inline: 5px; }
+}
+@media (max-width: 390px) {
+    .device-picker svg:first-child, .choice .index { display: none; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+    :root { --header: 48px; --rail: 52px; --arrows: 128px; }
+    #viewer { padding: 8px 0 5px; }
+    #viewer:not(.comparing) nav { flex-wrap: nowrap; width: auto; max-width: 98vw; }
+    .phone { --available: calc(100dvh - 124px); width: min(100vw - var(--arrows), var(--available) * var(--ratio)); }
+    .arrow { display: grid; width: 40px; height: 40px; }
+    .choice .display, #caption { display: none; }
+    nav { margin-top: 12px; }
+    .choice { width: auto; padding: 9px clamp(4px, 2vw, 16px); border-radius: 8px; }
+    .choice .label { gap: 7px; }
 }
 
-// Keep the HUD in phone CSS pixels even when the viewer is zoomed or showing thumbnails.
-function scaleDisplay(element) {
-    const [width, height] = picker.value.split('x').map(Number);
-    const game = element.firstElementChild;
-    game.style.width = width + 'px';
-    game.style.height = height + 'px';
-    game.style.transform = 'scale(' + element.getBoundingClientRect().width / width + ')';
-    game.style.setProperty('--legacy-scale', (width - 42) / 1507);
-}
 
-const observer = new ResizeObserver(entries => {
-    for (const { target } of entries) scaleDisplay(target);
+// General options affect the main preview and every comparison thumbnail.
+const optionsButton = document.querySelector('#general-options');
+const optionsPanel = document.querySelector('#general-options-panel');
+optionsButton.onclick = () => {
+    const open = optionsPanel.hidden;
+    optionsPanel.hidden = !open;
+    optionsButton.setAttribute('aria-expanded', String(open));
+};
+document.querySelector('#ap-show').onchange = event => { apOptions.show = event.target.checked; refreshAPOptions(); };
+document.querySelectorAll('input[name="ap-icon"]').forEach(input => input.onchange = event => {
+    if (event.target.checked) { apOptions.icon = event.target.value; refreshAPOptions(); }
 });
-
-function setSize() {
-    document.documentElement.style.setProperty('--ratio', picker.value.split('x').join(' / '));
-    document.querySelectorAll('.display').forEach(scaleDisplay);
-}
-
-function showComparison(open) {
-    if (open) display.querySelector('.coach-overlay .dismiss')?.click();
-    viewer.classList.toggle('comparing', open);
-    compare.setAttribute('aria-pressed', open);
-    document.querySelector('#expand').hidden = open;
-    window.scrollTo(0, 0);
-}
-
-function choose(index) {
-    active = (index + layouts.length) % layouts.length;
-    const layout = layouts[active];
-    if (viewer.classList.contains('comparing')) showComparison(false);
-    strip.querySelectorAll('.label').forEach((button, i) => button.setAttribute('aria-pressed', i === active));
-    display.innerHTML = renderScreen(layout.id);
-    display.setAttribute('aria-label', layout.name + (layouts === teamLayouts ? ' team builder' : ' fight screen'));
-    document.querySelector('#caption').textContent = layout.caption;
-    scaleDisplay(display);
-}
-
-function showScreen() {
-    const teams = location.hash === '#teams';
-    layouts = teams ? teamLayouts : fightLayouts;
-    renderScreen = teams ? teamBuilder.screen : fightScreen;
-    document.body.classList.toggle('team-mode', teams);
-    document.title = (teams ? 'Elite teams' : 'Fight UI') + ' · Mobile preview';
-    for (const link of document.querySelectorAll('.screens a')) {
-        link.setAttribute('aria-current', link.hash === (teams ? '#teams' : '#fights') ? 'page' : 'false');
-    }
-    const comparing = viewer.classList.contains('comparing');
-    strip.querySelectorAll('.display').forEach(element => observer.unobserve(element));
-    strip.replaceChildren();
-    layouts.forEach(({ id, name, caption }, i) => {
-        const item = document.createElement('div');
-        item.className = 'choice';
-        item.innerHTML = `
-            <div class="display" inert aria-hidden="true">${renderScreen(id)}</div>
-            <button class="label"><span class="index">0${i + 1}</span>${name}</button>
-            <p>${caption}</p>`;
-        item.querySelector('.label').onclick = () => choose(i);
-        strip.append(item);
-        observer.observe(item.querySelector('.display'));
-    });
-    choose(teams ? 1 : 0);
-    setSize();
-    if (comparing || matchMedia('(max-width: 570px) and (orientation: portrait)').matches) showComparison(true);
-}
-
-function expand(on) {
-    document.body.classList.toggle('expanded', on);
-    if (!on && document.fullscreenElement) document.exitFullscreen();
-    if (on && document.fullscreenEnabled) {
-        // The CSS view also works in local previews where fullscreen is unavailable.
-        document.documentElement.requestFullscreen().catch(() => {});
-    }
-}
-
-document.addEventListener('fullscreenchange', () => {
-    if (!document.fullscreenElement) expand(false);
+document.querySelectorAll('input[name="ap-position"]').forEach(input => input.onchange = event => {
+    if (event.target.checked) { apOptions.position = event.target.value; refreshAPOptions(); }
 });
-picker.onchange = setSize;
-compare.onclick = () => showComparison(!viewer.classList.contains('comparing'));
-document.querySelector('#prev').onclick = () => choose(active - 1);
-document.querySelector('#next').onclick = () => choose(active + 1);
-document.querySelector('#expand').onclick = () => expand(true);
-document.querySelector('#exit').onclick = () => expand(false);
-
-document.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.target === picker) return;
-    if (!viewer.classList.contains('comparing') && display.querySelector('.team-sheet')) {
-        if (event.key === 'Escape') teamBuilder.back();
-        return;
-    }
-    if (event.key === 'Escape') {
-        const dismiss = display.querySelector('.coach-overlay .dismiss');
-        if (dismiss) dismiss.click();
-        else if (display.querySelector('.detail, .directions:not([hidden])')) closeDetail(display);
-        else if (viewer.classList.contains('comparing')) showComparison(false);
-        else expand(false);
-    }
-    if (event.key === 'ArrowRight') choose(active + 1);
-    if (event.key === 'ArrowLeft') choose(active - 1);
-    if (event.key === 'f' && !viewer.classList.contains('comparing')) expand(!document.body.classList.contains('expanded'));
-    if (/^[1-9]$/.test(event.key) && Number(event.key) <= layouts.length) choose(Number(event.key) - 1);
-});
-
-let start;
-display.addEventListener('touchstart', event => {
-    start = event.target.closest('.facing, .coach-overlay, .team-sheet') ? null : event.touches[0];
-}, { passive: true });
-display.addEventListener('touchend', event => {
-    if (!start) return;
-    const end = event.changedTouches[0];
-    const distance = end.clientX - start.clientX;
-    if (Math.abs(distance) > 60 && Math.abs(distance) > 2 * Math.abs(end.clientY - start.clientY)) {
-        choose(active + (distance < 0 ? 1 : -1));
-    }
-});
-display.addEventListener('pointerdown', startFacingDrag);
-display.addEventListener('click', event => {
-    if (layouts === teamLayouts) teamBuilder.click(event);
-    else inspectFight(event);
-});
-display.addEventListener('teamchange', () => {
-    strip.querySelectorAll('.display').forEach((element, index) => {
-        element.innerHTML = renderScreen(layouts[index].id);
-        scaleDisplay(element);
-    });
-});
-window.addEventListener('hashchange', showScreen);
-observer.observe(display);
-showScreen();
