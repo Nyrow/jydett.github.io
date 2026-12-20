@@ -969,18 +969,25 @@
 .game .rule-tool svg,
 .game .fighter-info-tool svg { width: 100%; height: 100%; }
 
-/* Independent opacity controls for HUD surfaces. */
-.game .utilities .chat { opacity: var(--chat-opacity, 1); }
-.game .utilities .utility:not(.chat) { opacity: var(--toolbar-opacity, 1); }
-.game .stats { opacity: var(--stats-opacity, 1); }
-.game .rule-tool { opacity: var(--rule-opacity, 1); }
-.game .fighter-info-tool { opacity: var(--fighter-info-opacity, 1); }
+
+/* Shared background-only opacity: icons, text and badges stay fully opaque. */
+.game { --button-bg-opacity: 1; }
+.game .utilities button,
+.game .rule-tool,
+.game .fighter-info-tool {
+    opacity: 1 !important;
+    background: color-mix(in srgb, #242720 calc(var(--button-bg-opacity) * 100%), transparent) !important;
+    border-color: color-mix(in srgb, #c8b77d calc(var(--button-bg-opacity) * 100%), transparent) !important;
+}
+.game .stats {
+    opacity: 1 !important;
+    background-color: color-mix(in srgb, #191b18 calc(var(--button-bg-opacity) * 100%), transparent) !important;
+}
 .game .spells,
 .game .vertical-rail {
     background: linear-gradient(
-        color-mix(in srgb, #36372a calc(var(--dock-opacity, 1) * 100%), transparent),
-        color-mix(in srgb, #141611 calc(var(--dock-opacity, 1) * 100%), transparent)
-    );
+        color-mix(in srgb, #36372a calc(var(--button-bg-opacity) * 100%), transparent),
+        color-mix(in srgb, #141611 calc(var(--button-bg-opacity) * 100%), transparent)
+    ) !important;
+    border-color: color-mix(in srgb, #bda168 calc(var(--button-bg-opacity) * 100%), transparent) !important;
 }
-.game .spells { border-color: color-mix(in srgb, #bda168 calc(var(--dock-opacity, 1) * 100%), transparent); }
-.game .vertical-rail { border-color: color-mix(in srgb, #bda168 calc(var(--dock-opacity, 1) * 100%), transparent); }
