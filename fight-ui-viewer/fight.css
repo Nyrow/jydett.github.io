@@ -1096,3 +1096,11 @@
     transform: translateY(-50%) !important;
     z-index: 30 !important;
 }
+
+
+/* v1.10.19: size the scrollable spell rail to its contents, up to the viewport limit. */
+.game.vertical-scroll .vertical-rail {
+    height: auto !important;
+    max-height: calc(100% - 12px);
+    min-height: 0;
+}
