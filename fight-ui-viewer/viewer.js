@@ -16,32 +16,41 @@ const teamLayouts = [
 ];
 
 function movingScreen() {
-    const size = 40, halfW = size / 2, halfH = halfW * Math.tan(Math.PI / 6);
-    const originX = 300, originY = 0;
-    const tiles = [];
-    for (let row = 0; row < 15; row++) {
-        for (let col = 0; col < 15; col++) {
-            const x = originX + (col - row) * halfW;
-            const y = originY + (col + row) * halfH;
-            const points = `${x},${y} ${x + halfW},${y + halfH} ${x},${y + 2 * halfH} ${x - halfW},${y + halfH}`;
-            tiles.push(`<polygon class="iso-tile" points="${points}"/>`);
-        }
+    // A true 15 × 15 isometric lattice: two families of parallel 30° lines.
+    const halfW = 20;
+    const halfH = halfW * Math.tan(Math.PI / 6);
+    const originX = 300;
+    const originY = 20;
+    const lines = [];
+
+    for (let i = 0; i <= 15; i++) {
+        const x1 = originX + i * halfW;
+        const y1 = originY + i * halfH;
+        const x2 = originX + (i - 15) * halfW;
+        const y2 = originY + (i + 15) * halfH;
+        lines.push(`<path d="M ${x1} ${y1} L ${x2} ${y2}"/>`);
+
+        const a1 = originX - i * halfW;
+        const b1 = originY + i * halfH;
+        const a2 = originX + (15 - i) * halfW;
+        const b2 = originY + (15 + i) * halfH;
+        lines.push(`<path d="M ${a1} ${b1} L ${a2} ${b2}"/>`);
     }
-    const cx = originX, cy = originY + 14 * halfH + halfH;
+
     return `<div class="moving-board" aria-label="Isometric grid, 15 by 15, with a character at the center">
-        <svg class="iso-grid" viewBox="0 0 600 346" role="img" aria-label="15 by 15 isometric grid at 30 degrees">
-            <g>${tiles.join('')}</g>
-            <g class="iso-character" transform="translate(${cx} ${cy})">
-                <ellipse cx="0" cy="12" rx="11" ry="5" class="iso-shadow"/>
-                <path d="M-7 1 L-8 12 Q0 17 8 12 L7 1Z" class="iso-body"/>
-                <circle cx="0" cy="-5" r="6" class="iso-head"/>
-                <path d="M-7 -7 Q0 -17 7 -7Z" class="iso-hat"/>
+        <svg class="iso-grid" viewBox="0 0 600 386" preserveAspectRatio="xMidYMid meet" role="img" aria-label="15 by 15 isometric grid at 30 degrees">
+            <path class="iso-diamond" d="M 300 20 L 600 193 L 300 366 L 0 193 Z"/>
+            <g class="iso-lines">${lines.join('')}</g>
+            <g class="iso-character" transform="translate(300 193)">
+                <ellipse cx="0" cy="12" rx="13" ry="6" class="iso-shadow"/>
+                <path d="M-8 1 L-9 13 Q0 19 9 13 L8 1Z" class="iso-body"/>
+                <circle cx="0" cy="-6" r="7" class="iso-head"/>
+                <path d="M-8 -8 Q0 -19 8 -8Z" class="iso-hat"/>
                 <path d="M-4 0h8" class="iso-detail"/>
             </g>
         </svg>
     </div>`;
 }
-
 
 let layouts, renderScreen;
 const picker = document.querySelector('.device-picker select');
