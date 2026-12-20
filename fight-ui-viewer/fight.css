@@ -1043,15 +1043,17 @@
     gap: 7px;
     z-index: 16;
 }
+.vertical-scroll-timer-v7 .utilities .chat { order: 0; }
+.vertical-scroll-timer-v7 .utilities [data-detail="menu"] { order: 1; }
 .vertical-scroll-timer-v7 .rule-tool,
 .vertical-scroll-timer-v7 .fighter-info-tool {
     top: auto;
     bottom: 8px;
-    left: calc(var(--edge) + 3 * 46px + 2 * 7px);
+    left: calc(var(--edge) + 2 * 46px + 2 * 7px);
     z-index: 16;
 }
 .vertical-scroll-timer-v7 .fighter-info-tool {
-    left: calc(var(--edge) + 4 * 46px + 3 * 7px);
+    left: calc(var(--edge) + 3 * 46px + 3 * 7px);
 }
 
 /* The spell rail remains above contextual spell / melee info popovers. */
