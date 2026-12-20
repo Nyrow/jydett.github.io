@@ -176,7 +176,7 @@ function facingControl() {
     </div>`;
 }
 
-function mobile(hand, verticalScroll = false, timerHud = false, v7 = false) {
+function mobile(hand, verticalScroll = false, timerHud = false, v7 = false, v8 = false) {
     const clock = `<div class="clock"><span>Turn 1</span><strong>${icon('time')}27s</strong></div>`;
     const timerProgress = timerHud ? '<div class="turn-progress" role="img" aria-label="30 seconds remaining"><span></span></div>' : '';
     const endButton = timerHud
@@ -185,8 +185,8 @@ function mobile(hand, verticalScroll = false, timerHud = false, v7 = false) {
     return `
         ${timerProgress}
         ${timeline(timerHud)} ${eventStrip()} ${facingControl()}
-        ${v7 ? '' : '<button class="utility forfeit" data-detail="forfeit" aria-label="Forfeit" title="Forfeit">' + icon('flag') + '</button>'}
-        ${v7 ? '<div class="v7-stats-slot">' + stats() + '</div>' : ''}
+        ${v7 || v8 ? '' : '<button class="utility forfeit" data-detail="forfeit" aria-label="Forfeit" title="Forfeit">' + icon('flag') + '</button>'}
+        ${v7 ? '<div class="v7-stats-slot">' + stats() + '</div>' : ''}${v8 ? '<div class="v8-stats-slot">' + stats() + '</div>' : ''}
         <div class="utilities">
             <button class="utility" data-detail="tools" aria-label="Toolbar" title="Toolbar">${icon('tools')}</button>
             <button class="utility chat" data-detail="chat" aria-label="Chat" title="Chat">${icon('chat')}</button>
@@ -194,7 +194,7 @@ function mobile(hand, verticalScroll = false, timerHud = false, v7 = false) {
         ${hand || timerHud ? '' : clock}
         ${hand ? stats() : ''}
         <div class="dock">
-            ${verticalScroll ? (v7 ? '' : stats()) + verticalScrollBar() : `
+            ${verticalScroll ? ((v7 || v8) ? '' : stats()) + verticalScrollBar() : `
                 ${hand ? coachBar() : stats()}
                 <button class="melee" data-detail="melee" aria-label="Melee attack"><img src="assets/melee.png" alt=""></button>
                 ${spellBar(hand)}
@@ -207,11 +207,11 @@ function mobile(hand, verticalScroll = false, timerHud = false, v7 = false) {
 }
 
 function fightScreen(id) {
-    const timerHud = id === 'vertical-scroll-timer' || id === 'vertical-scroll-timer-v7';
+    const timerHud = id === 'vertical-scroll-timer' || id === 'vertical-scroll-timer-v7' || id === 'vertical-scroll-timer-v8';
     const verticalScroll = id === 'vertical-scroll' || timerHud;
     return `<div class="game ${id}${timerHud ? " vertical-scroll" : ""}">
         <div class="board"></div>
-        ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud, id === 'vertical-scroll-timer-v7')}
+        ${id === 'original' ? original() : mobile(id === 'cards', verticalScroll, timerHud, id === 'vertical-scroll-timer-v7', id === 'vertical-scroll-timer-v8')}
     </div>`;
 }
 
