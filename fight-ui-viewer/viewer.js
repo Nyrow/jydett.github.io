@@ -26,7 +26,6 @@ window.movingFacing = 'sw';
 
 function movingCharacter(x, y, ghost = false) {
     return `<g class="iso-character${ghost ? ' iso-character-ghost' : ''}" transform="translate(${x + movingCharacterOffsetX} ${y - 22 + movingCharacterOffsetY})">
-        <ellipse cx="0" cy="22" rx="10" ry="4" class="iso-shadow"/>
         <image class="iso-character-sprite" href="assets/Panda_combat.png" x="-30" y="-52" width="60" height="74" preserveAspectRatio="xMidYMax meet"/>
     </g>`;
 }
