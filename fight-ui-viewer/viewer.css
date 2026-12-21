@@ -222,8 +222,20 @@ nav {
 .expanded .phone::before, .expanded .phone::after { display: none; }
 .expanded #viewer { padding: 0; }
 .expanded main { min-height: 100dvh; background: #050607; }
-.expanded .phone { width: min(100vw, 100dvh * var(--ratio)); max-width: none; padding: 0; box-shadow: none; }
-.expanded .display { border-radius: 0; }
+.expanded .phone {
+    width: min(100vw, calc(100dvh * var(--ratio)));
+    height: min(100dvh, calc(100vw / var(--ratio)));
+    max-width: none;
+    padding: 0;
+    aspect-ratio: var(--ratio);
+    box-shadow: none;
+}
+.expanded .phone .display {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+}
 .expanded #exit { display: flex; align-items: center; top: 60%; opacity: .65; }
 .expanded #exit:is(:hover, :focus-visible) { opacity: 1; }
 .expanded:has(#display .vertical) #exit { left: 10px; right: auto; top: 44%; }
