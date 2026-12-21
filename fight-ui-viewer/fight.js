@@ -167,10 +167,7 @@ function facingControl() {
             <div class="facing-tile">
                 <button class="facing-target" data-face aria-expanded="false"
                         aria-label="Change facing, ${directions[facing]}">
-                    <svg viewBox="-45 -30 90 60" aria-hidden="true">
-                        <ellipse rx="27" ry="14"/>
-                        <path d="M21 -18 42 -23 28 -6 28 -14Z"/>
-                    </svg>
+
                 </button>
                 <div class="directions" role="group" aria-label="Face a direction" hidden>
                     ${Object.entries(directions).map(([dir, name]) => `
