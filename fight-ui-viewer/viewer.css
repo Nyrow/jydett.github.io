@@ -223,8 +223,9 @@ nav {
 .expanded #viewer { padding: 0; }
 .expanded main { min-height: 100dvh; background: #050607; }
 .expanded .phone {
-    width: min(100vw, calc(100dvh * var(--ratio)));
-    height: min(100dvh, calc(100vw / var(--ratio)));
+    /* Use a numeric ratio: CSS cannot reliably multiply by the 'w / h' aspect-ratio token. */
+    width: min(100vw, calc(100dvh * var(--ratio-value)));
+    height: min(100dvh, calc(100vw / var(--ratio-value)));
     max-width: none;
     padding: 0;
     aspect-ratio: var(--ratio);
