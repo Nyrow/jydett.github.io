@@ -1123,3 +1123,22 @@
 .moving-mode .moving-world > .facing-map .directions:not([hidden]) {
     display: block !important;
 }
+
+/* Moving Facing is re-parented outside .facing, so explicitly orient each icon. */
+.moving-mode .moving-world > .facing-map .directions button svg {
+    transform: none !important;
+}
+.moving-mode .moving-world > .facing-map .directions [data-dir="nw"] svg { transform: scaleX(-1) !important; }
+.moving-mode .moving-world > .facing-map .directions [data-dir="ne"] svg { transform: none !important; }
+.moving-mode .moving-world > .facing-map .directions [data-dir="se"] svg { transform: scaleY(-1) !important; }
+.moving-mode .moving-world > .facing-map .directions [data-dir="sw"] svg { transform: rotate(180deg) !important; }
+/* The original central Facing target is not used on the Moving board. */
+.moving-mode .moving-world > .facing-map .facing-target,
+.moving-mode .moving-world > .facing-map .etera-target {
+    display: none !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+.moving-mode .moving-world > .facing-map .directions[hidden] { display: none !important; }
+.moving-mode .moving-world > .facing-map .directions:not([hidden]) { display: block !important; }
