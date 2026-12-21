@@ -867,14 +867,14 @@
     transform: translate(-50%, -50%);
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 3px;
     max-width: 38%;
-    padding: 1px 9px;
+    padding: 1px 6px;
     border-radius: 3px;
     color: #fff;
     background: rgba(12, 13, 14, .76);
     box-shadow: 0 2px 5px #0007;
-    font: 700 clamp(8px, 1.6cqw, 15px)/1.2 "Copperplate Gothic Condensed", Georgia, serif;
+    font: 700 clamp(7px, 1.1cqw, 10px)/1.2 "Copperplate Gothic Condensed", Georgia, serif;
     white-space: nowrap;
 }
 .fighter-info b { font-variant: small-caps; font-family: "Copperplate Gothic Condensed", Georgia, serif; }
@@ -1141,4 +1141,18 @@
     transform: translate(-50%, -100%);
     border-left: 2px solid #d5bd68;
     z-index: 13;
+}
+
+
+/* Floating blue turn marker, pointing down at the Panda. */
+.panda-marker-arrow {
+    animation: panda-marker-float 1.5s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+    filter: drop-shadow(0 0 3px #00aaffaa);
+    pointer-events: none;
+}
+@keyframes panda-marker-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
 }
