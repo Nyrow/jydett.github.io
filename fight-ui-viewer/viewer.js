@@ -497,30 +497,60 @@ display.addEventListener('click', event => {
         choose(active);
         return;
     }
-    const distance = (() => {
-        const queue = [{ row: movingState.row, col: movingState.col, distance: 0 }];
-        const seen = new Set([movingState.row + ',' + movingState.col]);
-        while (queue.length) {
-            const node = queue.shift();
-            if (node.row === row && node.col === col) return node.distance;
-            for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
-                const nr = node.row + dr, nc = node.col + dc, key = nr + ',' + nc;
-                if (nr < 0 || nr >= 17 || nc < 0 || nc >= 17 || seen.has(key) || movingObstacles.has(key)) continue;
-                seen.add(key); queue.push({ row:nr, col:nc, distance:node.distance+1 });
-            }
+    const queue = [{ row: movingState.row, col: movingState.col, path: [] }];
+    const seen = new Set([movingState.row + ',' + movingState.col]);
+    let route = null;
+    while (queue.length) {
+        const node = queue.shift();
+        if (node.row === row && node.col === col) { route = node.path; break; }
+        for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
+            const nr = node.row + dr, nc = node.col + dc, key = nr + ',' + nc;
+            if (nr < 0 || nr >= 17 || nc < 0 || nc >= 17 || seen.has(key) || movingObstacles.has(key)) continue;
+            seen.add(key); queue.push({ row:nr, col:nc, path:node.path.concat([{row:nr,col:nc}]) });
         }
-        return Infinity;
-    })();
+    }
+    if (!route) return;
     if (movingState.preview && movingState.preview.row === row && movingState.preview.col === col) {
-        movingState.row = row;
-        movingState.col = col;
-        movingState.pm = Math.max(0, movingState.pm - distance);
+        const distance = route.length;
+        const character = display.querySelector('.moving-board .iso-character');
+        const world = display.querySelector('.moving-world');
+        const start = { row: movingState.row, col: movingState.col };
+        const steps = [start, ...route];
+        if (!character || !world || distance === 0) return;
         movingState.preview = null;
+        display.querySelectorAll('.iso-tile-hit').forEach(cell => { cell.style.pointerEvents = 'none'; });
+        const halfW = 17.5, halfH = halfW * Math.tan(Math.PI / 6);
+        const originX = 300, originY = 20;
+        const positions = steps.map(cell => ({
+            x: originX + (cell.col - cell.row) * halfW + movingCharacterOffsetX,
+            y: originY + (cell.col + cell.row) * halfH + halfH - 22 + movingCharacterOffsetY
+        }));
+        const duration = Math.max(180, Math.min(720, distance * 145));
+        const started = performance.now();
+        const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2;
+        const animate = now => {
+            const progress = Math.min(1, (now - started) / duration);
+            const scaled = ease(progress) * distance;
+            const segment = Math.min(distance - 1, Math.floor(scaled));
+            const local = progress === 1 ? 1 : scaled - segment;
+            const a = positions[segment], b = positions[segment + 1];
+            character.setAttribute('transform', `translate(${a.x + (b.x-a.x)*local} ${a.y + (b.y-a.y)*local})`);
+            applyMovingCharacterOptions(display);
+            if (progress < 1) requestAnimationFrame(animate);
+            else {
+                movingState.row = row;
+                movingState.col = col;
+                movingState.pm = Math.max(0, movingState.pm - distance);
+                choose(active);
+                initMovingGestures();
+            }
+        };
+        requestAnimationFrame(animate);
     } else {
         movingState.preview = { row, col };
+        choose(active);
+        initMovingGestures();
     }
-    choose(active);
-    initMovingGestures();
 });
 window.addEventListener('hashchange', showScreen);
 window.addEventListener('resize', () => fitV7DeityCards(display));
