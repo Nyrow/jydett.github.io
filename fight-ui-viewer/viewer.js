@@ -250,31 +250,24 @@ function showScreen() {
 }
 
 function expand(on) {
+    // Use the responsive full-viewport layout instead of the browser Fullscreen API.
+    // The native API was causing the preview canvas to disappear on some devices.
     document.body.classList.toggle('expanded', on);
-    // Recalculate the logical game scale after the phone frame changes to/from fullscreen.
-    // Wait one frame so the expanded CSS dimensions have been applied.
-    requestAnimationFrame(() => {
-        scaleDisplay(display);
-        fitV7DeityCards(display);
-        if (location.hash === '#moving') initMovingGestures();
-    });
-    if (!on && document.fullscreenElement) document.exitFullscreen();
-    if (on && document.fullscreenEnabled) {
-        // The CSS view also works in local previews where fullscreen is unavailable.
-        document.documentElement.requestFullscreen().catch(() => {});
-    }
-}
-
-document.addEventListener('fullscreenchange', () => {
-    // Fullscreen changes the viewport asynchronously; resize the logical game only
-    // after the browser has applied the new fullscreen layout.
     requestAnimationFrame(() => requestAnimationFrame(() => {
-        if (!document.fullscreenElement) document.body.classList.remove('expanded');
-        scaleDisplay(display);
+        setSize();
         fitV7DeityCards(display);
         if (location.hash === '#moving') initMovingGestures();
     }));
+}
+
+document.addEventListener('fullscreenchange', () => {
+    // If the user exits browser fullscreen with Escape, restore the normal preview.
+    if (!document.fullscreenElement && document.body.classList.contains('expanded')) {
+        document.body.classList.remove('expanded');
+        requestAnimationFrame(() => setSize());
+    }
 });
+
 picker.onchange = setSize;
 compare.onclick = () => showComparison(!viewer.classList.contains('comparing'));
 document.querySelector('#prev').onclick = () => choose(active - 1);
