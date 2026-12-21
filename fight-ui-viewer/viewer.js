@@ -15,7 +15,8 @@ const teamLayouts = [
     { id: 'focus', name: 'Split view', caption: 'Select a fighter on the left to inspect their stats and loadout on the right.' },
 ];
 
-const movingState = { row: 7, col: 7, pm: 3, preview: null };
+const movingState = { row: 8, col: 8, pm: 3, preview: null };
+const movingObstacles = new Set(['3,4','3,5','4,4','5,12','6,12','11,3','12,3','12,4','10,10','10,11','11,10','14,13']);
 // Camera state survives the Moving screen redraws caused by previewing or confirming a move.
 const movingCamera = { scale: 1, x: 0, y: 0 };
 
@@ -30,7 +31,7 @@ function movingCharacter(x, y, ghost = false) {
 }
 
 function movingScreen() {
-    const halfW = 20;
+    const halfW = 17.5;
     const halfH = halfW * Math.tan(Math.PI / 6);
     const originX = 300;
     const originY = 20;
@@ -39,45 +40,58 @@ function movingScreen() {
     const tiles = [];
     const previewPath = [];
 
-    for (let i = 0; i <= 15; i++) {
-        lines.push(`<path d="M ${originX + i * halfW} ${originY + i * halfH} L ${originX + (i - 15) * halfW} ${originY + (i + 15) * halfH}"/>`);
-        lines.push(`<path d="M ${originX - i * halfW} ${originY + i * halfH} L ${originX + (15 - i) * halfW} ${originY + (15 + i) * halfH}"/>`);
+    for (let i = 0; i <= 17; i++) {
+        lines.push(`<path d="M ${originX + i * halfW} ${originY + i * halfH} L ${originX + (i - 17) * halfW} ${originY + (i + 15) * halfH}"/>`);
+        lines.push(`<path d="M ${originX - i * halfW} ${originY + i * halfH} L ${originX + (17 - i) * halfW} ${originY + (15 + i) * halfH}"/>`);
     }
 
-    const distance = (r, c) => Math.abs(r - currentRow) + Math.abs(c - currentCol);
-    for (let row = 0; row < 15; row++) {
-        for (let col = 0; col < 15; col++) {
+
+    // Breadth-first search computes legal movement paths around impassable holes.
+    const findPath = (targetRow, targetCol) => {
+        const queue = [{ row: currentRow, col: currentCol, path: [] }];
+        const visited = new Set([currentRow + ',' + currentCol]);
+        const directions = [[-1,0],[1,0],[0,-1],[0,1]];
+        while (queue.length) {
+            const node = queue.shift();
+            if (node.row === targetRow && node.col === targetCol) return node.path;
+            for (const [dr, dc] of directions) {
+                const row = node.row + dr, col = node.col + dc, key = row + ',' + col;
+                if (row < 0 || row >= 17 || col < 0 || col >= 17 || visited.has(key) || movingObstacles.has(key)) continue;
+                visited.add(key);
+                queue.push({ row, col, path: node.path.concat([{ row, col }]) });
+            }
+        }
+        return null;
+    };
+    for (let row = 0; row < 17; row++) {
+        for (let col = 0; col < 17; col++) {
             const x = originX + (col - row) * halfW;
             const y = originY + (col + row) * halfH;
-            const reachable = distance(row, col) <= pm;
+            const key = row + ',' + col;
+            const hole = movingObstacles.has(key);
+            const path = hole ? null : findPath(row, col);
+            const reachable = !!path && path.length <= pm;
             const selected = preview && preview.row === row && preview.col === col;
-            const centerX = x;
-            const centerY = y + halfH;
-            tiles.push(`<path class="iso-tile-hit${reachable ? ' is-reachable' : ''}${selected ? ' is-selected' : ''}" data-row="${row}" data-col="${col}" d="M ${x} ${y} l ${halfW} ${halfH} l -${halfW} ${halfH} l -${halfW} -${halfH} Z"/>`);
+            tiles.push(`<path class="iso-tile-hit${reachable ? ' is-reachable' : ''}${hole ? ' is-hole' : ''}${selected ? ' is-selected' : ''}" data-row="${row}" data-col="${col}" d="M ${x} ${y} l ${halfW} ${halfH} l -${halfW} ${halfH} l -${halfW} -${halfH} Z"/>`);
+            if (hole) tiles.push(`<path class="iso-hole" d="M ${x+4} ${y+halfH} l ${halfW-4} ${halfH-4} l -${halfW-4} ${halfH-4} l -${halfW-4} -${halfH-4} Z"/>`);
         }
     }
-
     if (preview) {
-        // Build a deterministic shortest orthogonal route: row steps, then column steps.
-        let r = currentRow, c = currentCol;
-        const route = [{ row: r, col: c }];
-        while (r !== preview.row) { r += Math.sign(preview.row - r); route.push({ row: r, col: c }); }
-        while (c !== preview.col) { c += Math.sign(preview.col - c); route.push({ row: r, col: c }); }
-        route.slice(1).forEach((cell, index) => {
+        const route = findPath(preview.row, preview.col) || [];
+        route.forEach(cell => {
             const x = originX + (cell.col - cell.row) * halfW;
             const y = originY + (cell.col + cell.row) * halfH;
             previewPath.push(`<path class="iso-route-tile" d="M ${x} ${y} l ${halfW} ${halfH} l -${halfW} ${halfH} l -${halfW} -${halfH} Z"/>`);
         });
     }
-
     const charX = originX + (currentCol - currentRow) * halfW;
     const charY = originY + (currentCol + currentRow) * halfH + halfH;
     const ghostX = preview ? originX + (preview.col - preview.row) * halfW : 0;
     const ghostY = preview ? originY + (preview.col + preview.row) * halfH + halfH : 0;
 
-    return `<div class="moving-board" aria-label="Isometric grid, 15 by 15. Click a reachable tile once to preview, twice to move.">
+    return `<div class="moving-board" aria-label="Isometric grid, 17 by 17 with impassable holes. Click a reachable tile once to preview, twice to move.">
         <div class="moving-world">
-        <svg class="iso-grid" viewBox="0 0 600 386" preserveAspectRatio="xMidYMid meet" role="img" aria-label="15 by 15 isometric grid with orthogonal movement">
+        <svg class="iso-grid" viewBox="0 0 600 386" preserveAspectRatio="xMidYMid meet" role="img" aria-label="17 by 17 isometric grid with orthogonal movement">
             <path class="iso-diamond" d="M 300 20 L 600 193 L 300 366 L 0 193 Z"/>
             <g class="iso-tiles">${tiles.join('')}</g>
             <g class="iso-route">${previewPath.join('')}</g>
@@ -282,8 +296,22 @@ function initMovingGestures() {
     if (!board || !world || world.dataset.gesturesReady) return;
     world.dataset.gesturesReady = 'true';
     const state = { pointers: new Map(), scale: movingCamera.scale, x: movingCamera.x, y: movingCamera.y, gesture: null, moved: false, suppressClick: false };
-    const clamp = value => Math.min(3.5, Math.max(0.65, value));
+    const clamp = value => Math.min(3, Math.max(0.9, value));
+    const clampPan = () => {
+        const width = board.clientWidth, height = board.clientHeight;
+        const fit = Math.min(width / 600, height / 386);
+        const offsetX = (width - 600 * fit) / 2, offsetY = (height - 386 * fit) / 2;
+        const margin = 24;
+        const left = offsetX + 2.5 * fit, right = offsetX + 597.5 * fit;
+        const top = offsetY + 20 * fit, bottom = offsetY + 363.4 * fit;
+        const scaledWidth = (right - left) * state.scale, scaledHeight = (bottom - top) * state.scale;
+        state.x = scaledWidth <= width - margin * 2 ? width / 2 - (left + right) * state.scale / 2
+            : Math.max(width - margin - right * state.scale, Math.min(margin - left * state.scale, state.x));
+        state.y = scaledHeight <= height - margin * 2 ? height / 2 - (top + bottom) * state.scale / 2
+            : Math.max(height - margin - bottom * state.scale, Math.min(margin - top * state.scale, state.y));
+    };
     const apply = () => {
+        clampPan();
         movingCamera.scale = state.scale;
         movingCamera.x = state.x;
         movingCamera.y = state.y;
@@ -390,7 +418,20 @@ display.addEventListener('click', event => {
         choose(active);
         return;
     }
-    const distance = Math.abs(row - movingState.row) + Math.abs(col - movingState.col);
+    const distance = (() => {
+        const queue = [{ row: movingState.row, col: movingState.col, distance: 0 }];
+        const seen = new Set([movingState.row + ',' + movingState.col]);
+        while (queue.length) {
+            const node = queue.shift();
+            if (node.row === row && node.col === col) return node.distance;
+            for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
+                const nr = node.row + dr, nc = node.col + dc, key = nr + ',' + nc;
+                if (nr < 0 || nr >= 17 || nc < 0 || nc >= 17 || seen.has(key) || movingObstacles.has(key)) continue;
+                seen.add(key); queue.push({ row:nr, col:nc, distance:node.distance+1 });
+            }
+        }
+        return Infinity;
+    })();
     if (movingState.preview && movingState.preview.row === row && movingState.preview.col === col) {
         movingState.row = row;
         movingState.col = col;
