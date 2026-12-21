@@ -417,7 +417,7 @@ nav {
 .moving-world:active { cursor: grabbing; }
 .moving-board .iso-grid { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .moving-board { touch-action: none; }
-.iso-diamond { fill: #000000; stroke: #D9D6D0; stroke-width: 1; }
+.iso-diamond { fill: #000000; stroke: none; }
 .iso-tile-hit { fill: transparent; stroke: none; pointer-events: all; cursor: default; }
 .iso-tile-hit.checker-a { fill: #928660; }
 .iso-tile-hit.checker-b { fill: #817655; }
@@ -426,7 +426,7 @@ nav {
 .iso-tile-hit.is-selected { fill: #599126; fill-opacity: 1; stroke: none; }
 .iso-route-tile { fill: #599126; fill-opacity: 1; stroke: none; pointer-events: none; }
 .iso-lines { pointer-events: none; }
-.iso-lines path { fill: none; stroke: #D9D6D0; stroke-width: 1; stroke-opacity: 1; vector-effect: non-scaling-stroke; }
+.iso-lines path { fill: none; stroke: #D9D6D0; stroke-width: 1px; stroke-opacity: 1; vector-effect: non-scaling-stroke; shape-rendering: geometricPrecision; }
 .iso-character { filter: drop-shadow(0 2px 2px #000b); pointer-events: none; }
 .iso-character-ghost { opacity: .38; filter: drop-shadow(0 0 5px #b8edff); }
 .movement-points {
