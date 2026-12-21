@@ -238,6 +238,7 @@ function fightScreen(id) {
                 <div class="fighter-info red-info" style="--x:91%;--y:47%"><b>Chronos</b><span>70/70 PDV</span></div>
                 <div class="fighter-info red-info" style="--x:30%;--y:18%"><b>Karnage</b><span>60/60 PDV</span></div>
                 <div class="fighter-info red-info" style="--x:59%;--y:42%"><b>Feuillombre</b><span>65/65 PDV</span></div>
+                <div class="fighter-info panda-info"><b>Kung-fu</b><span>75/75 PDV</span></div>
             </div>`}    </div>`;
 }
 
