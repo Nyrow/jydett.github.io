@@ -41,8 +41,8 @@ function movingScreen() {
     const previewPath = [];
 
     for (let i = 0; i <= 17; i++) {
-        lines.push(`<path d="M ${originX + i * halfW} ${originY + i * halfH} L ${originX + (i - 17) * halfW} ${originY + (i + 15) * halfH}"/>`);
-        lines.push(`<path d="M ${originX - i * halfW} ${originY + i * halfH} L ${originX + (17 - i) * halfW} ${originY + (15 + i) * halfH}"/>`);
+        lines.push(`<path d="M ${originX + i * halfW} ${originY + i * halfH} L ${originX + (i - 17) * halfW} ${originY + (i + 17) * halfH}"/>`);
+        lines.push(`<path d="M ${originX - i * halfW} ${originY + i * halfH} L ${originX + (17 - i) * halfW} ${originY + (17 + i) * halfH}"/>`);
     }
 
 
@@ -73,7 +73,7 @@ function movingScreen() {
             const reachable = !!path && path.length <= pm;
             const selected = preview && preview.row === row && preview.col === col;
             tiles.push(`<path class="iso-tile-hit${reachable ? ' is-reachable' : ''}${hole ? ' is-hole' : ''}${selected ? ' is-selected' : ''}" data-row="${row}" data-col="${col}" d="M ${x} ${y} l ${halfW} ${halfH} l -${halfW} ${halfH} l -${halfW} -${halfH} Z"/>`);
-            if (hole) tiles.push(`<path class="iso-hole" d="M ${x+4} ${y+halfH} l ${halfW-4} ${halfH-4} l -${halfW-4} ${halfH-4} l -${halfW-4} -${halfH-4} Z"/>`);
+            if (hole) tiles.push(`<path class="iso-hole" d="M ${x} ${y+4} l ${halfW-5} ${halfH-4} l -${halfW-5} ${halfH-4} l -${halfW-5} -${halfH-4} Z"/>`);
         }
     }
     if (preview) {
@@ -92,7 +92,7 @@ function movingScreen() {
     return `<div class="moving-board" aria-label="Isometric grid, 17 by 17 with impassable holes. Click a reachable tile once to preview, twice to move.">
         <div class="moving-world">
         <svg class="iso-grid" viewBox="0 0 600 386" preserveAspectRatio="xMidYMid meet" role="img" aria-label="17 by 17 isometric grid with orthogonal movement">
-            <path class="iso-diamond" d="M 300 20 L 600 193 L 300 366 L 0 193 Z"/>
+            <path class="iso-diamond" d="M 300 20 L 597.5 191.75 L 300 363.5 L 2.5 191.75 Z"/>
             <g class="iso-tiles">${tiles.join('')}</g>
             <g class="iso-route">${previewPath.join('')}</g>
             <g class="iso-lines">${lines.join('')}</g>
