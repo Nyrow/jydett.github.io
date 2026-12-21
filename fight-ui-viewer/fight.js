@@ -397,6 +397,7 @@ function showFacing(control, open, direction = facing) {
 
 function setFacing(direction) {
     facing = direction;
+    window.dispatchEvent(new CustomEvent('facingchange', { detail: { direction } }));
     // Keep the mobile layouts and their comparison previews on the same turn.
     document.querySelectorAll('.facing').forEach(control => showFacing(control, false));
 }
