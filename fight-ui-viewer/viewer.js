@@ -250,17 +250,9 @@ function showScreen() {
 }
 
 function expand(on) {
+    // CSS-only expansion: avoid Android's native fullscreen viewport transition.
     document.body.classList.toggle('expanded', on);
-    if (!on && document.fullscreenElement) document.exitFullscreen();
-    if (on && document.fullscreenEnabled) {
-        // The CSS view also works in local previews where fullscreen is unavailable.
-        document.documentElement.requestFullscreen().catch(() => {});
-    }
 }
-
-document.addEventListener('fullscreenchange', () => {
-    if (!document.fullscreenElement) expand(false);
-});
 
 picker.onchange = setSize;
 compare.onclick = () => showComparison(!viewer.classList.contains('comparing'));
