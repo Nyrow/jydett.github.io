@@ -84,7 +84,13 @@ function movingScreen() {
             const selected = preview && preview.row === row && preview.col === col;
             const checker = (row + col) % 2 === 0 ? ' checker-a' : ' checker-b';
             tiles.push(`<path class="iso-tile-hit${checker}${reachable ? ' is-reachable' : ''}${hole ? ' is-hole' : ''}${selected ? ' is-selected' : ''}" data-row="${row}" data-col="${col}" d="M ${x} ${y} l ${halfW} ${halfH} l -${halfW} ${halfH} l -${halfW} -${halfH} Z"/>`);
-            if (hole) tiles.push(`<path class="iso-hole" d="M ${x} ${y+4} l ${halfW-5} ${halfH-4} l -${halfW-5} ${halfH-4} l -${halfW-5} -${halfH-4} Z"/>`);
+            if (hole) {
+                // Keep the inset obstacle parallel to the board's 30°/150° tile edges.
+                const inset = 0.72;
+                const innerW = halfW * inset;
+                const innerH = halfH * inset;
+                tiles.push(`<path class="iso-hole" d="M ${x} ${y + halfH * (1 - inset)} l ${innerW} ${innerH} l -${innerW} ${innerH} l -${innerW} -${innerH} Z"/>`);
+            }
         }
     }
     if (preview) {
