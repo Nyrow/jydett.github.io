@@ -30,6 +30,16 @@ function movingCharacter(x, y, ghost = false) {
     </g>`;
 }
 
+function movingV2Screen() {
+    // Reuse the exact V7 fight HUD, replacing only its arena background with the Moving board.
+    const hud = fightScreen('vertical-scroll-timer-v7');
+    const board = movingScreen()
+        .replace(/<span class="movement-points">[\s\S]*?<\/span>/, '')
+        .replace(/<button class="moving-pass[\s\S]*?<\/button>/, '');
+    return hud.replace('<div class="board"></div>', '<div class="board moving-v2-background"></div>' + board)
+        .replace('class="game vertical-scroll-timer-v7 vertical-scroll"', 'class="game vertical-scroll-timer-v7 vertical-scroll moving-v2-game"');
+}
+
 function movingScreen() {
     const halfW = 17.5;
     const halfH = halfW * Math.tan(Math.PI / 6);
@@ -403,7 +413,7 @@ function initMovingGestures() {
 
 display.addEventListener('click', event => {
     if (location.hash !== '#moving') return;
-    if (event.target.closest('.moving-pass')) {
+    if (event.target.closest('.moving-pass, .moving-v2-game .end-icon-only')) {
         movingState.pm = 3;
         movingState.preview = null;
         choose(active);
