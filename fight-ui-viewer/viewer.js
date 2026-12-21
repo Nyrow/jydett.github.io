@@ -266,7 +266,14 @@ function expand(on) {
 }
 
 document.addEventListener('fullscreenchange', () => {
-    if (!document.fullscreenElement) expand(false);
+    // Fullscreen changes the viewport asynchronously; resize the logical game only
+    // after the browser has applied the new fullscreen layout.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (!document.fullscreenElement) document.body.classList.remove('expanded');
+        scaleDisplay(display);
+        fitV7DeityCards(display);
+        if (location.hash === '#moving') initMovingGestures();
+    }));
 });
 picker.onchange = setSize;
 compare.onclick = () => showComparison(!viewer.classList.contains('comparing'));
