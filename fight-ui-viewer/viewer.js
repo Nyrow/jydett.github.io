@@ -21,12 +21,26 @@ const movingObstacles = new Set(['3,4','3,5','4,4','5,12','6,12','11,3','12,3','
 const movingCamera = { scale: 1, x: 0, y: 0 };
 
 function movingCharacter(x, y, ghost = false) {
-    return `<g class="iso-character${ghost ? ' iso-character-ghost' : ''}" transform="translate(${x} ${y - 19})">
-        <ellipse cx="0" cy="18" rx="13" ry="5" class="iso-shadow"/>
-        <path d="M-8 0 L-9 13 Q0 19 9 13 L8 0Z" class="iso-body"/>
-        <circle cx="0" cy="-7" r="7" class="iso-head"/>
-        <path d="M-8 -9 Q0 -20 8 -9Z" class="iso-hat"/>
-        <path d="M-4 -1h8" class="iso-detail"/>
+    return `<g class="iso-character${ghost ? ' iso-character-ghost' : ''}" transform="translate(${x} ${y - 22})">
+        <ellipse class="iso-selection-glow" cx="0" cy="22" rx="25" ry="12"/>
+        <ellipse class="iso-selection-ring" cx="0" cy="22" rx="25" ry="12"/>
+        <ellipse cx="0" cy="22" rx="10" ry="4" class="iso-shadow"/>
+        <path class="iso-panda-leg" d="M-7 5 Q-12 12 -12 19 Q-11 23 -4 23 L0 19 L-1 9Z"/>
+        <path class="iso-panda-leg" d="M4 8 Q7 13 10 20 Q13 24 19 21 Q21 18 16 14 L10 3Z"/>
+        <path class="iso-panda-body" d="M-8 -2 Q-12 4 -8 12 L-5 18 Q0 21 7 17 L10 7 Q9 0 5 -3Z"/>
+        <path class="iso-panda-arm" d="M-7 0 Q-16 0 -18 8 L-15 13 Q-11 12 -9 7Z"/>
+        <path class="iso-panda-arm" d="M7 0 Q14 1 16 8 L13 13 Q9 12 7 7Z"/>
+        <path class="iso-panda-belt" d="M-7 8 Q0 11 8 7 L8 12 Q0 16 -6 12Z"/>
+        <circle class="iso-panda-ear" cx="-7" cy="-17" r="5"/>
+        <circle class="iso-panda-ear" cx="7" cy="-17" r="5"/>
+        <ellipse class="iso-panda-face" cx="0" cy="-12" rx="10" ry="11"/>
+        <ellipse class="iso-panda-patch" cx="-4.5" cy="-13" rx="3.2" ry="4.3" transform="rotate(22 -4.5 -13)"/>
+        <ellipse class="iso-panda-patch" cx="4.5" cy="-13" rx="3.2" ry="4.3" transform="rotate(-22 4.5 -13)"/>
+        <circle class="iso-panda-eye" cx="-4.5" cy="-13" r="1.25"/>
+        <circle class="iso-panda-eye" cx="4.5" cy="-13" r="1.25"/>
+        <path class="iso-panda-muzzle" d="M-3 -8 Q0 -5 3 -8 Q0 -4 -3 -8Z"/>
+        <path class="iso-active-arrow" d="M-5 -43 H5 V-35 H12 L0 -22 L-12 -35 H-5Z"/>
+        <path class="iso-active-arrow-core" d="M-2 -40 H2 V-34 H6 L0 -27 L-6 -34 H-2Z"/>
     </g>`;
 }
 
@@ -85,11 +99,8 @@ function movingScreen() {
             const checker = (row + col) % 2 === 0 ? ' checker-a' : ' checker-b';
             tiles.push(`<path class="iso-tile-hit${checker}${reachable ? ' is-reachable' : ''}${hole ? ' is-hole' : ''}${selected ? ' is-selected' : ''}" data-row="${row}" data-col="${col}" d="M ${x} ${y} l ${halfW} ${halfH} l -${halfW} ${halfH} l -${halfW} -${halfH} Z"/>`);
             if (hole) {
-                // Keep the inset obstacle parallel to the board's 30°/150° tile edges.
-                const inset = 0.72;
-                const innerW = halfW * inset;
-                const innerH = halfH * inset;
-                tiles.push(`<path class="iso-hole" d="M ${x} ${y + halfH * (1 - inset)} l ${innerW} ${innerH} l -${innerW} ${innerH} l -${innerW} -${innerH} Z"/>`);
+                // Empty cells occupy the full standard tile footprint.
+                tiles.push(`<path class="iso-hole" d="M ${x} ${y} l ${halfW} ${halfH} l -${halfW} ${halfH} l -${halfW} -${halfH} Z"/>`);
             }
         }
     }
