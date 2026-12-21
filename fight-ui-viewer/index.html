@@ -27,7 +27,7 @@
                 <path d="M16 25l9-9 3 3-3 3 4 4 2 1-4 4-1-2-4-4-3 3z"/>
             </svg>
             <h1>Arena UI</h1>
-            <span class="version" aria-label="Viewer version">v1.10.58</span>
+            <span class="version" aria-label="Viewer version">v1.10.59</span>
             <div class="screens" role="group" aria-label="Preview screen">
                 <a href="#fights">Fights</a>
                 <a href="#teams">Teams</a>
@@ -109,8 +109,12 @@
             </section>
             <section id="moving-character-options" class="general-option-group">
                 <h3>Personnage · Moving</h3>
-                <label class="grey-slider" for="moving-character-size"><span>Taille du Panda</span><strong id="moving-character-size-value">100%</strong></label>
-                <input id="moving-character-size" type="range" min="50" max="180" step="5" value="100" aria-label="Taille du personnage">
+                <label class="grey-slider" for="moving-character-size"><span>Taille du Panda</span><strong id="moving-character-size-value">40%</strong></label>
+                <input id="moving-character-size" type="range" min="30" max="45" step="1" value="40" aria-label="Taille du personnage">
+                <label class="grey-slider" for="moving-character-offset-y"><span>Offset vertical</span><strong id="moving-character-offset-y-value">0 px</strong></label>
+                <input id="moving-character-offset-y" type="range" min="-60" max="60" step="1" value="0" aria-label="Décalage vertical du personnage">
+                <label class="grey-slider" for="moving-character-offset-x"><span>Offset horizontal</span><strong id="moving-character-offset-x-value">0 px</strong></label>
+                <input id="moving-character-offset-x" type="range" min="-60" max="60" step="1" value="0" aria-label="Décalage horizontal du personnage">
             </section>
         </aside>
         <section id="viewer" aria-label="Layout preview">
