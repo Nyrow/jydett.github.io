@@ -251,14 +251,9 @@ function showScreen() {
 
 function expand(on) {
     document.body.classList.toggle('expanded', on);
-    // Keep the original v1.10.45 fullscreen flow; resize after the viewport changes.
-    requestAnimationFrame(() => {
-        scaleDisplay(display);
-        fitV7DeityCards(display);
-        if (location.hash === '#moving') initMovingGestures();
-    });
     if (!on && document.fullscreenElement) document.exitFullscreen();
     if (on && document.fullscreenEnabled) {
+        // The CSS view also works in local previews where fullscreen is unavailable.
         document.documentElement.requestFullscreen().catch(() => {});
     }
 }
