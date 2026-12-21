@@ -6,6 +6,7 @@ const fightLayouts = [
     { id: 'vertical-scroll', name: 'Vertical scroll', caption: 'Six spells, melee and two coach cards in a scrollable right-side rail.' },
     { id: 'vertical-scroll-timer', name: 'Vertical scroll + timer', caption: 'Vertical spell rail, orange end-turn arrow and dual turn timer.' },
     { id: 'vertical-scroll-timer-v7', name: 'V7 · Vertical stats', caption: 'V6 duplicated: no forfeit button, vertical HP/AP/MP under the Panda.' },
+    { id: 'v7-tactical', name: 'v7_Tactical', caption: 'V7 HUD with isometric tactical grid, movement and facing controls.' },
 ];
 
 const teamLayouts = [
@@ -252,25 +253,22 @@ function choose(index) {
     if (viewer.classList.contains('comparing')) showComparison(false);
     strip.querySelectorAll('.label').forEach((button, i) => button.setAttribute('aria-pressed', i === active));
     display.innerHTML = renderScreen(layout.id);
-    display.setAttribute('aria-label', layout.name + (layouts === teamLayouts ? ' team builder' : location.hash === '#moving' ? ' moving screen' : ' fight screen'));
+    display.setAttribute('aria-label', layout.name + (layouts === teamLayouts ? ' team builder' : ' fight screen'));
     document.querySelector('#caption').textContent = layout.caption;
     scaleDisplay(display);
     fitV7DeityCards(display);
     refreshAPOptions();
     applyMovingCharacterOptions(display);
-    if (location.hash === '#moving') initMovingGestures();
+    if (display.querySelector('.moving-board')) initMovingGestures();
 }
 
 function showScreen() {
     const teams = location.hash === '#teams';
-    const moving = location.hash === '#moving';
-    layouts = moving ? [
-        { id: 'moving-v1', name: 'Version 1', caption: 'Grille isométrique 17 × 17 · interface épurée.' },
-        { id: 'moving-v2', name: 'Version 2 · V7 HUD', caption: 'Même terrain avec la barre de sorts, timeline, cartes Dieux et outils de la V7.' }
-    ] : teams ? teamLayouts : fightLayouts;
-    renderScreen = moving ? (id) => id === 'moving-v2' ? movingV2Screen() : movingScreen() : teams ? teamBuilder.screen : fightScreen;
+    const moving = false;
+    layouts = teams ? teamLayouts : fightLayouts;
+    renderScreen = teams ? teamBuilder.screen : (id) => id === 'v7-tactical' ? movingV2Screen() : fightScreen(id);
     document.body.classList.toggle('team-mode', teams);
-    document.body.classList.toggle('moving-mode', moving);
+    document.body.classList.toggle('moving-mode', false);
     document.title = (moving ? 'Moving' : teams ? 'Elite teams' : 'Fight UI') + ' · Mobile preview';
     for (const link of document.querySelectorAll('.screens a')) {
         link.setAttribute('aria-current', link.hash === (moving ? '#moving' : teams ? '#teams' : '#fights') ? 'page' : 'false');
@@ -289,7 +287,7 @@ function showScreen() {
         strip.append(item);
         observer.observe(item.querySelector('.display'));
     });
-    choose(moving ? 0 : teams ? 1 : layouts.length - 1);
+    choose(teams ? 1 : layouts.length - 1);
     setSize();
     if (!moving && (comparing || matchMedia('(max-width: 570px) and (orientation: portrait)').matches)) showComparison(true);
 }
@@ -308,7 +306,7 @@ function expand(on) {
         requestAnimationFrame(() => {
             scaleDisplay(display);
             fitV7DeityCards(display);
-            if (location.hash === '#moving') initMovingGestures();
+            if (display.querySelector('.moving-board')) initMovingGestures();
         });
     } else if (document.fullscreenElement && document.exitFullscreen) {
         document.exitFullscreen().catch(error => {
@@ -323,7 +321,7 @@ document.addEventListener('fullscreenchange', () => {
     requestAnimationFrame(() => {
         scaleDisplay(display);
         fitV7DeityCards(display);
-        if (location.hash === '#moving') initMovingGestures();
+        if (display.querySelector('.moving-board')) initMovingGestures();
     });
 });
 
@@ -359,7 +357,7 @@ display.addEventListener('pointerdown', event => {
 });
 display.addEventListener('click', event => {
     if (layouts === teamLayouts) teamBuilder.click(event);
-    else if (location.hash === '#moving' && (event.target.closest('.iso-tile-hit') || event.target.closest('.moving-pass') || event.target.closest('.moving-v2-game .end-icon-only'))) return;
+    else if (display.querySelector('.moving-v2-game') && (event.target.closest('.iso-tile-hit') || event.target.closest('.moving-pass') || event.target.closest('.moving-v2-game .end-icon-only'))) return;
     else inspectFight(event);
 });
 display.addEventListener('teamchange', () => {
@@ -483,7 +481,7 @@ function initMovingGestures() {
 }
 
 display.addEventListener('click', event => {
-    if (location.hash !== '#moving') return;
+    if (!display.querySelector('.moving-v2-game')) return;
     if (event.target.closest('.moving-pass, .moving-v2-game .end-icon-only')) {
         movingState.pm = 3;
         movingState.preview = null;
