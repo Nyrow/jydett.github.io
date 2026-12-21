@@ -252,9 +252,37 @@ function showScreen() {
 }
 
 function expand(on) {
-    // CSS-only expansion: avoid Android's native fullscreen viewport transition.
     document.body.classList.toggle('expanded', on);
+
+    if (on) {
+        // Request native browser fullscreen directly from the user's click.
+        // Keep the v1.10.53 CSS sizing as the layout fallback and viewport geometry.
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(error => {
+                console.warn('Native fullscreen was denied; keeping the expanded preview.', error);
+            });
+        }
+        requestAnimationFrame(() => {
+            scaleDisplay(display);
+            fitV7DeityCards(display);
+            if (location.hash === '#moving') initMovingGestures();
+        });
+    } else if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(error => {
+            console.warn('Could not exit native fullscreen.', error);
+        });
+    }
 }
+
+document.addEventListener('fullscreenchange', () => {
+    const active = !!document.fullscreenElement;
+    document.body.classList.toggle('expanded', active);
+    requestAnimationFrame(() => {
+        scaleDisplay(display);
+        fitV7DeityCards(display);
+        if (location.hash === '#moving') initMovingGestures();
+    });
+});
 
 picker.onchange = setSize;
 compare.onclick = () => showComparison(!viewer.classList.contains('comparing'));
