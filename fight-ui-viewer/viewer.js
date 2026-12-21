@@ -158,7 +158,6 @@ function movingScreen() {
             <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 39V27C7 12 18 4 33 4H43V0L63 16 43 33V26H33C24 26 19 30 19 39Z" fill="currentColor"/></svg>
             <span>Passer</span>
         </button>
-        <span class="movement-hint">${preview ? 'Clique à nouveau pour confirmer' : 'Clique une case verte pour prévisualiser'}</span>
     </div>`;
 }
 
