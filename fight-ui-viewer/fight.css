@@ -1110,3 +1110,14 @@
     max-height: calc(100% - 12px);
     min-height: 0;
 }
+
+/* Moving: keep the original four Facing controls visible around the panda. */
+.moving-mode .moving-world > .facing-map .directions {
+    display: block !important;
+}
+.moving-mode .moving-world > .facing-map .directions button svg {
+    transform: scale(var(--flip-x, 1), var(--flip-y, 1));
+}
+.moving-mode .moving-world > .facing-map .facing-target {
+    display: none !important;
+}
