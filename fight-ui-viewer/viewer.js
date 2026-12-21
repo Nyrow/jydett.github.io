@@ -50,13 +50,16 @@ function applyMovingCharacterOptions(root = document) {
             // Convert the panda's tile anchor all the way to board pixels. This includes
             // SVG letterboxing and the moving-world camera pan/zoom, avoiding drift.
             const point = svg.createSVGPoint();
-            point.x = matrix.e;
-            point.y = matrix.f + 22;
+            // The sprite offsets are purely visual. Anchor Facing to the un-offset
+            // logical tile center so changing the panda artwork never moves the arrows.
+            point.x = matrix.e - movingCharacterOffsetX;
+            point.y = matrix.f + 22 - movingCharacterOffsetY;
             const screenPoint = point.matrixTransform(svg.getScreenCTM());
             const boardRect = board.getBoundingClientRect();
             facingMap.style.left = (screenPoint.x - boardRect.left) + 'px';
             facingMap.style.top = (screenPoint.y - boardRect.top) + 'px';
-            facingMap.style.transform = 'translate(-50%, -50%) scale(' + (1 / movingCamera.scale) + ')';
+            // Facing is a sibling of the zoomed world, so do not apply inverse zoom.
+            facingMap.style.transform = 'translate(-50%, -50%)';
         }
     }
 }
