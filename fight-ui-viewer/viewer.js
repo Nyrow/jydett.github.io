@@ -179,7 +179,9 @@ const observer = new ResizeObserver(entries => {
 });
 
 function setSize() {
-    document.documentElement.style.setProperty('--ratio', picker.value.split('x').join(' / '));
+    const [width, height] = picker.value.split('x').map(Number);
+    document.documentElement.style.setProperty('--ratio', width + ' / ' + height);
+    document.documentElement.style.setProperty('--ratio-value', String(width / height));
     document.querySelectorAll('.display').forEach(scaleDisplay);
 }
 
