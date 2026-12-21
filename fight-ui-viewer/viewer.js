@@ -287,9 +287,10 @@ function showScreen() {
         strip.append(item);
         observer.observe(item.querySelector('.display'));
     });
-    choose(teams ? 1 : layouts.length - 1);
+    const defaultIndex = teams ? 1 : layouts.findIndex(layout => layout.id === 'v7-tactical');
+    choose(defaultIndex >= 0 ? defaultIndex : 0);
     setSize();
-    if (!moving && (comparing || matchMedia('(max-width: 570px) and (orientation: portrait)').matches)) showComparison(true);
+    if (comparing) showComparison(true);
 }
 
 function expand(on) {
