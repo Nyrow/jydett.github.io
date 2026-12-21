@@ -223,9 +223,8 @@ nav {
 .expanded #viewer { padding: 0; }
 .expanded main { min-height: 100dvh; background: #050607; }
 .expanded .phone {
-    /* Use a numeric ratio: CSS cannot reliably multiply by the 'w / h' aspect-ratio token. */
-    width: min(100vw, calc(100dvh * var(--ratio-value)));
-    height: min(100dvh, calc(100vw / var(--ratio-value)));
+    width: min(100vw, calc(100dvh * var(--ratio)));
+    height: min(100dvh, calc(100vw / var(--ratio)));
     max-width: none;
     padding: 0;
     aspect-ratio: var(--ratio);
@@ -482,69 +481,3 @@ nav {
 
 /* Impassable holes in the Moving arena. */
 .iso-hole { fill: #101714; stroke: #080d0b; stroke-width: 1.5; opacity: .98; pointer-events: none; }
-
-/* Moving V2: V7 combat HUD layered over the same interactive isometric arena. */
-.moving-v2-game .moving-board {
-    z-index: 0;
-    background: radial-gradient(ellipse at center, #283b34 0%, #18211f 72%);
-}
-.moving-v2-game .board.moving-v2-background {
-    background: transparent;
-    pointer-events: none;
-}
-.moving-v2-game .moving-world { z-index: 0; }
-.moving-v2-game .movement-hint {
-    z-index: 12;
-    bottom: 58px;
-    left: var(--edge);
-    max-width: 42%;
-    font-size: 11px;
-}
-.moving-v2-game .movement-points { z-index: 12; }
-.moving-v2-game .moving-pass { display: none !important; }
-.moving-v2-game .moving-board .iso-tile-hit { cursor: default; }
-.moving-v2-game .moving-board .iso-tile-hit.is-reachable { cursor: pointer; }
-.moving-v2-game .moving-board .iso-grid { pointer-events: auto; }
-.moving-v2-game .vertical-rail,
-.moving-v2-game .timeline,
-.moving-v2-game .events,
-.moving-v2-game .utilities,
-.moving-v2-game .stats,
-.moving-v2-game .clock,
-.moving-v2-game .rule-tool,
-.moving-v2-game .fighter-info-tool,
-.moving-v2-game .end-icon-only { z-index: 20; }
-
-/* Fullscreen-safe V2 arena layer: keep the isometric board explicitly sized
-   inside the logical game canvas, independently of the phone preview frame. */
-.moving-v2-game {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    background: #18211f;
-}
-.moving-v2-game > .moving-board {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    display: block !important;
-    z-index: 0 !important;
-    background: radial-gradient(ellipse at center, #283b34 0%, #18211f 72%) !important;
-}
-.moving-v2-game > .board.moving-v2-background {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background: transparent !important;
-}
-.moving-v2-game > .moving-board .moving-world,
-.moving-v2-game > .moving-board .iso-grid {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-}
-.moving-v2-game > .moving-board .moving-world { z-index: 0; }
-.moving-v2-game > .moving-board .movement-hint { z-index: 12; }
-.moving-v2-game > .moving-board .movement-points { z-index: 12; }
