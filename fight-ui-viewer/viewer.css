@@ -402,7 +402,7 @@ nav {
     display: block;
     overflow: hidden;
     transform-origin: top left;
-    background: radial-gradient(ellipse at center, #283b34 0%, #18211f 72%);
+    background: #000000;
 }
 .moving-world {
     position: absolute;
@@ -417,14 +417,16 @@ nav {
 .moving-world:active { cursor: grabbing; }
 .moving-board .iso-grid { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .moving-board { touch-action: none; }
-.iso-diamond { fill: #385b4a; fill-opacity: .58; stroke: #e0f5e5; stroke-width: 3; }
+.iso-diamond { fill: #000000; stroke: #D9D6D0; stroke-width: 1; }
 .iso-tile-hit { fill: transparent; stroke: none; pointer-events: all; cursor: default; }
-.iso-tile-hit.is-reachable { fill: #a9e85d; fill-opacity: .38; stroke: #d9ff9d; stroke-width: 1.3; cursor: pointer; }
-.iso-tile-hit.is-reachable:hover { fill-opacity: .68; }
-.iso-tile-hit.is-selected { fill: #b6eaff; fill-opacity: .72; stroke: #e5f8ff; stroke-width: 2; }
-.iso-route-tile { fill: #66c9f2; fill-opacity: .48; stroke: #b9edff; stroke-width: 1.8; pointer-events: none; }
+.iso-tile-hit.checker-a { fill: #928660; }
+.iso-tile-hit.checker-b { fill: #817655; }
+.iso-tile-hit.is-reachable { fill: #436C22; fill-opacity: 1; stroke: none; cursor: pointer; }
+.iso-tile-hit.is-reachable:hover { fill: #599126; }
+.iso-tile-hit.is-selected { fill: #599126; fill-opacity: 1; stroke: none; }
+.iso-route-tile { fill: #599126; fill-opacity: 1; stroke: none; pointer-events: none; }
 .iso-lines { pointer-events: none; }
-.iso-lines path { fill: none; stroke: #d2f0dc; stroke-width: 2; stroke-opacity: .95; vector-effect: non-scaling-stroke; }
+.iso-lines path { fill: none; stroke: #D9D6D0; stroke-width: 1; stroke-opacity: 1; vector-effect: non-scaling-stroke; }
 .iso-character { filter: drop-shadow(0 2px 2px #000b); pointer-events: none; }
 .iso-character-ghost { opacity: .38; filter: drop-shadow(0 0 5px #b8edff); }
 .movement-points {
@@ -493,7 +495,7 @@ nav {
 /* Moving V2: V7 combat HUD layered over the same interactive isometric arena. */
 .moving-v2-game .moving-board {
     z-index: 0;
-    background: radial-gradient(ellipse at center, #283b34 0%, #18211f 72%);
+    background: #000000;
 }
 .moving-v2-game .board.moving-v2-background {
     background: transparent;
@@ -537,7 +539,7 @@ nav {
     height: 100% !important;
     display: block !important;
     z-index: 0 !important;
-    background: radial-gradient(ellipse at center, #283b34 0%, #18211f 72%) !important;
+    background: #000000 !important;
 }
 .moving-v2-game > .board.moving-v2-background {
     position: absolute;
