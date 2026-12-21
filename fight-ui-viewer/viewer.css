@@ -217,6 +217,13 @@ nav {
 .comparing .choice .index { display: block; color: var(--accent); }
 .comparing .choice p { display: block; margin: 0 6px; font-size: 13px; }
 #exit { position: fixed; top: 12px; right: 12px; display: none; background: #18191bee; }
+:fullscreen {
+    background: #050607;
+}
+:fullscreen body {
+    min-height: 100%;
+}
+
 .expanded { --arrows: 0px; }
 .expanded header, .expanded nav, .expanded #caption, .expanded .arrow,
 .expanded .phone::before, .expanded .phone::after { display: none; }
