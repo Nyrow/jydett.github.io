@@ -20,8 +20,8 @@ const movingObstacles = new Set(['3,4','3,5','4,4','5,12','6,12','11,3','12,3','
 // Camera state survives the Moving screen redraws caused by previewing or confirming a move.
 const movingCamera = { scale: 1, x: 0, y: 0 };
 let movingCharacterScale = 0.4;
-let movingCharacterOffsetX = 0;
-let movingCharacterOffsetY = 0;
+let movingCharacterOffsetX = 1;
+let movingCharacterOffsetY = 5;
 window.movingFacing = 'sw';
 
 function movingCharacter(x, y, ghost = false) {
