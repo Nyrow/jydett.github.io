@@ -481,3 +481,35 @@ nav {
 
 /* Impassable holes in the Moving arena. */
 .iso-hole { fill: #101714; stroke: #080d0b; stroke-width: 1.5; opacity: .98; pointer-events: none; }
+
+/* Moving V2: V7 combat HUD layered over the same interactive isometric arena. */
+.moving-v2-game .moving-board {
+    z-index: 0;
+    background: radial-gradient(ellipse at center, #283b34 0%, #18211f 72%);
+}
+.moving-v2-game .board.moving-v2-background {
+    background: transparent;
+    pointer-events: none;
+}
+.moving-v2-game .moving-world { z-index: 0; }
+.moving-v2-game .movement-hint {
+    z-index: 12;
+    bottom: 58px;
+    left: var(--edge);
+    max-width: 42%;
+    font-size: 11px;
+}
+.moving-v2-game .movement-points { z-index: 12; }
+.moving-v2-game .moving-pass { display: none !important; }
+.moving-v2-game .moving-board .iso-tile-hit { cursor: default; }
+.moving-v2-game .moving-board .iso-tile-hit.is-reachable { cursor: pointer; }
+.moving-v2-game .moving-board .iso-grid { pointer-events: auto; }
+.moving-v2-game .vertical-rail,
+.moving-v2-game .timeline,
+.moving-v2-game .events,
+.moving-v2-game .utilities,
+.moving-v2-game .stats,
+.moving-v2-game .clock,
+.moving-v2-game .rule-tool,
+.moving-v2-game .fighter-info-tool,
+.moving-v2-game .end-icon-only { z-index: 20; }
