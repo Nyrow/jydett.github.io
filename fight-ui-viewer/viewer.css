@@ -579,27 +579,25 @@ nav {
 .iso-facing-arrow.is-active { fill: #00c8ff; stroke: #e0fbff; opacity: 1; filter: drop-shadow(0 0 4px #00bfff); }
 
 /* Moving: reuse the existing combat Facing widget, anchored on the panda tile. */
-.moving-mode .moving-world > .facing-map {
+.moving-mode .moving-board > .facing-map {
     position: absolute !important;
     width: 0 !important;
     height: 0 !important;
     aspect-ratio: auto !important;
     z-index: 15;
     pointer-events: none;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    transform-origin: center center !important;
 }
-.moving-mode .moving-world > .facing-map .facing-tile {
+.moving-mode .moving-board > .facing-map .facing-tile {
     position: absolute;
     left: 0 !important;
     top: 0 !important;
     transform: none !important;
 }
-.moving-mode .moving-world > .facing-map .facing-target {
+.moving-mode .moving-board > .facing-map .facing-target {
     pointer-events: none;
 }
-.moving-mode .moving-world > .facing-map .directions button {
+.moving-mode .moving-board > .facing-map .directions button {
     pointer-events: auto;
 }
 .moving-mode .facing-trigger { z-index: 25; }
@@ -609,19 +607,11 @@ body.moving-mode .iso-character,
 body.moving-mode .iso-character-ghost {
     filter: none !important;
 }
-body.moving-mode .moving-world .facing-map .directions button svg {
+body.moving-mode .moving-board > .facing-map .directions button svg {
     transform-box: fill-box !important;
     transform-origin: center !important;
 }
-body.moving-mode .moving-world .facing-map .directions button[data-dir="ne"] svg {
-    transform: rotate(0deg) !important;
-}
-body.moving-mode .moving-world .facing-map .directions button[data-dir="nw"] svg {
-    transform: scaleX(-1) !important;
-}
-body.moving-mode .moving-world .facing-map .directions button[data-dir="se"] svg {
-    transform: scaleY(-1) !important;
-}
-body.moving-mode .moving-world .facing-map .directions button[data-dir="sw"] svg {
-    transform: rotate(180deg) !important;
-}
+body.moving-mode .moving-board > .facing-map .directions button[data-dir="ne"] svg { transform: rotate(15deg) !important; }
+body.moving-mode .moving-board > .facing-map .directions button[data-dir="nw"] svg { transform: rotate(-105deg) !important; }
+body.moving-mode .moving-board > .facing-map .directions button[data-dir="se"] svg { transform: rotate(75deg) !important; }
+body.moving-mode .moving-board > .facing-map .directions button[data-dir="sw"] svg { transform: rotate(195deg) !important; }
