@@ -58,7 +58,7 @@ function original() {
 function timeline(timerHud = false) {
     // Character classes and generated names for the sample combat.
     const blue = [
-        { index: 0, name: 'Aelyra', asset: 'cra.png' },
+        { index: 0, name: 'Kung-fu', asset: 'panda.png' },
         { index: 1, name: 'Miloza', asset: 'eniripsa.png' },
         { index: 2, name: 'Zelko', asset: 'xelor.png' },
         { index: 3, name: 'Ravka', asset: 'Sacrieur.png' },
