@@ -603,3 +603,25 @@ nav {
     pointer-events: auto;
 }
 .moving-mode .facing-trigger { z-index: 25; }
+
+/* Moving: no cast shadow beneath the panda; orient each detached Facing arrow. */
+body.moving-mode .iso-character,
+body.moving-mode .iso-character-ghost {
+    filter: none !important;
+}
+body.moving-mode .moving-world .facing-map .directions button svg {
+    transform-box: fill-box !important;
+    transform-origin: center !important;
+}
+body.moving-mode .moving-world .facing-map .directions button[data-dir="ne"] svg {
+    transform: rotate(0deg) !important;
+}
+body.moving-mode .moving-world .facing-map .directions button[data-dir="nw"] svg {
+    transform: scaleX(-1) !important;
+}
+body.moving-mode .moving-world .facing-map .directions button[data-dir="se"] svg {
+    transform: scaleY(-1) !important;
+}
+body.moving-mode .moving-world .facing-map .directions button[data-dir="sw"] svg {
+    transform: rotate(180deg) !important;
+}
