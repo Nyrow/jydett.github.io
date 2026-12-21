@@ -385,12 +385,12 @@ function detailContent(key) {
 
 function showFacing(control, open, direction = facing) {
     control.dataset.facing = direction;
-    control.querySelector('.directions').hidden = !open;
+    (control.querySelector('.directions') || document.querySelector('.moving-board .directions')).hidden = !open;
     for (const button of control.querySelectorAll('[data-face]')) {
         button.setAttribute('aria-expanded', open);
         button.setAttribute('aria-label', 'Change facing, ' + directions[direction]);
     }
-    for (const arrow of control.querySelectorAll('[data-dir]')) {
+    for (const arrow of (control.querySelectorAll('[data-dir]').length ? control.querySelectorAll('[data-dir]') : document.querySelectorAll('.moving-board [data-dir]'))) {
         arrow.setAttribute('aria-pressed', arrow.dataset.dir === direction);
     }
 }
@@ -480,7 +480,8 @@ function inspectFight(event) {
         return;
     }
     if (event.target.closest('[data-face]')) {
-        const open = control.querySelector('.directions').hidden;
+        const directions = control.querySelector('.directions') || document.querySelector('.moving-board .directions');
+        const open = directions.hidden;
         closeDetail(event.currentTarget);
         showFacing(control, open);
         if (open && !event.detail) control.querySelector('[aria-pressed=true]').focus();
