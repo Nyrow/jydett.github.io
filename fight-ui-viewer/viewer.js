@@ -40,15 +40,23 @@ function applyMovingCharacterOptions(root = document) {
     const board = root.querySelector('.moving-board');
     const facingMap = root.querySelector('.facing-map');
     const character = root.querySelector('.iso-character');
-    if (board && facingMap && character && facingMap.parentElement !== board.querySelector('.moving-world')) {
-        board.querySelector('.moving-world').appendChild(facingMap);
+    if (board && facingMap && character && facingMap.parentElement !== board) {
+        board.appendChild(facingMap);
     }
     if (board && facingMap && character) {
         const matrix = character.transform.baseVal.consolidate()?.matrix;
-        if (matrix) {
-            facingMap.style.left = ((matrix.e / 600) * 100) + '%';
-            facingMap.style.top = (((matrix.f + 22) / 386) * 100) + '%';
-            facingMap.style.transform = 'translate(-50%, -50%)';
+        const svg = board.querySelector('.iso-grid');
+        if (matrix && svg) {
+            // Convert the panda's tile anchor all the way to board pixels. This includes
+            // SVG letterboxing and the moving-world camera pan/zoom, avoiding drift.
+            const point = svg.createSVGPoint();
+            point.x = matrix.e;
+            point.y = matrix.f + 22;
+            const screenPoint = point.matrixTransform(svg.getScreenCTM());
+            const boardRect = board.getBoundingClientRect();
+            facingMap.style.left = (screenPoint.x - boardRect.left) + 'px';
+            facingMap.style.top = (screenPoint.y - boardRect.top) + 'px';
+            facingMap.style.transform = 'translate(-50%, -50%) scale(' + (1 / movingCamera.scale) + ')';
         }
     }
 }
@@ -385,6 +393,7 @@ function initMovingGestures() {
         movingCamera.x = state.x;
         movingCamera.y = state.y;
         world.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) scale(${state.scale})`;
+        applyMovingCharacterOptions(display);
     };
     apply();
     const makeGesture = () => {
