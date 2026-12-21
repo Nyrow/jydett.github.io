@@ -219,8 +219,11 @@ function choose(index) {
 function showScreen() {
     const teams = location.hash === '#teams';
     const moving = location.hash === '#moving';
-    layouts = moving ? [{ id: 'moving-v1', name: 'Version 1', caption: '15 × 15 isometric grid · character at the center.' }] : teams ? teamLayouts : fightLayouts;
-    renderScreen = moving ? () => movingScreen() : teams ? teamBuilder.screen : fightScreen;
+    layouts = moving ? [
+        { id: 'moving-v1', name: 'Version 1', caption: 'Grille isométrique 17 × 17 · interface épurée.' },
+        { id: 'moving-v2', name: 'Version 2 · V7 HUD', caption: 'Même terrain avec la barre de sorts, timeline, cartes Dieux et outils de la V7.' }
+    ] : teams ? teamLayouts : fightLayouts;
+    renderScreen = moving ? (id) => id === 'moving-v2' ? movingV2Screen() : movingScreen() : teams ? teamBuilder.screen : fightScreen;
     document.body.classList.toggle('team-mode', teams);
     document.body.classList.toggle('moving-mode', moving);
     document.title = (moving ? 'Moving' : teams ? 'Elite teams' : 'Fight UI') + ' · Mobile preview';
