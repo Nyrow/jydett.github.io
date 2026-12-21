@@ -82,7 +82,8 @@ function movingScreen() {
             const path = hole ? null : findPath(row, col);
             const reachable = !!path && path.length <= pm;
             const selected = preview && preview.row === row && preview.col === col;
-            tiles.push(`<path class="iso-tile-hit${reachable ? ' is-reachable' : ''}${hole ? ' is-hole' : ''}${selected ? ' is-selected' : ''}" data-row="${row}" data-col="${col}" d="M ${x} ${y} l ${halfW} ${halfH} l -${halfW} ${halfH} l -${halfW} -${halfH} Z"/>`);
+            const checker = (row + col) % 2 === 0 ? ' checker-a' : ' checker-b';
+            tiles.push(`<path class="iso-tile-hit${checker}${reachable ? ' is-reachable' : ''}${hole ? ' is-hole' : ''}${selected ? ' is-selected' : ''}" data-row="${row}" data-col="${col}" d="M ${x} ${y} l ${halfW} ${halfH} l -${halfW} ${halfH} l -${halfW} -${halfH} Z"/>`);
             if (hole) tiles.push(`<path class="iso-hole" d="M ${x} ${y+4} l ${halfW-5} ${halfH-4} l -${halfW-5} ${halfH-4} l -${halfW-5} -${halfH-4} Z"/>`);
         }
     }
