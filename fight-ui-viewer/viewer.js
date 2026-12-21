@@ -19,30 +19,38 @@ const movingState = { row: 8, col: 8, pm: 3, preview: null };
 const movingObstacles = new Set(['3,4','3,5','4,4','5,12','6,12','11,3','12,3','12,4','10,10','10,11','11,10','14,13']);
 // Camera state survives the Moving screen redraws caused by previewing or confirming a move.
 const movingCamera = { scale: 1, x: 0, y: 0 };
+let movingCharacterScale = 1;
+window.movingFacing = 'sw';
 
 function movingCharacter(x, y, ghost = false) {
+    const arrows = [
+        { dir: 'nw', d: 'M -31 -4 L -23 -12 L -18 -7 L -26 1 Z' },
+        { dir: 'ne', d: 'M 31 -4 L 23 -12 L 18 -7 L 26 1 Z' },
+        { dir: 'sw', d: 'M -31 4 L -23 12 L -18 7 L -26 -1 Z' },
+        { dir: 'se', d: 'M 31 4 L 23 12 L 18 7 L 26 -1 Z' }
+    ];
     return `<g class="iso-character${ghost ? ' iso-character-ghost' : ''}" transform="translate(${x} ${y - 22})">
         <ellipse class="iso-selection-glow" cx="0" cy="22" rx="25" ry="12"/>
         <ellipse class="iso-selection-ring" cx="0" cy="22" rx="25" ry="12"/>
         <ellipse cx="0" cy="22" rx="10" ry="4" class="iso-shadow"/>
-        <path class="iso-panda-leg" d="M-7 5 Q-12 12 -12 19 Q-11 23 -4 23 L0 19 L-1 9Z"/>
-        <path class="iso-panda-leg" d="M4 8 Q7 13 10 20 Q13 24 19 21 Q21 18 16 14 L10 3Z"/>
-        <path class="iso-panda-body" d="M-8 -2 Q-12 4 -8 12 L-5 18 Q0 21 7 17 L10 7 Q9 0 5 -3Z"/>
-        <path class="iso-panda-arm" d="M-7 0 Q-16 0 -18 8 L-15 13 Q-11 12 -9 7Z"/>
-        <path class="iso-panda-arm" d="M7 0 Q14 1 16 8 L13 13 Q9 12 7 7Z"/>
-        <path class="iso-panda-belt" d="M-7 8 Q0 11 8 7 L8 12 Q0 16 -6 12Z"/>
-        <circle class="iso-panda-ear" cx="-7" cy="-17" r="5"/>
-        <circle class="iso-panda-ear" cx="7" cy="-17" r="5"/>
-        <ellipse class="iso-panda-face" cx="0" cy="-12" rx="10" ry="11"/>
-        <ellipse class="iso-panda-patch" cx="-4.5" cy="-13" rx="3.2" ry="4.3" transform="rotate(22 -4.5 -13)"/>
-        <ellipse class="iso-panda-patch" cx="4.5" cy="-13" rx="3.2" ry="4.3" transform="rotate(-22 4.5 -13)"/>
-        <circle class="iso-panda-eye" cx="-4.5" cy="-13" r="1.25"/>
-        <circle class="iso-panda-eye" cx="4.5" cy="-13" r="1.25"/>
-        <path class="iso-panda-muzzle" d="M-3 -8 Q0 -5 3 -8 Q0 -4 -3 -8Z"/>
-        <path class="iso-active-arrow" d="M-5 -43 H5 V-35 H12 L0 -22 L-12 -35 H-5Z"/>
-        <path class="iso-active-arrow-core" d="M-2 -40 H2 V-34 H6 L0 -27 L-6 -34 H-2Z"/>
+        <g class="iso-facing-arrows" aria-hidden="true">${arrows.map(a => `<path class="iso-facing-arrow${a.dir === (window.movingFacing || 'sw') ? ' is-active' : ''}" data-facing-arrow="${a.dir}" d="${a.d}"/>`).join('')}</g>
+        <image class="iso-character-sprite" href="assets/Panda_combat.png" x="-30" y="-52" width="60" height="74" preserveAspectRatio="xMidYMax meet"/>
     </g>`;
 }
+
+function applyMovingCharacterOptions(root = document) {
+    root.querySelectorAll('.iso-character-sprite').forEach(sprite => {
+        sprite.setAttribute('width', String(60 * movingCharacterScale));
+        sprite.setAttribute('height', String(74 * movingCharacterScale));
+        sprite.setAttribute('x', String(-30 * movingCharacterScale));
+        sprite.setAttribute('y', String(-52 + 52 * (1 - movingCharacterScale)));
+    });
+    root.querySelectorAll('.iso-facing-arrow').forEach(arrow => arrow.classList.toggle('is-active', arrow.dataset.facingArrow === window.movingFacing));
+}
+window.addEventListener('facingchange', event => {
+    window.movingFacing = event.detail.direction;
+    applyMovingCharacterOptions(display);
+});
 
 function movingV2Screen() {
     // Reuse the exact V7 fight HUD, replacing only its arena background with the Moving board.
@@ -233,6 +241,7 @@ function choose(index) {
     scaleDisplay(display);
     fitV7DeityCards(display);
     refreshAPOptions();
+    applyMovingCharacterOptions(display);
     if (location.hash === '#moving') initMovingGestures();
 }
 
@@ -515,6 +524,14 @@ optionsButton.onclick = () => {
 document.querySelector('#close-general-options').onclick = () => {
     optionsPanel.hidden = true;
     optionsButton.setAttribute('aria-expanded', 'false');
+};
+const characterSizeSlider = document.querySelector('#moving-character-size');
+const characterSizeValue = document.querySelector('#moving-character-size-value');
+if (characterSizeSlider) characterSizeSlider.oninput = event => {
+    movingCharacterScale = Number(event.target.value) / 100;
+    characterSizeValue.textContent = event.target.value + '%';
+    applyMovingCharacterOptions(display);
+    strip.querySelectorAll('.display').forEach(applyMovingCharacterOptions);
 };
 const greySlider = document.querySelector('#ap-grey-brightness');
 const greyValue = document.querySelector('#ap-grey-value');
