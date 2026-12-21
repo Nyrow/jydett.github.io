@@ -426,9 +426,19 @@ nav {
 .iso-tile-hit.is-selected { fill: #599126; fill-opacity: 1; stroke: none; }
 .iso-route-tile { fill: #599126; fill-opacity: 1; stroke: none; pointer-events: none; }
 .iso-lines { pointer-events: none; }
-.iso-lines path { fill: none; stroke: #D9D6D0; stroke-width: 1px; stroke-opacity: 1; vector-effect: non-scaling-stroke; shape-rendering: geometricPrecision; }
+.iso-lines path { fill: none; stroke: #D9D6D0; stroke-width: .55px; stroke-opacity: 1; vector-effect: non-scaling-stroke; shape-rendering: geometricPrecision; }
 .iso-character { filter: drop-shadow(0 2px 2px #000b); pointer-events: none; }
 .iso-character-ghost { opacity: .38; filter: drop-shadow(0 0 5px #b8edff); }
+.iso-selection-glow { fill: none; stroke: #159dff; stroke-width: 5; opacity: .32; filter: blur(2px); }
+.iso-selection-ring { fill: none; stroke: #28aaff; stroke-width: 1.7; opacity: .95; }
+.iso-panda-leg, .iso-panda-arm, .iso-panda-ear, .iso-panda-patch { fill: #17191c; stroke: #08090b; stroke-width: .8; }
+.iso-panda-body { fill: #f0eee6; stroke: #242323; stroke-width: 1; }
+.iso-panda-face { fill: #f5f2e9; stroke: #252525; stroke-width: 1; }
+.iso-panda-eye { fill: #f8f8f4; stroke: #111; stroke-width: .6; }
+.iso-panda-muzzle { fill: #171719; }
+.iso-panda-belt { fill: #5f8c31; stroke: #283d19; stroke-width: .8; }
+.iso-active-arrow { fill: #00c8ff; stroke: #b7f5ff; stroke-width: 1.4; filter: drop-shadow(0 0 3px #00bfff) drop-shadow(0 0 6px #00aaff); }
+.iso-active-arrow-core { fill: #d7fbff; opacity: .85; }
 .movement-points {
     position: absolute;
     top: 8px;
@@ -490,7 +500,7 @@ nav {
 .moving-board .moving-pass:active { transform: translateY(2px); }
 
 /* Impassable holes in the Moving arena. */
-.iso-hole { fill: #101714; stroke: #080d0b; stroke-width: 1.5; opacity: .98; pointer-events: none; }
+.iso-hole { fill: #101714; stroke: none; opacity: .98; pointer-events: none; }
 
 /* Moving V2: V7 combat HUD layered over the same interactive isometric arena. */
 .moving-v2-game .moving-board {
