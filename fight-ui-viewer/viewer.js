@@ -19,21 +19,14 @@ const movingState = { row: 8, col: 8, pm: 3, preview: null };
 const movingObstacles = new Set(['3,4','3,5','4,4','5,12','6,12','11,3','12,3','12,4','10,10','10,11','11,10','14,13']);
 // Camera state survives the Moving screen redraws caused by previewing or confirming a move.
 const movingCamera = { scale: 1, x: 0, y: 0 };
-let movingCharacterScale = 1;
+let movingCharacterScale = 0.4;
+let movingCharacterOffsetX = 0;
+let movingCharacterOffsetY = 0;
 window.movingFacing = 'sw';
 
 function movingCharacter(x, y, ghost = false) {
-    const arrows = [
-        { dir: 'nw', d: 'M -31 -4 L -23 -12 L -18 -7 L -26 1 Z' },
-        { dir: 'ne', d: 'M 31 -4 L 23 -12 L 18 -7 L 26 1 Z' },
-        { dir: 'sw', d: 'M -31 4 L -23 12 L -18 7 L -26 -1 Z' },
-        { dir: 'se', d: 'M 31 4 L 23 12 L 18 7 L 26 -1 Z' }
-    ];
-    return `<g class="iso-character${ghost ? ' iso-character-ghost' : ''}" transform="translate(${x} ${y - 22})">
-        <ellipse class="iso-selection-glow" cx="0" cy="22" rx="25" ry="12"/>
-        <ellipse class="iso-selection-ring" cx="0" cy="22" rx="25" ry="12"/>
+    return `<g class="iso-character${ghost ? ' iso-character-ghost' : ''}" transform="translate(${x + movingCharacterOffsetX} ${y - 22 + movingCharacterOffsetY})">
         <ellipse cx="0" cy="22" rx="10" ry="4" class="iso-shadow"/>
-        <g class="iso-facing-arrows" aria-hidden="true">${arrows.map(a => `<path class="iso-facing-arrow${a.dir === (window.movingFacing || 'sw') ? ' is-active' : ''}" data-facing-arrow="${a.dir}" d="${a.d}"/>`).join('')}</g>
         <image class="iso-character-sprite" href="assets/Panda_combat.png" x="-30" y="-52" width="60" height="74" preserveAspectRatio="xMidYMax meet"/>
     </g>`;
 }
@@ -45,7 +38,20 @@ function applyMovingCharacterOptions(root = document) {
         sprite.setAttribute('x', String(-30 * movingCharacterScale));
         sprite.setAttribute('y', String(22 - 74 * movingCharacterScale));
     });
-    root.querySelectorAll('.iso-facing-arrow').forEach(arrow => arrow.classList.toggle('is-active', arrow.dataset.facingArrow === window.movingFacing));
+    const board = root.querySelector('.moving-board');
+    const facingMap = root.querySelector('.facing-map');
+    const character = root.querySelector('.iso-character');
+    if (board && facingMap && character && facingMap.parentElement !== board.querySelector('.moving-world')) {
+        board.querySelector('.moving-world').appendChild(facingMap);
+    }
+    if (board && facingMap && character) {
+        const matrix = character.transform.baseVal.consolidate()?.matrix;
+        if (matrix) {
+            facingMap.style.left = ((matrix.e / 600) * 100) + '%';
+            facingMap.style.top = (((matrix.f + 22) / 386) * 100) + '%';
+            facingMap.style.transform = 'translate(-50%, -50%)';
+        }
+    }
 }
 window.addEventListener('facingchange', event => {
     window.movingFacing = event.detail.direction;
@@ -531,8 +537,17 @@ if (characterSizeSlider) characterSizeSlider.oninput = event => {
     movingCharacterScale = Number(event.target.value) / 100;
     characterSizeValue.textContent = event.target.value + '%';
     applyMovingCharacterOptions(display);
-    strip.querySelectorAll('.display').forEach(applyMovingCharacterOptions);
 };
+for (const [id, axis] of [['moving-character-offset-x','x'], ['moving-character-offset-y','y']]) {
+    const input = document.querySelector('#' + id);
+    const value = document.querySelector('#' + id + '-value');
+    if (input) input.oninput = event => {
+        if (axis === 'x') movingCharacterOffsetX = Number(event.target.value);
+        else movingCharacterOffsetY = Number(event.target.value);
+        value.textContent = event.target.value + ' px';
+        choose(active);
+    };
+}
 const greySlider = document.querySelector('#ap-grey-brightness');
 const greyValue = document.querySelector('#ap-grey-value');
 greySlider.oninput = event => { apOptions.greyBrightness = Number(event.target.value); greyValue.textContent = apOptions.greyBrightness + '%'; refreshAPOptions(); };
