@@ -1115,3 +1115,11 @@
 .moving-mode .moving-world > .facing-map .facing-target {
     display: none !important;
 }
+
+/* Moving Facing: the detached direction pad must obey its hidden state. */
+.moving-mode .moving-world > .facing-map .directions[hidden] {
+    display: none !important;
+}
+.moving-mode .moving-world > .facing-map .directions:not([hidden]) {
+    display: block !important;
+}
