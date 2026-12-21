@@ -364,6 +364,11 @@ nav {
     border: 1px solid #ffffff26;
     border-radius: 14px;
     box-shadow: 0 18px 55px #000b;
+    max-height: calc(100dvh - var(--header) - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
 }
 .options-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
 .options-heading h2 { font-size: 17px; }
@@ -427,8 +432,8 @@ nav {
 .iso-route-tile { fill: #599126; fill-opacity: 1; stroke: none; pointer-events: none; }
 .iso-lines { pointer-events: none; }
 .iso-lines path { fill: none; stroke: #D9D6D0; stroke-width: .55px; stroke-opacity: 1; vector-effect: non-scaling-stroke; shape-rendering: geometricPrecision; }
-.iso-character { filter: drop-shadow(0 2px 2px #000b); pointer-events: none; }
-.iso-character-ghost { opacity: .38; filter: drop-shadow(0 0 5px #b8edff); }
+.iso-character { filter: none !important; pointer-events: none; }
+.iso-character-ghost { opacity: .38; filter: none !important; }
 .iso-selection-glow { fill: none; stroke: #159dff; stroke-width: 5; opacity: .32; filter: blur(2px); }
 .iso-selection-ring { fill: none; stroke: #28aaff; stroke-width: 1.7; opacity: .95; }
 .iso-panda-leg, .iso-panda-arm, .iso-panda-ear, .iso-panda-patch { fill: #17191c; stroke: #08090b; stroke-width: .8; }
