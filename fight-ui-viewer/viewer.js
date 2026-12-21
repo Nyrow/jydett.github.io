@@ -43,7 +43,7 @@ function applyMovingCharacterOptions(root = document) {
         sprite.setAttribute('width', String(60 * movingCharacterScale));
         sprite.setAttribute('height', String(74 * movingCharacterScale));
         sprite.setAttribute('x', String(-30 * movingCharacterScale));
-        sprite.setAttribute('y', String(-52 + 52 * (1 - movingCharacterScale)));
+        sprite.setAttribute('y', String(22 - 74 * movingCharacterScale));
     });
     root.querySelectorAll('.iso-facing-arrow').forEach(arrow => arrow.classList.toggle('is-active', arrow.dataset.facingArrow === window.movingFacing));
 }
