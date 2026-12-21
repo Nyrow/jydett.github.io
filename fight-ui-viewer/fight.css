@@ -879,7 +879,7 @@
     align-items: center;
     gap: 5px;
     max-width: 38%;
-    padding: 5px 9px;
+    padding: 1px 9px;
     border-radius: 3px;
     color: #fff;
     background: rgba(12, 13, 14, .76);
@@ -1142,3 +1142,13 @@
 }
 .moving-mode .moving-world > .facing-map .directions[hidden] { display: none !important; }
 .moving-mode .moving-world > .facing-map .directions:not([hidden]) { display: block !important; }
+
+
+/* Tactical panda: nameplate anchored just above the character's starting tile. */
+.moving-v2-game .fighter-info.panda-info {
+    left: 50%;
+    top: 39%;
+    transform: translate(-50%, -100%);
+    border-left: 2px solid #d5bd68;
+    z-index: 13;
+}
