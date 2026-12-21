@@ -27,6 +27,7 @@ window.movingFacing = 'sw';
 
 function movingCharacter(x, y, ghost = false) {
     return `<g class="iso-character${ghost ? ' iso-character-ghost' : ''}" transform="translate(${x + movingCharacterOffsetX} ${y - 22 + movingCharacterOffsetY})">
+        ${ghost ? '' : '<g class="panda-marker-arrow" aria-hidden="true"><path d="M0 -91 L-9 -103 L-3 -103 L-3 -119 L3 -119 L3 -103 L9 -103 Z" fill="#16bfff" stroke="#d7f7ff" stroke-width="1.8" stroke-linejoin="round"/></g>'}
         <image class="iso-character-sprite" href="assets/Panda_combat.png" x="-30" y="-52" width="60" height="74" preserveAspectRatio="xMidYMax meet"/>
     </g>`;
 }
