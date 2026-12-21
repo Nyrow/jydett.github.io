@@ -250,22 +250,21 @@ function showScreen() {
 }
 
 function expand(on) {
-    // Use the responsive full-viewport layout instead of the browser Fullscreen API.
-    // The native API was causing the preview canvas to disappear on some devices.
     document.body.classList.toggle('expanded', on);
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-        setSize();
+    // Keep the original v1.10.45 fullscreen flow; resize after the viewport changes.
+    requestAnimationFrame(() => {
+        scaleDisplay(display);
         fitV7DeityCards(display);
         if (location.hash === '#moving') initMovingGestures();
-    }));
+    });
+    if (!on && document.fullscreenElement) document.exitFullscreen();
+    if (on && document.fullscreenEnabled) {
+        document.documentElement.requestFullscreen().catch(() => {});
+    }
 }
 
 document.addEventListener('fullscreenchange', () => {
-    // If the user exits browser fullscreen with Escape, restore the normal preview.
-    if (!document.fullscreenElement && document.body.classList.contains('expanded')) {
-        document.body.classList.remove('expanded');
-        requestAnimationFrame(() => setSize());
-    }
+    if (!document.fullscreenElement) expand(false);
 });
 
 picker.onchange = setSize;
