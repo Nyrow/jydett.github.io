@@ -30,6 +30,16 @@ function movingCharacter(x, y, ghost = false) {
     </g>`;
 }
 
+function movingV2Screen() {
+    // Reuse the exact V7 fight HUD, replacing only its arena background with the Moving board.
+    const hud = fightScreen('vertical-scroll-timer-v7');
+    const board = movingScreen()
+        .replace(/<span class="movement-points">[\s\S]*?<\/span>/, '')
+        .replace(/<button class="moving-pass[\s\S]*?<\/button>/, '');
+    return hud.replace('<div class="board"></div>', '<div class="board moving-v2-background"></div>' + board)
+        .replace('class="game vertical-scroll-timer-v7 vertical-scroll"', 'class="game vertical-scroll-timer-v7 vertical-scroll moving-v2-game"');
+}
+
 function movingScreen() {
     const halfW = 17.5;
     const halfH = halfW * Math.tan(Math.PI / 6);
@@ -169,7 +179,9 @@ const observer = new ResizeObserver(entries => {
 });
 
 function setSize() {
-    document.documentElement.style.setProperty('--ratio', picker.value.split('x').join(' / '));
+    const [width, height] = picker.value.split('x').map(Number);
+    document.documentElement.style.setProperty('--ratio', width + ' / ' + height);
+    document.documentElement.style.setProperty('--ratio-value', String(width / height));
     document.querySelectorAll('.display').forEach(scaleDisplay);
 }
 
@@ -209,8 +221,11 @@ function choose(index) {
 function showScreen() {
     const teams = location.hash === '#teams';
     const moving = location.hash === '#moving';
-    layouts = moving ? [{ id: 'moving-v1', name: 'Version 1', caption: '15 × 15 isometric grid · character at the center.' }] : teams ? teamLayouts : fightLayouts;
-    renderScreen = moving ? () => movingScreen() : teams ? teamBuilder.screen : fightScreen;
+    layouts = moving ? [
+        { id: 'moving-v1', name: 'Version 1', caption: 'Grille isométrique 17 × 17 · interface épurée.' },
+        { id: 'moving-v2', name: 'Version 2 · V7 HUD', caption: 'Même terrain avec la barre de sorts, timeline, cartes Dieux et outils de la V7.' }
+    ] : teams ? teamLayouts : fightLayouts;
+    renderScreen = moving ? (id) => id === 'moving-v2' ? movingV2Screen() : movingScreen() : teams ? teamBuilder.screen : fightScreen;
     document.body.classList.toggle('team-mode', teams);
     document.body.classList.toggle('moving-mode', moving);
     document.title = (moving ? 'Moving' : teams ? 'Elite teams' : 'Fight UI') + ' · Mobile preview';
@@ -237,17 +252,10 @@ function showScreen() {
 }
 
 function expand(on) {
+    // CSS-only expansion: avoid Android's native fullscreen viewport transition.
     document.body.classList.toggle('expanded', on);
-    if (!on && document.fullscreenElement) document.exitFullscreen();
-    if (on && document.fullscreenEnabled) {
-        // The CSS view also works in local previews where fullscreen is unavailable.
-        document.documentElement.requestFullscreen().catch(() => {});
-    }
 }
 
-document.addEventListener('fullscreenchange', () => {
-    if (!document.fullscreenElement) expand(false);
-});
 picker.onchange = setSize;
 compare.onclick = () => showComparison(!viewer.classList.contains('comparing'));
 document.querySelector('#prev').onclick = () => choose(active - 1);
@@ -280,6 +288,7 @@ display.addEventListener('pointerdown', event => {
 });
 display.addEventListener('click', event => {
     if (layouts === teamLayouts) teamBuilder.click(event);
+    else if (location.hash === '#moving' && (event.target.closest('.iso-tile-hit') || event.target.closest('.moving-pass') || event.target.closest('.moving-v2-game .end-icon-only'))) return;
     else inspectFight(event);
 });
 display.addEventListener('teamchange', () => {
@@ -403,7 +412,7 @@ function initMovingGestures() {
 
 display.addEventListener('click', event => {
     if (location.hash !== '#moving') return;
-    if (event.target.closest('.moving-pass')) {
+    if (event.target.closest('.moving-pass, .moving-v2-game .end-icon-only')) {
         movingState.pm = 3;
         movingState.preview = null;
         choose(active);
