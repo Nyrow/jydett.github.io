@@ -290,6 +290,7 @@ display.addEventListener('pointerdown', event => {
 });
 display.addEventListener('click', event => {
     if (layouts === teamLayouts) teamBuilder.click(event);
+    else if (location.hash === '#moving' && (event.target.closest('.iso-tile-hit') || event.target.closest('.moving-pass') || event.target.closest('.moving-v2-game .end-icon-only'))) return;
     else inspectFight(event);
 });
 display.addEventListener('teamchange', () => {
