@@ -251,6 +251,13 @@ function showScreen() {
 
 function expand(on) {
     document.body.classList.toggle('expanded', on);
+    // Recalculate the logical game scale after the phone frame changes to/from fullscreen.
+    // Wait one frame so the expanded CSS dimensions have been applied.
+    requestAnimationFrame(() => {
+        scaleDisplay(display);
+        fitV7DeityCards(display);
+        if (location.hash === '#moving') initMovingGestures();
+    });
     if (!on && document.fullscreenElement) document.exitFullscreen();
     if (on && document.fullscreenEnabled) {
         // The CSS view also works in local previews where fullscreen is unavailable.
